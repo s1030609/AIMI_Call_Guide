@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-theme="dark">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,8 +20,10 @@
 <meta name="twitter:title" content="愛美個人曲應援整理｜愛美 (AIMI) Solo Live 全 17 曲應援 Call 表・歌詞注音・MV 內嵌">
 <meta name="twitter:description" content="愛美（AIMI）個人演唱會應援 Call 教學完整指南（全 17 首，含《AIM STAR》《A/CODE》《LIVE IT NOW》等），附日文歌詞羅馬拼音、三色篩選（拍手／合唱／舞蹈甩毛巾）與官方 YouTube MV／教學指定時間碼站內播放。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
+<script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
+  color-scheme:light;
   --bg:#ffffff; --bg2:#f7f6f3; --fg:#242424; --muted:#787774; --card:#f1f0ee; --line:#e3e1dd;
   --accent:#9b4dca;
   --clap:#fde1e1; --clap-fg:#a3201b; --sing:#dcebfb; --sing-fg:#155499;
@@ -32,6 +34,7 @@
   --top:52px; --side:285px;
 }
 [data-theme="dark"] {
+  color-scheme:dark;
   --bg:#191919; --bg2:#202020; --fg:#e8e8e8; --muted:#9b9b9b; --card:#262626; --line:#353535;
   --accent:#c89bf0;
   --clap:#5a2a28; --clap-fg:#ffc9c6; --sing:#1f3b57; --sing-fg:#bfe0ff;
@@ -285,13 +288,13 @@ footer { color:var(--muted); font-size:.8em; margin-top:56px; }
     <button class="opt b-calls-only" onclick="tog('calls-only')" aria-pressed="false">只看應援</button>
     <button class="opt b-serif" onclick="tog('serif')" aria-pressed="false">黑體</button>
     <button class="opt b-big" onclick="tog('big')" aria-pressed="false">大字</button>
-    <button class="opt b-wake" onclick="toggleWake()" aria-pressed="false">恆亮</button>
+    <button class="opt b-wake" onclick="toggleWake()" aria-pressed="false" title="防止螢幕自動休眠（適合練歌時對照歌詞）">恆亮</button>
     <button class="b-theme" onclick="theme()">淺色</button>
   </div>
 </header>
 
 <nav class="sidebar" id="sidebar" aria-label="歌曲目錄">
-  <a class="home" href="#top" data-target="top">🎸 愛美個人曲應援整理<small>主頁・前言與代表色</small></a>
+  <a class="home" href="#top" data-target="top">🎸 愛美個人曲應援整理<small>主頁・代表色與目錄</small></a>
   <div class="side-note">
     <div><span class="chip hl-dance c-blue">紫底＋藍字：舞蹈＆合唱</span></div>
     <small>點頂部顏色圖例可篩選對應段落</small>
@@ -314,13 +317,6 @@ footer { color:var(--muted); font-size:.8em; margin-top:56px; }
     <h1>愛美個人曲應援整理</h1>
     <div class="print-legend"><span class="chip hl-clap">👏 紅色：拍手</span><span class="chip hl-sing">🗣️ 水藍色：合唱</span><span class="chip hl-dance">💃 紫色：舞蹈／甩毛巾</span><span class="chip hl-dance c-blue">紫底＋藍字：舞蹈＆合唱</span></div>
     <p>此處彙整了一些網路上的call本，僅供參考</p>
-<div class="card"><h3>【前言】</h3>
-<p>■僅收錄移籍 KR 後發行的歌曲。</p>
-<p>■僅記載合唱、拍手等特殊應援。</p>
-<p>■內容根據個人經驗及本人影片整理，可能會有錯誤。</p>
-<p>■比起照著教學做，享受現場更重要。</p>
-<p>■有出現在教學講座中、但只是一般應援的歌曲以灰色標示。</p>
-</div>
 <div class="card"><h3>【代表色】❤️💜</h3>
 <p>愛美的代表色是<span class="c-red">紅</span><span class="c-purple">紫</span>，但這種顏色的螢光棒很少，所以請用<span class="c-red">紅</span>和<span class="c-purple">紫</span>來應援吧</p>
 </div>
@@ -860,13 +856,22 @@ if ('wakeLock' in navigator) {
 })();
 
 (function restore() {
+  var savedTheme = null;
   try {
     Object.keys(OPTS).forEach(function (cls) {
       if (localStorage.getItem('opt-' + cls)) document.body.classList.add(cls);
     });
-    var t = localStorage.getItem('opt-theme');
-    if (t) document.documentElement.setAttribute('data-theme', t);
+    savedTheme = localStorage.getItem('opt-theme');
   } catch (e) {}
+  var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+  document.documentElement.setAttribute('data-theme', savedTheme || (mq && mq.matches ? 'dark' : 'light'));
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', function (e) {
+      try { if (localStorage.getItem('opt-theme')) return; } catch (err) {}
+      document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+      syncBtns();
+    });
+  }
   syncBtns();
 })();
 
