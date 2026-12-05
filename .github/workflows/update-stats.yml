@@ -1,0 +1,135 @@
+name: Update GA4 Public Stats
+
+on:
+  schedule:
+    - cron: '0 */2 * * *' # every 2 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required secrets
+        id: check
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ -z "$GA4_PROPERTY_ID" ] || [ -z "$GCP_SA_KEY" ]; then
+            echo "Missing GA4_PROPERTY_ID or GCP_SA_KEY secret."
+            if [ "$EVENT_NAME" = "schedule" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            exit 1
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        if: steps.check.outputs.skip == 'false'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Google Auth & Requests
+        if: steps.check.outputs.skip == 'false'
+        run: pip install --quiet google-auth requests
+
+      - name: Fetch GA4 views & users into stats.json
+        if: steps.check.outputs.skip == 'false'
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          python - <<'PY'
+          import datetime, json, os, sys
+          import requests
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import Request
+
+          prop_id = os.environ["GA4_PROPERTY_ID"].strip()
+          if not prop_id.isdigit():
+              sys.exit("ERROR: GA4_PROPERTY_ID must be the numeric Property ID (not G-XXXX or Stream ID).")
+
+          sa_info = json.loads(os.environ["GCP_SA_KEY"])
+          creds = service_account.Credentials.from_service_account_info(
+              sa_info,
+              scopes=["https://www.googleapis.com/auth/analytics.readonly"],
+          )
+          creds.refresh(Request())
+          headers = {
+              "Authorization": f"Bearer {creds.token}",
+              "Content-Type": "application/json",
+          }
+
+          base = f"https://analyticsdata.googleapis.com/v1beta/properties/{prop_id}"
+          r = requests.post(
+              f"{base}:runReport",
+              headers=headers,
+              json={
+                  "dateRanges": [{"startDate": "2026-12-01", "endDate": "today"}],
+                  "metrics": [{"name": "screenPageViews"}, {"name": "totalUsers"}],
+              },
+              timeout=30,
+          )
+          if not r.ok:
+              sys.exit(f"GA4 runReport failed ({r.status_code}): {r.text}")
+
+          rows = r.json().get("rows", [])
+          views = int(rows[0]["metricValues"][0]["value"]) if rows else 0
+          users = int(rows[0]["metricValues"][1]["value"]) if rows else 0
+
+          # Day-1 helper: include recent 30-min realtime count if historical report is still aggregating
+          try:
+              rt = requests.post(
+                  f"{base}:runRealtimeReport",
+                  headers=headers,
+                  json={"metrics": [{"name": "screenPageViews"}, {"name": "activeUsers"}]},
+                  timeout=15,
+              )
+              if rt.ok:
+                  rrows = rt.json().get("rows", [])
+                  if rrows:
+                      views = max(views, int(rrows[0]["metricValues"][0]["value"]))
+                      users = max(users, int(rrows[0]["metricValues"][1]["value"]))
+          except Exception:
+              pass
+
+          old = {}
+          if os.path.exists("stats.json"):
+              try:
+                  old = json.load(open("stats.json", encoding="utf-8"))
+              except Exception:
+                  pass
+
+          tz_tw = datetime.timezone(datetime.timedelta(hours=8))
+          now_str = datetime.datetime.now(tz_tw).strftime("%Y-%m-%d %H:%M (UTC+8)")
+          changed = (not old.get("updated")) or old.get("views") != views or old.get("users") != users
+          if changed:
+              with open("stats.json", "w", encoding="utf-8") as f:
+                  json.dump({"views": views, "users": users, "updated": now_str}, f, ensure_ascii=False)
+                  f.write("\n")
+              print(f"Updated stats.json -> views={views}, users={users}, updated={now_str}")
+          else:
+              print(f"Unchanged -> views={views}, users={users}")
+          PY
+
+      - name: Commit and push if changed
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          if git diff --quiet stats.json; then
+            echo "No stats change; skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          git commit -m "chore: update GA4 stats"
+          git push
