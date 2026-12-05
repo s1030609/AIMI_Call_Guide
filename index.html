@@ -75,15 +75,18 @@ a { color:var(--accent); }
 body[data-filter] .topbar .chip:not(.active) { opacity:.45; }
 .topbar .tools button, #menu { font:inherit; font-size:.78em; padding:3px 9px; border-radius:6px;
   white-space:nowrap; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
-.topbar .tools button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
-#menu { display:none; font-size:1.05em; padding:2px 10px; }
+.topbar .tools button.on, #menu.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+#menu { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  font-size:1.05em; line-height:1; padding:4px 9px; touch-action:manipulation; }
 .b-wake { display:none; }
 body.has-wake .b-wake { display:inline-block; }
 
 /* ---------- fixed left sidebar ---------- */
 .sidebar { position:fixed; top:var(--top); bottom:0; left:0; width:var(--side); z-index:20;
-  overflow-y:auto; padding:12px 12px 28px; background:var(--bg2); border-right:1px solid var(--line);
-  font-family:var(--font-sans); font-size:.88em; line-height:1.45; }
+  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+  padding:12px 12px 28px; background:var(--bg2); border-right:1px solid var(--line);
+  font-family:var(--font-sans); font-size:.88em; line-height:1.45;
+  transition:transform .2s ease; }
 .sidebar .home { display:block; padding:9px 12px; border-radius:8px; background:var(--card);
   color:var(--fg); text-decoration:none; font-weight:bold; }
 .sidebar .home small { display:block; font-weight:normal; color:var(--muted); font-size:.8em; }
@@ -113,7 +116,11 @@ body.has-wake .b-wake { display:inline-block; }
 .overlay { display:none; }
 
 /* ---------- main content ---------- */
-.main { margin-left:var(--side); padding-top:var(--top); }
+.main { margin-left:var(--side); padding-top:var(--top); transition:margin-left .2s ease; }
+@media (min-width: 1021px) {
+  body.side-collapsed .sidebar { transform:translateX(-100%); }
+  body.side-collapsed .main { margin-left:0; }
+}
 .wrap { max-width:820px; margin:0 auto; padding:24px 28px 80px; }
 .hero-cover, .song-cover { background-size:cover; background-position:center 20%; border-radius:12px; }
 .hero-cover { height:200px; }
@@ -255,9 +262,8 @@ footer { color:var(--muted); font-size:.8em; margin-top:56px; }
   .topbar .tools { flex:0 0 auto; order:2; }
   .topbar .legend { order:3; flex:1 0 100%; justify-content:center; gap:4px; }
   .topbar .chip { font-size:min(.74em, 3.1vw); padding:2px 6px; }
-  #menu { display:inline-block; }
   .topbar .tools .opt { display:none; }
-  .sidebar { transform:translateX(-100%); transition:transform .2s; width:min(86vw, 320px); }
+  .sidebar { transform:translateX(-100%); width:min(86vw, 320px); }
   body.nav-open .sidebar { transform:none; box-shadow:0 0 30px rgba(0,0,0,.4); }
   body.nav-open .overlay { display:block; position:fixed; inset:var(--top) 0 0 0; z-index:15;
     background:rgba(0,0,0,.35); }
@@ -296,7 +302,7 @@ footer { color:var(--muted); font-size:.8em; margin-top:56px; }
 </head>
 <body>
 <header class="topbar">
-  <button id="menu" onclick="document.body.classList.toggle('nav-open')" aria-label="目錄">☰</button>
+  <button type="button" id="menu" onclick="toggleMenu()" aria-label="展開或隱藏目錄" aria-controls="sidebar" aria-expanded="true" title="展開／隱藏左側目錄">☰</button>
   <div class="brand">🎸 愛美應援整理</div>
   <div class="legend"><button type="button" class="chip hl-clap" data-f="clap" onclick="setFilter('clap')" aria-pressed="false" title="點擊篩選「👏 紅色：拍手」">👏 紅色：拍手</button><button type="button" class="chip hl-sing" data-f="sing" onclick="setFilter('sing')" aria-pressed="false" title="點擊篩選「🗣️ 水藍色：合唱」">🗣️ 水藍色：合唱</button><button type="button" class="chip hl-dance" data-f="dance" onclick="setFilter('dance')" aria-pressed="false" title="點擊篩選「💃 紫色：舞蹈／甩毛巾」">💃 紫色：舞蹈／甩毛巾</button></div>
   <div class="tools">
@@ -320,7 +326,7 @@ footer { color:var(--muted); font-size:.8em; margin-top:56px; }
   <ul class="songlist" id="songlist"><li class="has-clap has-sing"><a href="#song-5eb5e5535582" data-target="song-5eb5e5535582" data-search="restarting!! restarting!!"><span class="num">01</span><span class="nm">🍚</span><span class="ttl"><b>ReSTARTING!!</b><small>ReSTARTING!!</small></span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i></span></a></li><li class="has-clap has-sing"><a href="#song-9965e5535582" data-target="song-9965e5535582" data-search="瞬間summer day! カザニア"><span class="num">02</span><span class="nm">🍚</span><span class="ttl"><b>瞬間SUMMER DAY!</b><small>カザニア</small></span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i></span></a></li><li class="has-sing"><a href="#song-da05e5535582" data-target="song-da05e5535582" data-search="愛世界 aimi sound"><span class="num">03</span><span class="nm">🍚</span><span class="ttl"><b>愛世界</b><small>AIMI SOUND</small></span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span></a></li><li class="has-sing"><a href="#song-baf5e5535582" data-target="song-baf5e5535582" data-search="magical destroyer magical destroyer"><span class="num">04</span><span class="nm">🍚</span><span class="ttl"><b>MAGICAL DESTROYER</b><small>MAGICAL DESTROYER</small></span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span></a></li><li class="has-clap has-dance has-sing"><a href="#song-fa95e5535582" data-target="song-fa95e5535582" data-search="煩悩☆パラダイス 煩悩☆パラダイス"><span class="num">05</span><span class="nm">🍚</span><span class="ttl"><b>煩悩☆パラダイス</b><small>煩悩☆パラダイス</small></span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span></a></li><li class="has-clap"><a href="#song-koeuta-help" data-target="song-koeuta-help" data-search="help help"><span class="num">06</span><span class="nm">🍚</span><span class="ttl"><b>HELP</b><small>HELP</small></span><span class="dots"><i class="dot d-clap" title="含拍手"></i></span></a></li><li class="has-clap has-dance has-sing"><a href="#song-1285e5535582" data-target="song-1285e5535582" data-search="ザ・センセーション help"><span class="num">07</span><span class="nm">🍚</span><span class="ttl"><b>ザ・センセーション</b><small>HELP</small></span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span></a></li><li class="has-clap has-dance has-sing"><a href="#song-koeuta-cestlavie" data-target="song-koeuta-cestlavie" data-search="c&#x27;est la vie drive live it now"><span class="num">08</span><span class="nm">🍚</span><span class="ttl"><b>C’est la vie drive</b><small>LIVE IT NOW</small></span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span></a></li><li class="has-clap has-dance has-sing"><a href="#song-3425e5535582" data-target="song-3425e5535582" data-search="オネシャス！ live it now"><span class="num">09</span><span class="nm">🍚</span><span class="ttl"><b>オネシャス！</b><small>LIVE IT NOW</small></span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span></a></li><li class="has-dance has-sing"><a href="#song-72c5e5535582" data-target="song-72c5e5535582" data-search="5&amp;i live it now"><span class="num">10</span><span class="nm">🍚</span><span class="ttl"><b>5&amp;I</b><small>LIVE IT NOW</small></span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span></a></li><li class="has-clap has-dance has-sing"><a href="#song-ba85e5535582" data-target="song-ba85e5535582" data-search="メリトクラシー live it now"><span class="num">11</span><span class="nm">🍚</span><span class="ttl"><b>メリトクラシー</b><small>LIVE IT NOW</small></span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span></a></li><li class="has-sing"><a href="#song-koeuta-stars" data-target="song-koeuta-stars" data-search="stars a/code"><span class="num">12</span><span class="nm">🍚</span><span class="ttl"><b>STARS</b><small>A/CODE</small></span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span></a></li><li class="has-dance has-sing"><a href="#song-5b95e5535582" data-target="song-5b95e5535582" data-search="what&#x27;s up fire! a/code"><span class="num">13</span><span class="nm">🍚</span><span class="ttl"><b>What’s up FIRE!</b><small>A/CODE</small></span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span></a></li><li class="has-clap has-dance has-sing"><a href="#song-5fc5e5535582" data-target="song-5fc5e5535582" data-search="キャンセルさせて人生 a/code"><span class="num">14</span><span class="nm">🍚</span><span class="ttl"><b>キャンセルさせて人生</b><small>A/CODE</small></span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span></a></li><li class="has-sing"><a href="#song-threads-dramatic" data-target="song-threads-dramatic" data-search="ドラマチック逃避行 aim star"><span class="num">15</span><span class="nm">🍚</span><span class="ttl"><b>ドラマチック逃避行</b><small>AIM STAR</small></span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span></a></li><li class="has-sing"><a href="#song-threads-ryusei" data-target="song-threads-ryusei" data-search="流星ランデブー aim star"><span class="num">16</span><span class="nm">🍚</span><span class="ttl"><b>流星ランデブー</b><small>AIM STAR</small></span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span></a></li><li class="has-sing"><a href="#song-threads-aimstar" data-target="song-threads-aimstar" data-search="aim star aim star"><span class="num">17</span><span class="nm">🍚</span><span class="ttl"><b>AIM STAR</b><small>AIM STAR</small></span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span></a></li><li id="no-match" class="no-match" style="display:none">找不到符合的歌曲</li></ul>
   
 </nav>
-<div class="overlay" onclick="document.body.classList.remove('nav-open')"></div>
+<div class="overlay" onclick="closeNav()"></div>
 <main class="main">
   <div class="wrap">
     <div id="top"></div>
@@ -909,10 +915,52 @@ function applySearch() {
 }
 document.getElementById('search').addEventListener('input', applySearch);
 
-// close slide-in menu after choosing a song
+var NARROW_MQ = window.matchMedia('(max-width: 1020px)');
+function isNarrow() { return NARROW_MQ.matches; }
+
+function syncMenuBtn() {
+  var btn = document.getElementById('menu');
+  if (!btn) return;
+  var open = isNarrow()
+    ? document.body.classList.contains('nav-open')
+    : !document.body.classList.contains('side-collapsed');
+  btn.setAttribute('aria-expanded', String(open));
+  btn.classList.toggle('on', isNarrow() && open);
+}
+
+function toggleMenu() {
+  if (isNarrow()) {
+    document.body.classList.toggle('nav-open');
+  } else {
+    var col = document.body.classList.toggle('side-collapsed');
+    try { localStorage.setItem('opt-side-collapsed', col ? '1' : ''); } catch (e) {}
+  }
+  syncMenuBtn();
+  requestAnimationFrame(updateScrollSpy);
+}
+
+function closeNav() {
+  document.body.classList.remove('nav-open');
+  syncMenuBtn();
+}
+
+if (NARROW_MQ.addEventListener) {
+  NARROW_MQ.addEventListener('change', function (e) {
+    if (!e.matches) document.body.classList.remove('nav-open');
+    syncMenuBtn();
+    requestAnimationFrame(updateScrollSpy);
+  });
+}
+
+// close slide-in menu after choosing a song on narrow screens
 document.querySelectorAll('.sidebar a').forEach(function (a) {
-  a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
+  a.addEventListener('click', function () { if (isNarrow()) closeNav(); });
 });
+
+try {
+  if (localStorage.getItem('opt-side-collapsed')) document.body.classList.add('side-collapsed');
+} catch (e) {}
+syncMenuBtn();
 
 // load public GA4 stats snapshot generated by GitHub Actions (stats.json)
 (function loadStats() {
@@ -932,11 +980,24 @@ document.querySelectorAll('.sidebar a').forEach(function (a) {
     .catch(function () {});
 })();
 
-// highlight the song currently on screen (with bottom-of-page handling)
+// highlight the song currently on screen (only gently scroll sidebar when song actually changes)
 (function () {
   var links = {};
   document.querySelectorAll('.sidebar [data-target]').forEach(function (a) { links[a.dataset.target] = a; });
   var songs = [].slice.call(document.querySelectorAll('.song'));
+  var sb = document.getElementById('sidebar');
+  var lastCur = null, sideHover = false, sideTouchedAt = 0, autoScrollingSide = false;
+
+  if (sb) {
+    sb.addEventListener('mouseenter', function () { sideHover = true; });
+    sb.addEventListener('mouseleave', function () { sideHover = false; });
+    sb.addEventListener('wheel', function () { sideTouchedAt = Date.now(); }, {passive:true});
+    sb.addEventListener('touchstart', function () { sideTouchedAt = Date.now(); }, {passive:true});
+    sb.addEventListener('scroll', function () {
+      if (!autoScrollingSide) sideTouchedAt = Date.now();
+    }, {passive:true});
+  }
+
   function update() {
     var line = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) + 44;
     var vis = songs.filter(function (el) { return el.offsetParent !== null; });
@@ -947,11 +1008,18 @@ document.querySelectorAll('.sidebar a').forEach(function (a) {
     } else {
       vis.forEach(function (el) { if (el.getBoundingClientRect().top <= line) cur = el.id; });
     }
+    var changed = cur !== lastCur;
+    lastCur = cur;
     Object.keys(links).forEach(function (k) { links[k].classList.toggle('active', k === cur); });
     var a = links[cur];
-    if (a && a.closest('.songlist')) {
-      var sb = document.getElementById('sidebar'), r = a.getBoundingClientRect(), s = sb.getBoundingClientRect();
-      if (r.top < s.top || r.bottom > s.bottom) sb.scrollTop += r.top - s.top - s.height / 2;
+    if (changed && sb && a && a.closest('.songlist') && !sideHover && (Date.now() - sideTouchedAt > 1500)) {
+      var r = a.getBoundingClientRect(), s = sb.getBoundingClientRect();
+      if (r.top < s.top + 12 || r.bottom > s.bottom - 12) {
+        autoScrollingSide = true;
+        if (r.top < s.top + 12) sb.scrollTop += r.top - s.top - 12;
+        else sb.scrollTop += r.bottom - s.bottom + 12;
+        requestAnimationFrame(function () { autoScrollingSide = false; });
+      }
     }
   }
   updateScrollSpy = update;
