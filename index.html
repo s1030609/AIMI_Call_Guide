@@ -76,11 +76,7 @@ a { color:var(--accent); }
 .topbar .legend { display:flex; gap:6px; flex:0 0 auto; }
 .topbar .tools { display:flex; gap:5px; flex:1 1 0; justify-content:flex-end; }
 .chip { display:inline-block; padding:2px 9px; border-radius:6px; font-size:.83em; white-space:nowrap; }
-.topbar .chip { font:inherit; font-size:.82em; padding:3px 10px; border:1px solid transparent;
-  cursor:pointer; transition:transform .1s, box-shadow .15s, opacity .15s; }
-.topbar .chip:hover { filter:brightness(1.08); }
-.topbar .chip.active { outline:2px solid var(--fg); outline-offset:1px; font-weight:700; }
-body[data-filter] .topbar .chip:not(.active) { opacity:.45; }
+.topbar .chip { font-size:.82em; padding:3px 10px; border:1px solid transparent; line-height:1.4; }
 .topbar .tools button, #menu { font:inherit; font-size:.78em; padding:3px 9px; border-radius:6px;
   white-space:nowrap; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
 .topbar .tools button.on, #menu.on { background:var(--accent); color:#fff; border-color:var(--accent); }
@@ -175,12 +171,6 @@ h1 { font-size:1.95em; margin:.1em 0 .4em; }
 .tag-add { color:var(--accent); border-color:var(--accent); }
 .badge-src { background:var(--card); color:var(--muted); border:1px solid var(--line); }
 .badge-sync { background:var(--dance); color:var(--dance-fg); font-weight:600; }
-.filter-banner { display:none; align-items:center; justify-content:space-between; gap:10px;
-  padding:8px 14px; border-radius:8px; margin-bottom:14px; background:var(--card);
-  border:1px solid var(--accent); font-family:var(--font-sans); font-size:.88em; }
-.filter-banner button { font:inherit; font-size:.85em; padding:2px 10px; border-radius:6px;
-  border:1px solid var(--line); background:var(--bg); color:var(--fg); cursor:pointer; }
-body[data-filter] .filter-banner { display:flex; }
 .print-legend { display:none; flex-wrap:wrap; gap:8px; margin:12px 0; }
 
 .song { border-top:2px solid var(--line); margin-top:44px; padding-top:24px; }
@@ -285,34 +275,7 @@ ruby rt { font-family:var(--font-sans); font-size:.55em; color:var(--muted); let
 body.no-ruby rt { display:none; }
 body.calls-only .lyrics .line:not(.call), body.calls-only .lyrics .gap { display:none; }
 body.calls-only .lyrics .line.call { margin:4px 0; }
-body.calls-only .song-cover, body[data-filter] .song-cover { display:none; }
-body[data-filter="clap"] .song:not(.has-clap),
-body[data-filter="sing"] .song:not(.has-sing),
-body[data-filter="dance"] .song:not(.has-dance),
-body[data-filter="clap"] #songlist li:not(.has-clap):not(.no-match),
-body[data-filter="sing"] #songlist li:not(.has-sing):not(.no-match),
-body[data-filter="dance"] #songlist li:not(.has-dance):not(.no-match),
-body[data-filter="clap"] .lyrics .line:not(.has-clap),
-body[data-filter="sing"] .lyrics .line:not(.has-sing),
-body[data-filter="dance"] .lyrics .line:not(.has-dance),
-body[data-filter="clap"] .lyrics .note.scope-sing,
-body[data-filter="clap"] .lyrics .note.scope-dance,
-body[data-filter="sing"] .lyrics .note.scope-clap,
-body[data-filter="sing"] .lyrics .note.scope-dance,
-body[data-filter="dance"] .lyrics .note.scope-clap,
-body[data-filter="dance"] .lyrics .note.scope-sing,
-body[data-filter="clap"] .lyrics .yt-inline.scope-sing,
-body[data-filter="clap"] .lyrics .yt-inline.scope-dance,
-body[data-filter="sing"] .lyrics .yt-inline.scope-clap,
-body[data-filter="sing"] .lyrics .yt-inline.scope-dance,
-body[data-filter="dance"] .lyrics .yt-inline.scope-clap,
-body[data-filter="dance"] .lyrics .yt-inline.scope-sing,
-body[data-filter] .lyrics .gap,
-body[data-filter] .plain-section { display:none; }
-body[data-filter="clap"] .setlist-ul li:not(.has-clap):not(.en-div),
-body[data-filter="sing"] .setlist-ul li:not(.has-sing):not(.en-div),
-body[data-filter="dance"] .setlist-ul li:not(.has-dance):not(.en-div) { opacity:.34; }
-body[data-filter] .lyrics .line { margin:4px 0; }
+body.calls-only .song-cover { display:none; }
 body.big .wrap { font-size:1.2em; }
 
 .song-nav { display:flex; justify-content:space-between; align-items:center; gap:8px;
@@ -358,7 +321,7 @@ footer { color:var(--muted); font-size:.8em; margin-top:56px; }
     --red:#c62828; --purple:#6a1b9a; --blue:#124a87; --gray:#666666;
   }
   * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
-  .topbar, .sidebar, .overlay, .song-nav, .filter-banner, .yt-grid, .yt-jump, .yt-inline, .site-stats, .sync-bar, .yt-undock { display:none !important; }
+  .topbar, .sidebar, .overlay, .song-nav, .yt-grid, .yt-jump, .yt-inline, .site-stats, .sync-bar, .yt-undock { display:none !important; }
   .lyrics .sync-line { padding:0 !important; margin-left:0 !important; border-left:0 !important; background:transparent !important; }
   .lyrics .sync-line::after { display:none !important; }
   .print-legend { display:flex !important; }
@@ -378,7 +341,7 @@ footer { color:var(--muted); font-size:.8em; margin-top:56px; }
 <header class="topbar">
   <button type="button" id="menu" onclick="toggleMenu()" aria-label="展開或隱藏目錄" aria-controls="sidebar" aria-expanded="true" title="展開／隱藏左側目錄">☰</button>
   <div class="brand-wrap"><a class="brand" href="#top" title="回到頂部"><span class="brand-txt">🎸 愛美應援整理</span><span class="brand-hint">↑ 回頂部</span></a></div>
-  <div class="legend"><button type="button" class="chip hl-clap" data-f="clap" onclick="setFilter('clap')" aria-pressed="false" title="點擊篩選「👏 紅色：拍手」">👏 紅色：拍手</button><button type="button" class="chip hl-sing" data-f="sing" onclick="setFilter('sing')" aria-pressed="false" title="點擊篩選「🗣️ 水藍色：合唱」">🗣️ 水藍色：合唱</button><button type="button" class="chip hl-dance" data-f="dance" onclick="setFilter('dance')" aria-pressed="false" title="點擊篩選「💃 紫色：舞蹈／甩毛巾」">💃 紫色：舞蹈／甩毛巾</button></div>
+  <div class="legend"><span class="chip hl-clap">👏 紅色：拍手</span><span class="chip hl-sing">🗣️ 水藍色：合唱</span><span class="chip hl-dance">💃 紫色：舞蹈／甩毛巾</span></div>
   <div class="tools">
     <button class="opt b-ruby on" onclick="tog('no-ruby')" aria-pressed="true">拼音</button>
     <button class="opt b-calls-only" onclick="tog('calls-only')" aria-pressed="false">只看應援</button>
@@ -404,15 +367,11 @@ footer { color:var(--muted); font-size:.8em; margin-top:56px; }
 <main class="main">
   <div class="wrap">
     <div id="top"></div>
-    <div class="filter-banner" id="filter-banner">
-      <span id="filter-text"></span>
-      <button type="button" onclick="setFilter('')">顯示全部</button>
-    </div>
     <div class="hero-cover cv0"></div>
     <div class="page-icon">🎸</div>
     <h1>愛美應援整理｜愛美 (AIMI) 演唱會 Call本</h1>
     <div class="print-legend"><span class="chip hl-clap">👏 紅色：拍手</span><span class="chip hl-sing">🗣️ 水藍色：合唱</span><span class="chip hl-dance">💃 紫色：舞蹈／甩毛巾</span><span class="chip hl-dance c-blue">紫底＋藍字：舞蹈＆合唱</span></div>
-    <p>此處彙整了一些網路上的call本，僅供參考</p><div class="site-meta"><span class="site-updated" title="僅於網頁內容或功能更新時變動（不含瀏覽統計自動更新）">🕒 最後更新 <b>2026/12/06 10:47</b> (UTC+8)</span><div id="site-stats" class="site-stats" hidden></div></div>
+    <p>此處彙整了一些網路上的call本，僅供參考</p><div class="site-meta"><span class="site-updated" title="僅於網頁內容或功能更新時變動（不含瀏覽統計自動更新）">🕒 最後更新 <b>2026/12/06 10:49</b> (UTC+8)</span><div id="site-stats" class="site-stats" hidden></div></div>
 <div class="card"><h3>【代表色】❤️💜</h3>
 <p>愛美的代表色是<span class="c-red">紅</span><span class="c-purple">紫</span>，但這種顏色的螢光棒很少，所以請用<span class="c-red">紅</span>和<span class="c-purple">紫</span>來應援吧</p>
 </div>
@@ -785,7 +744,6 @@ footer { color:var(--muted); font-size:.8em; margin-top:56px; }
 </main>
 <script>
 var OPTS = {'no-ruby':true, 'calls-only':false, 'serif':false, 'big':false};
-var FILTER_NAME = {clap:'👏 紅色：拍手', sing:'🗣️ 水藍色：合唱', dance:'💃 紫色：舞蹈／甩毛巾'};
 var wakeLock = null, wakeWanted = false, updateScrollSpy = function () {};
 
 var ytApiState = 'idle', ytApiQueue = [], ytPlayers = {}, ytPendingSeek = {};
@@ -1236,46 +1194,6 @@ function theme() {
   syncBtns();
 }
 
-function syncSongNav() {
-  var f = document.body.getAttribute('data-filter') || '';
-  var all = [].slice.call(document.querySelectorAll('.song'));
-  var vis = f ? all.filter(function (s) { return s.classList.contains('has-' + f); }) : all;
-  vis.forEach(function (s, i) {
-    var nav = s.querySelector('.song-nav');
-    if (!nav) return;
-    var p = nav.querySelector('.nav-prev'), n = nav.querySelector('.nav-next');
-    var ps = vis[i - 1], ns = vis[i + 1];
-    if (p) {
-      p.style.visibility = ps ? '' : 'hidden';
-      if (ps) { p.href = '#' + ps.id; p.textContent = '← ' + ps.dataset.label; }
-    }
-    if (n) {
-      n.style.visibility = ns ? '' : 'hidden';
-      if (ns) { n.href = '#' + ns.id; n.textContent = ns.dataset.label + ' →'; }
-    }
-  });
-}
-
-function setFilter(kind) {
-  var cur = document.body.getAttribute('data-filter') || '';
-  var next = (!kind || cur === kind) ? '' : kind;
-  if (next) document.body.setAttribute('data-filter', next);
-  else document.body.removeAttribute('data-filter');
-  document.querySelectorAll('.topbar .chip[data-f]').forEach(function (b) {
-    var on = b.dataset.f === next;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-pressed', String(on));
-  });
-  if (next) document.getElementById('filter-text').textContent = '目前僅顯示：' + FILTER_NAME[next];
-  applySearch();
-  syncSongNav();
-  if (next) {
-    var first = document.querySelector('.song.has-' + next);
-    if (first && window.scrollY > 300) first.scrollIntoView();
-  }
-  requestAnimationFrame(updateScrollSpy);
-}
-
 async function acquireWake() {
   try {
     wakeLock = await navigator.wakeLock.request('screen');
@@ -1376,29 +1294,6 @@ function selectSetlist(id, persist) {
   syncBtns();
 })();
 
-// update empty state when filtering (guards optional #search input)
-function applySearch() {
-  var inp = document.getElementById('search');
-  var q = inp ? inp.value.replace(/[’‘`]/g, "'").trim().toLowerCase() : '';
-  var f = document.body.getAttribute('data-filter') || '';
-  var shown = 0;
-  document.querySelectorAll('#songlist li:not(.no-match)').forEach(function (li) {
-    var matchText = !q || li.firstChild.dataset.search.indexOf(q) >= 0;
-    var matchFilter = !f || li.classList.contains('has-' + f);
-    li.style.display = matchText ? '' : 'none';
-    if (matchText && matchFilter) shown++;
-  });
-  document.querySelectorAll('#plainlist li').forEach(function (li) {
-    li.style.display = !q || li.firstChild.dataset.search.indexOf(q) >= 0 ? '' : 'none';
-  });
-  var nm = document.getElementById('no-match');
-  if (nm) nm.style.display = shown === 0 ? '' : 'none';
-}
-(function () {
-  var inp = document.getElementById('search');
-  if (inp) inp.addEventListener('input', applySearch);
-})();
-
 var NARROW_MQ = window.matchMedia('(max-width: 1020px)');
 function isNarrow() { return NARROW_MQ.matches; }
 
@@ -1436,19 +1331,9 @@ if (NARROW_MQ.addEventListener) {
   });
 }
 
-// close slide-in menu after choosing a song; clear color filter if target song is hidden
+// close slide-in menu after choosing a song on narrow screens
 document.querySelectorAll('.sidebar a').forEach(function (a) {
-  a.addEventListener('click', function () {
-    var tid = a.dataset.target;
-    if (tid && document.body.hasAttribute('data-filter')) {
-      var sec = document.getElementById(tid);
-      if (sec && sec.offsetParent === null) {
-        setFilter('');
-        requestAnimationFrame(function () { sec.scrollIntoView(); });
-      }
-    }
-    if (isNarrow()) closeNav();
-  });
+  a.addEventListener('click', function () { if (isNarrow()) closeNav(); });
 });
 
 try {
