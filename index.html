@@ -876,6 +876,10 @@ function tickSync() {
   var rec = ytPlayers[activeSyncVid];
   if (!rec || !rec.ready || !rec.player || typeof rec.player.getCurrentTime !== 'function') return;
   var t = rec.player.getCurrentTime();
+  if (rec.seekGuardUntil) {
+    if (Date.now() < rec.seekGuardUntil && Math.abs(t - rec.seekTarget) > 1.5) return;
+    rec.seekGuardUntil = 0;
+  }
   var sec = document.querySelector('section.song[data-sync-vid="' + activeSyncVid + '"]');
   if (!sec) return;
   var idx = setActiveLyric(sec, t, true);
@@ -950,14 +954,42 @@ function mountPlainYT(el, vid, start) {
   el.replaceWith(ifr);
 }
 
-function playSyncedYT(card, el, vid, startSec) {
+function seekKeepState(vid, rec, t) {
+  var S = (window.YT && window.YT.PlayerState) || {UNSTARTED:-1, ENDED:0, PLAYING:1, PAUSED:2, BUFFERING:3, CUED:5};
+  var st = (typeof rec.player.getPlayerState === 'function') ? rec.player.getPlayerState() : S.PAUSED;
+  if (st === S.PLAYING || st === S.BUFFERING) {
+    rec.seekTarget = t;
+    rec.seekGuardUntil = Date.now() + 500;
+    rec.player.seekTo(t, true);
+    setSyncStatus(vid, '▶ 跳轉至 ' + fmtSec(t) + '…', true);
+    if (activeSyncVid === vid) startSyncTimer();
+  } else if (st === S.PAUSED) {
+    // Per YouTube IFrame API spec, seekTo() keeps a PAUSED player paused while moving the scrubber.
+    rec.player.seekTo(t, true);
+    setSyncStatus(vid, '⏸ 已跳至 ' + fmtSec(t) + '（維持暫停）', false);
+  } else {
+    // UNSTARTED / CUED / ENDED: seekTo() would auto-play, so use cueVideoById() to stay paused.
+    if (typeof rec.player.cueVideoById === 'function') {
+      rec.player.cueVideoById({videoId: vid, startSeconds: t});
+    }
+    setSyncStatus(vid, '⏸ 已定位至 ' + fmtSec(t) + '（維持暫停）', false);
+  }
+}
+
+function playSyncedYT(card, el, vid, startSec, autoPlay) {
+  var wantPlay = autoPlay !== false;
   var existing = ytPlayers[vid];
   if (existing) {
     if (existing.ready && existing.player) {
-      if (typeof startSec === 'number') existing.player.seekTo(startSec, true);
-      existing.player.playVideo();
+      if (wantPlay) {
+        if (typeof startSec === 'number') existing.player.seekTo(startSec, true);
+        existing.player.playVideo();
+      } else if (typeof startSec === 'number') {
+        seekKeepState(vid, existing, startSec);
+      }
     } else if (typeof startSec === 'number') {
       ytPendingSeek[vid] = startSec;
+      if (wantPlay) existing.wantPlay = true;
     }
     return;
   }
@@ -965,7 +997,7 @@ function playSyncedYT(card, el, vid, startSec) {
   if (targetStart > 0) ytPendingSeek[vid] = targetStart;
   var label = el.getAttribute('aria-label') || 'YouTube';
   var isWeb = (location.protocol === 'http:' || location.protocol === 'https:');
-  var q = 'autoplay=1&rel=0&playsinline=1&enablejsapi=1'
+  var q = 'autoplay=' + (wantPlay ? '1' : '0') + '&rel=0&playsinline=1&enablejsapi=1'
     + (targetStart > 0 ? '&start=' + Math.floor(targetStart) : '')
     + (isWeb ? '&origin=' + encodeURIComponent(location.origin) : '');
   var ifr = document.createElement('iframe');
@@ -981,7 +1013,9 @@ function playSyncedYT(card, el, vid, startSec) {
     setSyncStatus(vid, '⚠️ 本機檔案（file://）無法啟用歌詞同步，請由線上網址開啟', false);
     return;
   }
-  setSyncStatus(vid, '⏳ 連接 YouTube 同步播放器…', false);
+  setSyncStatus(vid, wantPlay
+    ? '⏳ 連接 YouTube 同步播放器…'
+    : ('⏸ 已定位至 ' + fmtSec(targetStart) + '（維持暫停，連接同步中…）'), false);
 
   var fallbackTimer = setTimeout(function () {
     var rec = ytPlayers[vid];
@@ -990,7 +1024,7 @@ function playSyncedYT(card, el, vid, startSec) {
     }
   }, 7000);
 
-  ytPlayers[vid] = {player: null, ready: false, active: false};
+  ytPlayers[vid] = {player: null, ready: false, active: false, wantPlay: wantPlay, initStart: Math.floor(targetStart)};
   ensureYTApi(function (failed) {
     if (failed || !(window.YT && window.YT.Player)) {
       clearTimeout(fallbackTimer);
@@ -1005,24 +1039,31 @@ function playSyncedYT(card, el, vid, startSec) {
           var rec = ytPlayers[vid];
           if (!rec) return;
           rec.ready = true;
-          rec.active = true;
-          activeSyncVid = vid;
-          dockSuppressedVid = null;
-          if (typeof ytPendingSeek[vid] === 'number') {
-            var target = ytPendingSeek[vid];
-            delete ytPendingSeek[vid];
-            if (Math.abs((ev.target.getCurrentTime ? ev.target.getCurrentTime() : 0) - target) > 1.2) {
+          var hasPending = typeof ytPendingSeek[vid] === 'number';
+          var target = hasPending ? ytPendingSeek[vid] : 0;
+          if (hasPending) delete ytPendingSeek[vid];
+          var stNow = ev.target.getPlayerState ? ev.target.getPlayerState() : -1;
+          if (rec.wantPlay || stNow === YT.PlayerState.PLAYING) {
+            rec.active = true;
+            activeSyncVid = vid;
+            dockSuppressedVid = null;
+            if (hasPending && Math.abs((ev.target.getCurrentTime ? ev.target.getCurrentTime() : 0) - target) > 1.2) {
               try { ev.target.seekTo(target, true); } catch (e) {}
             }
-          }
-          var stNow = ev.target.getPlayerState ? ev.target.getPlayerState() : -1;
-          if (stNow === YT.PlayerState.PLAYING) {
-            startSyncTimer();
+            if (stNow === YT.PlayerState.PLAYING) {
+              startSyncTimer();
+            } else {
+              setSyncStatus(vid, '🎵 同步已連線 · 播放後自動高亮，點歌詞可跳轉', false);
+              try { ev.target.playVideo(); } catch (e) {}
+            }
+            updateYTDock();
           } else {
-            setSyncStatus(vid, '🎵 同步已連線 · 播放後自動高亮，點歌詞可跳轉', false);
-            try { ev.target.playVideo(); } catch (e) {}
+            // Mounted from a paused lyric click: cue exact timestamp without starting playback.
+            if (hasPending && Math.abs(target - rec.initStart) > 0.05 && typeof ev.target.cueVideoById === 'function') {
+              try { ev.target.cueVideoById({videoId: vid, startSeconds: target}); } catch (e) {}
+            }
+            setSyncStatus(vid, '⏸ 已定位至 ' + fmtSec(hasPending ? target : rec.initStart) + '（維持暫停）', false);
           }
-          updateYTDock();
         },
         onStateChange: function (ev) {
           var st = ev.data;
@@ -1036,6 +1077,7 @@ function playSyncedYT(card, el, vid, startSec) {
                 ytPlayers[other].active = false;
               }
             });
+            rec.wantPlay = true;
             rec.active = true;
             if (activeSyncVid && activeSyncVid !== vid) clearSyncHighlight(activeSyncVid);
             activeSyncVid = vid;
@@ -1056,7 +1098,7 @@ function playSyncedYT(card, el, vid, startSec) {
               clearSyncHighlight(vid);
               var secE = document.querySelector('section.song[data-sync-vid="' + vid + '"]');
               if (secE) secE.__syncIdx = -1;
-              setSyncStatus(vid, '🎵 播放完畢 · 點歌詞可重播對應段落', false);
+              setSyncStatus(vid, '🎵 播放完畢 · 點歌詞可定位段落', false);
               activeSyncVid = null;
               dockSuppressedVid = null;
               updateYTDock();
@@ -1076,13 +1118,13 @@ function playYT(el, seekTo) {
   if (!card) return;
   var vid = card.dataset.vid, start = parseInt(card.dataset.start || '0', 10);
   if (card.dataset.sync === '1') {
-    playSyncedYT(card, el, vid, typeof seekTo === 'number' ? seekTo : start);
+    playSyncedYT(card, el, vid, typeof seekTo === 'number' ? seekTo : start, true);
     return;
   }
   mountPlainYT(el, vid, typeof seekTo === 'number' ? seekTo : start);
 }
 
-// click any synced lyric line to seek / start playback at that timestamp
+// click any synced lyric line to seek WITHOUT toggling play/pause state
 document.addEventListener('click', function (e) {
   var line = e.target.closest && e.target.closest('.sync-line[data-t]');
   if (!line) return;
@@ -1095,21 +1137,21 @@ document.addEventListener('click', function (e) {
   var t = parseFloat(line.dataset.t);
   if (isNaN(t)) return;
   setActiveLyric(sec, t, false);
-  setSyncStatus(vid, '▶ 跳轉至 ' + fmtSec(t) + '…', true);
   var rec = ytPlayers[vid];
   if (rec && rec.ready && rec.player) {
-    rec.active = true;
-    activeSyncVid = vid;
-    rec.player.seekTo(t, true);
-    rec.player.playVideo();
-    startSyncTimer();
-    updateYTDock();
+    seekKeepState(vid, rec, t);
     return;
   }
   var card = sec.querySelector('.yt-card[data-vid="' + vid + '"]');
   var frame = card ? card.querySelector('.yt-frame') : null;
-  if (card && frame) playSyncedYT(card, frame, vid, t);
-  else if (rec) ytPendingSeek[vid] = t;
+  if (card && frame) {
+    playSyncedYT(card, frame, vid, t, false);
+  } else if (rec) {
+    ytPendingSeek[vid] = t;
+    setSyncStatus(vid, rec.wantPlay
+      ? ('▶ 跳轉至 ' + fmtSec(t) + '…')
+      : ('⏸ 已定位至 ' + fmtSec(t) + '（維持暫停）'), !!rec.wantPlay);
+  }
 });
 
 window.addEventListener('wheel', function (e) {
