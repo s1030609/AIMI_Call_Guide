@@ -1,0 +1,72 @@
+# 愛美應援整理｜愛美 (AIMI) 演唱會 Call本
+
+> 粉絲彙整的聲優歌手愛美（AIMI）個人演唱會繁體中文應援 Call 本與巡演歌單網站。收錄 17 首歌曲應援教學（其中 12 首支援 YouTube 歌詞同步播放）與 2 場巡迴共 7 個場次的官方歌單。
+
+- 網站網址：https://s1030609.github.io/AIMI_Call_Guide/
+- 最後更新：2026/12/07 21:27 (UTC+8)
+- 代表色：紅紫（螢光棒建議使用紅色＋紫色）
+- 顏色圖例：紅色＝拍手、水藍色＝合唱、紫色＝舞蹈／甩毛巾、紫底＋藍字＝舞蹈＆合唱
+- 性質聲明：此處彙整了一些網路上的 call 本，僅供參考。
+
+## 主要功能
+
+- **全 17 首應援整理**：保留日文原詞，附羅馬拼音（可開關）、三色應援標註與官方 MV／Live／音源內嵌試聽。
+- **YouTube 歌詞同步（12 首）**：播放中即時高亮目前演唱行、自動捲動與右下角迷你浮動播放器；點擊歌詞行可直接跳轉進度且不改變播放／暫停狀態。
+- **巡演場次歌單（7 場）**：左側目錄可切換「全部歌曲／場次歌單」，已收錄應援的曲目可直接點擊跳轉。
+- **閱讀輔助**：只看應援模式、黑體／明體切換、大字模式、螢幕恆亮（Wake Lock）、依系統自動深淺色主題。
+
+## 收錄應援曲目（共 17 首）
+
+- [01. ReSTARTING!!](https://s1030609.github.io/AIMI_Call_Guide/#song-5eb5e5535582)：收錄於《ReSTARTING!!》（拍手／合唱，支援歌詞同步）
+- [02. 瞬間SUMMER DAY!](https://s1030609.github.io/AIMI_Call_Guide/#song-9965e5535582)：收錄於《カザニア》（拍手／合唱）
+- [03. 愛世界](https://s1030609.github.io/AIMI_Call_Guide/#song-da05e5535582)：收錄於《AIMI SOUND》（合唱，支援歌詞同步）
+- [04. MAGICAL DESTROYER](https://s1030609.github.io/AIMI_Call_Guide/#song-baf5e5535582)：收錄於《MAGICAL DESTROYER》（合唱，支援歌詞同步）
+- [05. 煩悩☆パラダイス](https://s1030609.github.io/AIMI_Call_Guide/#song-fa95e5535582)：收錄於《煩悩☆パラダイス》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [06. HELP](https://s1030609.github.io/AIMI_Call_Guide/#song-koeuta-help)：收錄於《HELP》（拍手，支援歌詞同步）
+- [07. ザ・センセーション](https://s1030609.github.io/AIMI_Call_Guide/#song-1285e5535582)：收錄於《HELP》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [08. C’est la vie drive](https://s1030609.github.io/AIMI_Call_Guide/#song-koeuta-cestlavie)：收錄於《LIVE IT NOW》（拍手／合唱／舞蹈／甩毛巾）
+- [09. オネシャス！](https://s1030609.github.io/AIMI_Call_Guide/#song-3425e5535582)：收錄於《LIVE IT NOW》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [10. 5&I](https://s1030609.github.io/AIMI_Call_Guide/#song-72c5e5535582)：收錄於《LIVE IT NOW》（合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [11. メリトクラシー](https://s1030609.github.io/AIMI_Call_Guide/#song-ba85e5535582)：收錄於《LIVE IT NOW》（拍手／合唱／舞蹈／甩毛巾）
+- [12. STARS](https://s1030609.github.io/AIMI_Call_Guide/#song-koeuta-stars)：收錄於《A/CODE》（合唱，支援歌詞同步）
+- [13. What’s up FIRE!](https://s1030609.github.io/AIMI_Call_Guide/#song-5b95e5535582)：收錄於《A/CODE》（合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [14. キャンセルさせて人生](https://s1030609.github.io/AIMI_Call_Guide/#song-5fc5e5535582)：收錄於《A/CODE》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [15. ドラマチック逃避行](https://s1030609.github.io/AIMI_Call_Guide/#song-threads-dramatic)：收錄於《AIM STAR》（合唱，支援歌詞同步）
+- [16. 流星ランデブー](https://s1030609.github.io/AIMI_Call_Guide/#song-threads-ryusei)：收錄於《AIM STAR》（合唱）
+- [17. AIM STAR](https://s1030609.github.io/AIMI_Call_Guide/#song-threads-aimstar)：收錄於《AIM STAR》（合唱）
+
+## 演唱會巡演歌單（共 2 巡迴 7 場）
+
+### AIMI LIVE TOUR 2025 "NEW WORLD"
+
+- **2025/11/01 神奈川場**（2025/11/01（六） · YOKOHAMA Bay Hall · 共 16 首，含 8 首應援連結）
+  - 本篇：01. NEO ELDOLADO / 02. Noise in me / 03. AthisCode / 04. MAGICAL DESTROYER / 05. キャンセルさせて人生 / 06. C'est la vie drive / 07. LIGHTS / 08. What's up FIRE! / 09. STARS / 10. ザ・センセーション / 11. HELP / 12. will / 13. ドレス / 14. CROWNED
+  - ENCORE：EN1. 不完全ドリーマー / EN2. メリトクラシー
+- **2025/11/03 大阪場**（2025/11/03（一） · なんばHatch · 共 16 首，含 8 首應援連結）
+  - 本篇：01. NEO ELDOLADO / 02. Noise in me / 03. AthisCode / 04. MAGICAL DESTROYER / 05. キャンセルさせて人生 / 06. C'est la vie drive / 07. LIGHTS / 08. What's up FIRE! / 09. STARS / 10. ザ・センセーション / 11. HELP / 12. will / 13. ドレス / 14. CROWNED
+  - ENCORE：EN1. 不完全ドリーマー / EN2. メリトクラシー
+- **2025/11/29 愛知場**（2025/11/29（六） · ダイアモンドホール · 共 16 首，含 8 首應援連結）
+  - 本篇：01. NEO ELDOLADO / 02. Noise in me / 03. AthisCode / 04. MAGICAL DESTROYER / 05. キャンセルさせて人生 / 06. C'est la vie drive / 07. LIGHTS / 08. What's up FIRE! / 09. STARS / 10. ザ・センセーション / 11. HELP / 12. will / 13. ドレス / 14. CROWNED
+  - ENCORE：EN1. MAYDAY / EN2. メリトクラシー
+- **2026/04/25 台北場**（2026/04/25（六） · MOONDOG · 共 16 首，含 8 首應援連結）
+  - 本篇：01. NEO ELDOLADO / 02. Noise in me / 03. AthisCode / 04. MAGICAL DESTROYER / 05. キャンセルさせて人生 / 06. C'est la vie drive / 07. LIGHTS / 08. What's up FIRE! / 09. STARS / 10. ザ・センセーション / 11. HELP / 12. will / 13. ドレス / 14. CROWNED
+  - ENCORE：EN1. MAYDAY / EN2. メリトクラシー
+
+### AIMI ASIA TOUR 2026 "STAR RISING"
+
+- **2026/11/07 首爾場**（2026/11/07（六） · GABIN ART HALL · 共 19 首，含 10 首應援連結）
+  - 本篇：01. ドラマチック逃避行 / 02. C'est la vie drive / 03. ReSTARTING!! / 04. エスケープ / Twinkle Starry Night (樂團演奏) / 05. カザニア / 06. 流星ランデブー / 07. スターリア / 08. What's up FIRE! / 09. We're the stars / 10. ステラメロウディ / 11. STARS / 12. HELP / 13. NEO ELDOLADO / 14. メリトクラシー / 15. AthisCode / 16. AIM STAR
+  - ENCORE：EN1. LIVE for LIFE 〜狼たちの夜〜 / EN2. 星になれたら / EN3. 愛世界
+- **2026/11/15 香港場**（2026/11/15（日） · TIDES · 共 19 首，含 10 首應援連結）
+  - 本篇：01. ドラマチック逃避行 / 02. C'est la vie drive / 03. ReSTARTING!! / 04. エスケープ / Twinkle Starry Night (樂團演奏) / 05. カザニア / 06. 流星ランデブー / 07. スターリア / 08. What's up FIRE! / 09. We're the stars / 10. ステラメロウディ / 11. STARS / 12. HELP / 13. NEO ELDOLADO / 14. メリトクラシー / 15. AthisCode / 16. AIM STAR
+  - ENCORE：EN1. Link / EN2. 星になれたら / EN3. 愛世界
+- **2026/12/05 台北場**（2026/12/05（六） · MOONDOG · 共 19 首，含 10 首應援連結）
+  - 本篇：01. ドラマチック逃避行 / 02. C'est la vie drive / 03. ReSTARTING!! / 04. エスケープ / Twinkle Starry Night (樂團演奏) / 05. カザニア / 06. 流星ランデブー / 07. スターリア / 08. What's up FIRE! / 09. We're the stars / 10. ステラメロウディ / 11. STARS / 12. HELP / 13. NEO ELDOLADO / 14. メリトクラシー / 15. AthisCode / 16. AIM STAR
+  - ENCORE：EN1. LIVE for LIFE 〜狼たちの夜〜 / EN2. 星になれたら / EN3. 愛世界
+
+## 資料來源
+
+- [愛美ソロ曲レクチャー（Notion，原作者：2157）](https://enchanting-salto-eb7.notion.site/4f15e553558282b08c3f018edbf40c5a)
+- [こえうたのおと](https://koeutanote.hateblo.jp/)（補充 HELP、C’est la vie drive、STARS，並交叉整併 7 首重疊曲目）
+- [@okomaison_taiwan（おこめぞん台湾支部）Threads](https://www.threads.com/@okomaison_taiwan/post/Dgg9NgFk3M_)（補充《AIM STAR》EP 3 曲）
+- 歌詞同步時間軸參考公開資料庫 [LRCLIB](https://lrclib.net/)。
