@@ -2,7 +2,7 @@ name: Update GA4 Public Stats
 
 on:
   schedule:
-    - cron: '0 */2 * * *' # every 2 hours
+    - cron: '0 16 * * *' # once daily at 00:00 (UTC+8)
   workflow_dispatch:
 
 permissions:

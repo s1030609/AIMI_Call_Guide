@@ -1,38 +1,39 @@
 # 愛美應援整理｜愛美 (AIMI) 演唱會 Call本
 
-> 粉絲彙整的聲優歌手愛美（AIMI）個人演唱會繁體中文應援 Call 本與巡演歌單網站。收錄 17 首歌曲應援教學（其中 12 首支援 YouTube 歌詞同步播放）與 2 場巡迴共 7 個場次的官方歌單。
+> 粉絲彙整的聲優歌手愛美（AIMI）個人演唱會繁體中文應援 Call 本與巡演歌單網站。收錄 17 首歌曲應援教學（其中 13 首支援 YouTube 歌詞同步播放）與 2 場巡迴共 7 個場次的官方歌單。
 
-- 網站網址：https://s1030609.github.io/AIMI_Call_Guide/
-- 最後更新：2026/12/07 23:05 (UTC+8)
+- 網站首頁（全曲一頁版）：https://s1030609.github.io/AIMI_Call_Guide/
+- 巡演歌單專頁（7 場完整總覽）：https://s1030609.github.io/AIMI_Call_Guide/setlists/
+- 最後更新：2026/12/13 21:07 (UTC+8)
 - 顏色圖例：黃色＝拍手、藍色＝合唱、粉色＝舞蹈／甩毛巾、粉底＋藍字＝舞蹈＆合唱
 - 性質聲明：此處彙整了一些網路上的 call 本，僅供參考，參考來源標註於網頁底部。
 
 ## 主要功能
 
-- **全 17 首應援整理**：保留日文原詞，附羅馬拼音（可開關）、三色應援標註與官方 MV／Live／音源內嵌試聽。
-- **YouTube 歌詞同步（12 首）**：播放中即時高亮目前演唱行、自動捲動與右下角迷你浮動播放器；點擊歌詞行可直接跳轉進度且不改變播放／暫停狀態。
-- **巡演場次歌單（7 場）**：左側目錄可切換「全部歌曲／場次歌單」，已收錄應援的曲目可直接點擊跳轉。
+- **全 17 首應援整理**：保留日文原詞，附羅馬拼音（可開關）、三色應援標註與官方 MV／Live／音源內嵌試聽，並提供各曲獨立網址。
+- **YouTube 歌詞同步（13 首）**：播放中即時高亮目前演唱行、自動捲動與右下角迷你浮動播放器；點擊歌詞行可直接跳轉進度且不改變播放／暫停狀態。
+- **巡演場次歌單（7 場）**：左側目錄可切換「全部歌曲／場次歌單」，另設 [巡演歌單專頁](https://s1030609.github.io/AIMI_Call_Guide/setlists/) 提供完整比較與直達連結。
 - **閱讀輔助**：只看應援模式、黑體／明體切換、大字模式、螢幕恆亮（Wake Lock）、依系統自動深淺色主題。
 
-## 收錄應援曲目（共 17 首）
+## 收錄應援曲目（共 17 首，各曲獨立頁面）
 
-- [01. ReSTARTING!!](https://s1030609.github.io/AIMI_Call_Guide/#song-5eb5e5535582)：收錄於《ReSTARTING!!》（拍手／合唱，支援歌詞同步）
-- [02. 瞬間SUMMER DAY!](https://s1030609.github.io/AIMI_Call_Guide/#song-9965e5535582)：收錄於《カザニア》（拍手／合唱）
-- [03. 愛世界](https://s1030609.github.io/AIMI_Call_Guide/#song-da05e5535582)：收錄於《AIMI SOUND》（合唱，支援歌詞同步）
-- [04. MAGICAL DESTROYER](https://s1030609.github.io/AIMI_Call_Guide/#song-baf5e5535582)：收錄於《MAGICAL DESTROYER》（合唱，支援歌詞同步）
-- [05. 煩悩☆パラダイス](https://s1030609.github.io/AIMI_Call_Guide/#song-fa95e5535582)：收錄於《煩悩☆パラダイス》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
-- [06. HELP](https://s1030609.github.io/AIMI_Call_Guide/#song-koeuta-help)：收錄於《HELP》（拍手，支援歌詞同步）
-- [07. ザ・センセーション](https://s1030609.github.io/AIMI_Call_Guide/#song-1285e5535582)：收錄於《HELP》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
-- [08. C’est la vie drive](https://s1030609.github.io/AIMI_Call_Guide/#song-koeuta-cestlavie)：收錄於《LIVE IT NOW》（拍手／合唱／舞蹈／甩毛巾）
-- [09. オネシャス！](https://s1030609.github.io/AIMI_Call_Guide/#song-3425e5535582)：收錄於《LIVE IT NOW》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
-- [10. 5&I](https://s1030609.github.io/AIMI_Call_Guide/#song-72c5e5535582)：收錄於《LIVE IT NOW》（合唱／舞蹈／甩毛巾，支援歌詞同步）
-- [11. メリトクラシー](https://s1030609.github.io/AIMI_Call_Guide/#song-ba85e5535582)：收錄於《LIVE IT NOW》（拍手／合唱／舞蹈／甩毛巾）
-- [12. STARS](https://s1030609.github.io/AIMI_Call_Guide/#song-koeuta-stars)：收錄於《A/CODE》（合唱，支援歌詞同步）
-- [13. What’s up FIRE!](https://s1030609.github.io/AIMI_Call_Guide/#song-5b95e5535582)：收錄於《A/CODE》（合唱／舞蹈／甩毛巾，支援歌詞同步）
-- [14. キャンセルさせて人生](https://s1030609.github.io/AIMI_Call_Guide/#song-5fc5e5535582)：收錄於《A/CODE》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
-- [15. ドラマチック逃避行](https://s1030609.github.io/AIMI_Call_Guide/#song-threads-dramatic)：收錄於《AIM STAR》（合唱，支援歌詞同步）
-- [16. 流星ランデブー](https://s1030609.github.io/AIMI_Call_Guide/#song-threads-ryusei)：收錄於《AIM STAR》（合唱）
-- [17. AIM STAR](https://s1030609.github.io/AIMI_Call_Guide/#song-threads-aimstar)：收錄於《AIM STAR》（合唱）
+- [01. ReSTARTING!!](https://s1030609.github.io/AIMI_Call_Guide/songs/restarting/)：收錄於《ReSTARTING!!》（拍手／合唱，支援歌詞同步）
+- [02. 瞬間SUMMER DAY!](https://s1030609.github.io/AIMI_Call_Guide/songs/shunkan-summer-day/)：收錄於《カザニア》（拍手／合唱，支援歌詞同步）
+- [03. 愛世界](https://s1030609.github.io/AIMI_Call_Guide/songs/aisekai/)：收錄於《AIMI SOUND》（合唱，支援歌詞同步）
+- [04. MAGICAL DESTROYER](https://s1030609.github.io/AIMI_Call_Guide/songs/magical-destroyer/)：收錄於《MAGICAL DESTROYER》（合唱，支援歌詞同步）
+- [05. 煩悩☆パラダイス](https://s1030609.github.io/AIMI_Call_Guide/songs/bonnou-paradise/)：收錄於《煩悩☆パラダイス》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [06. HELP](https://s1030609.github.io/AIMI_Call_Guide/songs/help/)：收錄於《HELP》（拍手，支援歌詞同步）
+- [07. ザ・センセーション](https://s1030609.github.io/AIMI_Call_Guide/songs/the-sensation/)：收錄於《HELP》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [08. C’est la vie drive](https://s1030609.github.io/AIMI_Call_Guide/songs/cest-la-vie-drive/)：收錄於《LIVE IT NOW》（拍手／合唱／舞蹈／甩毛巾）
+- [09. オネシャス！](https://s1030609.github.io/AIMI_Call_Guide/songs/oneshasu/)：收錄於《LIVE IT NOW》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [10. 5&I](https://s1030609.github.io/AIMI_Call_Guide/songs/5-and-i/)：收錄於《LIVE IT NOW》（合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [11. メリトクラシー](https://s1030609.github.io/AIMI_Call_Guide/songs/meritocracy/)：收錄於《LIVE IT NOW》（拍手／合唱／舞蹈／甩毛巾）
+- [12. STARS](https://s1030609.github.io/AIMI_Call_Guide/songs/stars/)：收錄於《A/CODE》（合唱，支援歌詞同步）
+- [13. What’s up FIRE!](https://s1030609.github.io/AIMI_Call_Guide/songs/whats-up-fire/)：收錄於《A/CODE》（合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [14. キャンセルさせて人生](https://s1030609.github.io/AIMI_Call_Guide/songs/cancel-sasete-jinsei/)：收錄於《A/CODE》（拍手／合唱／舞蹈／甩毛巾，支援歌詞同步）
+- [15. ドラマチック逃避行](https://s1030609.github.io/AIMI_Call_Guide/songs/dramatic-touhikou/)：收錄於《AIM STAR》（合唱，支援歌詞同步）
+- [16. 流星ランデブー](https://s1030609.github.io/AIMI_Call_Guide/songs/ryusei-rendezvous/)：收錄於《AIM STAR》（合唱）
+- [17. AIM STAR](https://s1030609.github.io/AIMI_Call_Guide/songs/aim-star/)：收錄於《AIM STAR》（合唱）
 
 ## 演唱會巡演歌單（共 2 巡迴 7 場）
 
