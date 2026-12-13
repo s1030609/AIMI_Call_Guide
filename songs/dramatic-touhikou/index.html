@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美「ドラマチック逃避行」應援 Call本・歌詞同步｜愛美應援整理">
 <meta name="twitter:description" content="愛美（AIMI）「ドラマチック逃避行」（收錄於《AIM STAR》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 &quot;STAR RISING&quot; 巡演歌單。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「ドラマチック逃避行」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/dramatic-touhikou/","inLanguage":"zh-Hant","description":"愛美（AIMI）「ドラマチック逃避行」（收錄於《AIM STAR》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-13T21:28:19+08:00","about":{"@type":"MusicRecording","name":"ドラマチック逃避行","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"AIM STAR"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"ドラマチック逃避行","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/dramatic-touhikou/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「ドラマチック逃避行」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/dramatic-touhikou/","inLanguage":"zh-Hant","description":"愛美（AIMI）「ドラマチック逃避行」（收錄於《AIM STAR》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-13T22:22:29+08:00","about":{"@type":"MusicRecording","name":"ドラマチック逃避行","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"AIM STAR"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"ドラマチック逃避行","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/dramatic-touhikou/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -364,6 +364,51 @@ body.big .wrap { font-size:1.2em; }
 footer { color:var(--muted); font-size:.8em; margin-top:56px; padding:10px 12px; border-radius:8px; transition:background .3s; }
 footer:target { background:var(--card); color:var(--fg); }
 
+/* ---------- hidden ?sync=1 spacebar tapping studio ---------- */
+body.tap-mode .wrap { padding-bottom:190px; }
+body.tap-mode .lyrics .tap-line { position:relative; padding:2px 76px 2px 10px; margin-left:-13px;
+  border-left:3px solid transparent; border-radius:6px; cursor:pointer;
+  transition:background .12s, border-color .12s; }
+body.tap-mode .lyrics .tap-line:hover { background:rgba(155,77,202,.08); }
+body.tap-mode .lyrics .tap-line::after { content:attr(data-tap-ts); position:absolute; right:8px; top:50%;
+  transform:translateY(-50%); font-family:var(--font-sans); font-size:.7em; line-height:1.2;
+  font-variant-numeric:tabular-nums; color:var(--muted); opacity:.88; pointer-events:none; }
+body.tap-mode .lyrics .tap-line.tap-done::after { color:var(--accent); font-weight:700; opacity:1; }
+body.tap-mode .lyrics .tap-line.tap-skip::after { color:var(--muted); opacity:.65; }
+body.tap-mode .lyrics .tap-line.tap-cur { border-left-color:#f59e0b; background:rgba(245,158,11,.15); }
+[data-theme="dark"] body.tap-mode .lyrics .tap-line.tap-cur { background:rgba(251,191,36,.16); }
+body.tap-mode .lyrics .tap-line.tap-cur::after { content:"▶ 空白鍵"; color:#b45309; font-weight:700; opacity:1; }
+[data-theme="dark"] body.tap-mode .lyrics .tap-line.tap-cur::after { color:#fbbf24; }
+body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); background:rgba(155,77,202,.16); }
+.tap-bar { position:fixed; left:50%; bottom:12px; transform:translateX(-50%);
+  width:min(760px, calc(100vw - 24px)); z-index:45;
+  background:var(--bg2); border:1.5px solid var(--accent); border-radius:12px;
+  box-shadow:0 10px 32px rgba(0,0,0,.42); padding:9px 12px;
+  font-family:var(--font-sans); font-size:.82em; color:var(--fg); }
+.tap-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.tap-row + .tap-row { margin-top:7px; }
+.tap-top { justify-content:space-between; }
+.tap-meta { display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0; }
+.tap-badge { background:var(--accent-bg); color:var(--accent-fg); font-weight:700;
+  padding:1px 7px; border-radius:5px; white-space:nowrap; }
+.tap-clk { font-variant-numeric:tabular-nums; font-weight:700; color:var(--accent); white-space:nowrap; }
+.tap-prog { color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.tap-sel { font:inherit; font-size:.92em; padding:2px 6px; border-radius:6px;
+  border:1px solid var(--line); background:var(--bg); color:var(--fg); max-width:190px; }
+.tap-btn { font:inherit; font-size:.92em; padding:4px 9px; border-radius:6px;
+  border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer;
+  white-space:nowrap; }
+.tap-btn:hover { border-color:var(--accent); color:var(--accent); }
+.tap-btn.pri { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:700; }
+.tap-btn.pri:hover { filter:brightness(1.08); color:#fff; }
+.tap-btn.on { background:var(--accent-bg); color:var(--accent-fg); border-color:var(--accent); font-weight:700; }
+.tap-msg { width:100%; font-size:.88em; color:var(--muted); line-height:1.4; }
+.tap-msg.warn { color:#d97706; font-weight:600; }
+[data-theme="dark"] .tap-msg.warn { color:#fbbf24; }
+.tap-out { width:100%; height:110px; margin-top:6px; padding:6px 8px; border-radius:6px;
+  border:1px solid var(--line); background:var(--bg); color:var(--fg);
+  font-family:ui-monospace,Consolas,monospace; font-size:.82em; resize:vertical; }
+
 /* ---------- narrow screens: two-row top bar, slide-in sidebar ---------- */
 @media (max-width: 1020px) {
   :root { --top:86px; }
@@ -398,7 +443,7 @@ footer:target { background:var(--card); color:var(--fg); }
     --red:#c62828; --purple:#6a1b9a; --blue:#124a87; --gray:#666666;
   }
   * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
-  .topbar, .sidebar, .overlay, .song-nav, .yt-grid, .yt-jump, .yt-inline, .site-stats, .sync-bar, .yt-undock, .crumb, .site-pill-link, .sl-all-link, .badge-link, .song-tours { display:none !important; }
+  .topbar, .sidebar, .overlay, .song-nav, .yt-grid, .yt-jump, .yt-inline, .site-stats, .sync-bar, .yt-undock, .crumb, .site-pill-link, .sl-all-link, .badge-link, .song-tours, .tap-bar { display:none !important; }
   .lyrics .sync-line { padding:0 !important; margin-left:0 !important; border-left:0 !important; background:transparent !important; }
   .lyrics .sync-line::after { display:none !important; }
   .print-legend { display:flex !important; }
@@ -449,7 +494,7 @@ footer:target { background:var(--card); color:var(--fg); }
     <div class="print-legend"><span class="chip hl-clap">👏 黃色：拍手</span><span class="chip hl-sing">🗣️ 藍色：合唱</span><span class="chip hl-dance">💃 粉色：舞蹈／甩毛巾</span><span class="chip hl-dance c-blue">粉底＋藍字：舞蹈＆合唱</span></div>
     
     
-<section class="song has-sing has-sync" id="song-threads-dramatic" data-label="15 ドラマチック逃避行" data-sync-vid="ifutP5vX5TA">
+<section class="song has-sing has-sync" id="song-threads-dramatic" data-pid="threads-dramatic" data-label="15 ドラマチック逃避行" data-sync-vid="ifutP5vX5TA">
   <div class="song-cover cv4"></div>
   <header class="song-head">
     <div>
@@ -1219,6 +1264,538 @@ syncMenuBtn();
   window.addEventListener('scroll', update, {passive:true});
   window.addEventListener('resize', update, {passive:true});
   update();
+})();
+
+// hidden ?sync=1 spacebar lyric-tapping studio (invisible to regular visitors)
+(function initTapSync() {
+  if (!/[?&]sync=1(?:&|$)/.test(location.search)) return;
+  var secs = [].slice.call(document.querySelectorAll('section.song'));
+  if (!secs.length) return;
+  document.body.classList.add('tap-mode');
+
+  function fmtTap(sec) {
+    var s = Math.max(0, Number(sec) || 0);
+    var m = Math.floor(s / 60);
+    var r = (s - m * 60).toFixed(2);
+    if (r.length < 5) r = '0' + r;
+    return m + ':' + r;
+  }
+
+  // Pick initial song: hash target > single page > first unsynced song > first song
+  var initSec = secs[0];
+  if (secs.length > 1) {
+    var hid = location.hash ? location.hash.slice(1) : '';
+    var byHash = hid ? document.getElementById(hid) : null;
+    if (byHash && byHash.matches('section.song')) initSec = byHash;
+    else {
+      var unsynced = secs.find(function (s) { return !s.dataset.syncVid; });
+      if (unsynced) initSec = unsynced;
+    }
+  }
+
+  var st = {
+    sec: null, pid: '', vid: '', lines: [], times: [], skipped: [],
+    cur: 0, preview: false, player: null, pReady: false, pLoading: false, pPlaying: false,
+    pTimer: null, prevIdx: -1, lastIdx: -1
+  };
+
+  var bar = document.createElement('div');
+  bar.className = 'tap-bar';
+  bar.id = 'tap-bar';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', '歌詞打軸工具');
+  bar.innerHTML =
+    '<div class="tap-row tap-top">'
+      + '<div class="tap-meta">'
+        + '<span class="tap-badge">🎛️ 打軸模式</span>'
+        + (secs.length > 1 ? '<select id="tap-song-sel" class="tap-sel" aria-label="選擇歌曲"></select>' : '<b id="tap-song-lbl"></b>')
+        + '<select id="tap-vid-sel" class="tap-sel" aria-label="選擇同步影片" hidden></select>'
+        + '<span id="tap-prog" class="tap-prog"></span>'
+      + '</div>'
+      + '<div class="tap-meta">'
+        + '<span id="tap-clk" class="tap-clk">0:00.00</span>'
+        + '<button type="button" id="tap-prev" class="tap-btn" tabindex="-1">🎧 試播驗證</button>'
+      + '</div>'
+    + '</div>'
+    + '<div class="tap-row">'
+      + '<button type="button" id="tap-play" class="tap-btn" tabindex="-1">▶ 播放</button>'
+      + '<button type="button" id="tap-rw" class="tap-btn" tabindex="-1">↺ -3秒</button>'
+      + '<button type="button" id="tap-mark" class="tap-btn pri" tabindex="-1">␣ 記這行 (Space)</button>'
+      + '<button type="button" id="tap-skip" class="tap-btn" tabindex="-1">⏭ 跳過 (S)</button>'
+      + '<button type="button" id="tap-undo" class="tap-btn" tabindex="-1">⌫ 重打上一行</button>'
+      + '<button type="button" id="tap-minus" class="tap-btn" tabindex="-1">−0.2s</button>'
+      + '<button type="button" id="tap-plus" class="tap-btn" tabindex="-1">+0.2s</button>'
+      + '<button type="button" id="tap-copy" class="tap-btn" tabindex="-1">📋 複製時間軸</button>'
+      + '<button type="button" id="tap-clear" class="tap-btn" tabindex="-1">清空</button>'
+    + '</div>'
+    + '<div id="tap-msg" class="tap-msg">按「▶ 播放」後，每唱到橘框那行開頭按空白鍵（Space）；純拍手／喊聲按 S 跳過，按錯按 Backspace 倒帶 3 秒重打。</div>'
+    + '<textarea id="tap-out" class="tap-out" readonly hidden></textarea>';
+  document.body.appendChild(bar);
+
+  var songSel = document.getElementById('tap-song-sel');
+  var songLbl = document.getElementById('tap-song-lbl');
+  var vidSel = document.getElementById('tap-vid-sel');
+  var progEl = document.getElementById('tap-prog');
+  var clkEl = document.getElementById('tap-clk');
+  var msgEl = document.getElementById('tap-msg');
+  var outEl = document.getElementById('tap-out');
+  var playBtn = document.getElementById('tap-play');
+  var prevBtn = document.getElementById('tap-prev');
+
+  if (songSel) {
+    secs.forEach(function (s, idx) {
+      var op = document.createElement('option');
+      op.value = String(idx);
+      op.textContent = (s.dataset.syncVid ? '✓ ' : '○ ') + (s.dataset.label || s.id);
+      songSel.appendChild(op);
+    });
+    songSel.value = String(secs.indexOf(initSec));
+    songSel.addEventListener('change', function () {
+      var s = secs[parseInt(songSel.value, 10)] || secs[0];
+      loadSong(s);
+      s.scrollIntoView({behavior: 'smooth', block: 'start'});
+      songSel.blur();
+    });
+  }
+
+  function setMsg(text, warn) {
+    msgEl.textContent = text;
+    msgEl.classList.toggle('warn', !!warn);
+  }
+
+  function draftKey() {
+    return 'tap-draft:' + st.pid + ':' + st.vid;
+  }
+
+  function saveDraft() {
+    try {
+      localStorage.setItem(draftKey(), JSON.stringify({t: st.times, s: st.skipped}));
+    } catch (e) {}
+  }
+
+  function firstMonoError() {
+    var prev = -1;
+    for (var i = 0; i < st.times.length; i++) {
+      if (st.times[i] !== null) {
+        if (st.times[i] <= prev) return i + 1;
+        prev = st.times[i];
+      }
+    }
+    return 0;
+  }
+
+  function refreshUI(scrollCur) {
+    var done = 0;
+    st.lines.forEach(function (el, i) {
+      var t = st.times[i];
+      var isCur = !st.preview && i === st.cur;
+      el.classList.add('tap-line');
+      el.classList.toggle('tap-cur', isCur);
+      el.classList.toggle('tap-done', t !== null);
+      el.classList.toggle('tap-skip', t === null && !!st.skipped[i]);
+      if (t !== null) {
+        done++;
+        el.setAttribute('data-tap-ts', fmtTap(t));
+      } else if (st.skipped[i]) {
+        el.setAttribute('data-tap-ts', '跳過');
+      } else {
+        el.setAttribute('data-tap-ts', '#' + (i + 1));
+      }
+    });
+    var curTxt = st.cur < st.lines.length ? ('第 ' + (st.cur + 1) + '/' + st.lines.length + ' 行') : '已完成全部行';
+    progEl.textContent = curTxt + '（已記 ' + done + '）';
+    playBtn.textContent = st.pPlaying ? '⏸ 暫停' : '▶ 播放';
+    prevBtn.classList.toggle('on', st.preview);
+    prevBtn.textContent = st.preview ? '✏️ 回到打軸' : '🎧 試播驗證';
+    var bad = firstMonoError();
+    if (bad) setMsg('⚠️ 第 ' + bad + ' 行時間早於或等於上一行，可點該行重新記錄或微調。', true);
+    if (scrollCur && !st.preview && st.lines[st.cur]) {
+      var el = st.lines[st.cur];
+      var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
+      var targetY = el.getBoundingClientRect().top + window.scrollY - Math.max(topOff + 48, Math.round(window.innerHeight * 0.35));
+      window.scrollTo({top: Math.max(0, targetY), behavior: 'smooth'});
+    }
+  }
+
+  function clearTapClasses(sec) {
+    if (!sec) return;
+    sec.querySelectorAll('.tap-line').forEach(function (el) {
+      el.classList.remove('tap-line', 'tap-cur', 'tap-done', 'tap-skip', 'tap-prev-now');
+      el.removeAttribute('data-tap-ts');
+    });
+  }
+
+  function stopPoll() {
+    if (st.pTimer) { clearInterval(st.pTimer); st.pTimer = null; }
+  }
+
+  function pollTick() {
+    if (!st.player || !st.pReady || typeof st.player.getCurrentTime !== 'function') return;
+    var t = st.player.getCurrentTime();
+    clkEl.textContent = fmtTap(t);
+    if (st.preview) {
+      var lead = t + 0.12, idx = -1;
+      for (var i = 0; i < st.times.length; i++) {
+        if (st.times[i] !== null && lead >= st.times[i]) idx = i;
+      }
+      if (idx !== st.prevIdx) {
+        if (st.prevIdx >= 0 && st.lines[st.prevIdx]) st.lines[st.prevIdx].classList.remove('tap-prev-now');
+        st.prevIdx = idx;
+        if (idx >= 0 && st.lines[idx]) {
+          st.lines[idx].classList.add('tap-prev-now');
+          var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
+          var ty = st.lines[idx].getBoundingClientRect().top + window.scrollY - Math.max(topOff + 48, Math.round(window.innerHeight * 0.36));
+          window.scrollTo({top: Math.max(0, ty), behavior: 'smooth'});
+        }
+      }
+    }
+  }
+
+  function startPoll() {
+    stopPoll();
+    pollTick();
+    st.pTimer = setInterval(pollTick, 80);
+  }
+
+  function ensureTapPlayer(autoPlay, onReady) {
+    if (st.player && st.pReady) {
+      if (autoPlay && typeof st.player.playVideo === 'function') st.player.playVideo();
+      if (onReady) onReady(st.player);
+      return;
+    }
+    if (st.pLoading) return;
+    var existing = ytPlayers[st.vid];
+    if (existing && existing.ready && existing.player) {
+      st.player = existing.player;
+      st.pReady = true;
+      st.pPlaying = (typeof existing.player.getPlayerState === 'function' && existing.player.getPlayerState() === 1);
+      if (autoPlay && typeof st.player.playVideo === 'function') st.player.playVideo();
+      startPoll();
+      refreshUI(false);
+      if (onReady) onReady(st.player);
+      return;
+    }
+    var card = st.sec ? st.sec.querySelector('.yt-card[data-vid="' + st.vid + '"]') : null;
+    if (!card) { setMsg('找不到對應的 YouTube 影片卡片。', true); return; }
+    var ifr = card.querySelector('iframe');
+    if (!ifr) {
+      var frame = card.querySelector('.yt-frame');
+      var cap = card.querySelector('.yt-cap') ? card.querySelector('.yt-cap').textContent : 'YouTube';
+      ifr = createTrackedYTIframe(st.vid, 0, cap, 'yttap-' + st.vid, !!autoPlay);
+      pauseAllOtherYT(ifr.id);
+      if (frame) frame.replaceWith(ifr);
+      else card.insertBefore(ifr, card.firstChild);
+    } else if (!ifr.id) {
+      ifr.id = 'yttap-' + st.vid;
+    }
+    var ent = allYTFrames[ifr.id] || registerYTFrame(ifr.id, ifr, null);
+    var isWeb = (location.protocol === 'http:' || location.protocol === 'https:');
+    if (!isWeb) {
+      setMsg('⚠️ 請在線上網址（https://...）或本機 http 伺服器開啟 ?sync=1，file:// 無法讀取 YouTube 秒數。', true);
+      return;
+    }
+    st.pLoading = true;
+    setMsg('⏳ 載入 YouTube 播放器中…', false);
+    ensureYTApi(function (failed) {
+      if (failed || !(window.YT && window.YT.Player)) {
+        st.pLoading = false;
+        setMsg('⚠️ YouTube IFrame API 載入失敗，請檢查網路。', true);
+        return;
+      }
+      var p = new YT.Player(ifr.id, {
+        events: {
+          onReady: function (ev) {
+            ent.player = ev.target; ent.ready = true;
+            st.player = ev.target; st.pReady = true; st.pLoading = false;
+            if (autoPlay) { try { ev.target.playVideo(); } catch (e) {} }
+            startPoll();
+            setMsg('✅ 播放器已就緒！唱到橘框行開頭按空白鍵（Space）。', false);
+            refreshUI(false);
+            if (onReady) onReady(ev.target);
+          },
+          onStateChange: function (ev) {
+            var Y = window.YT && window.YT.PlayerState;
+            if (!Y) return;
+            st.pPlaying = (ev.data === Y.PLAYING || ev.data === Y.BUFFERING);
+            if (ev.data === Y.PLAYING) {
+              pauseAllOtherYT(ifr.id);
+              startPoll();
+            }
+            refreshUI(false);
+          }
+        }
+      });
+      ent.player = p;
+    });
+  }
+
+  function loadVid(vid) {
+    st.vid = vid;
+    st.player = null; st.pReady = false; st.pLoading = false; st.pPlaying = false; st.preview = false; st.prevIdx = -1;
+    stopPoll();
+    clkEl.textContent = '0:00.00';
+    st.times = st.lines.map(function (el) {
+      var v = parseFloat(el.dataset.t);
+      return isNaN(v) ? null : v;
+    });
+    st.skipped = st.lines.map(function () { return false; });
+    try {
+      var saved = JSON.parse(localStorage.getItem(draftKey()) || 'null');
+      if (saved && Array.isArray(saved.t) && saved.t.length === st.lines.length) {
+        st.times = saved.t;
+        st.skipped = Array.isArray(saved.s) && saved.s.length === st.lines.length ? saved.s : st.skipped;
+      }
+    } catch (e) {}
+    var firstEmpty = st.times.findIndex(function (x, idx) { return x === null && !st.skipped[idx]; });
+    st.cur = firstEmpty >= 0 ? firstEmpty : 0;
+    outEl.hidden = true;
+    refreshUI(false);
+  }
+
+  function loadSong(sec) {
+    clearTapClasses(st.sec);
+    st.sec = sec;
+    st.pid = sec.dataset.pid || sec.id;
+    st.lines = [].slice.call(sec.querySelectorAll('.lyrics p.line'));
+    if (songLbl) songLbl.textContent = sec.dataset.label || sec.id;
+    var cards = [].slice.call(sec.querySelectorAll('.yt-card[data-vid]'));
+    vidSel.innerHTML = '';
+    cards.forEach(function (c, i) {
+      var op = document.createElement('option');
+      op.value = c.dataset.vid;
+      var cap = c.querySelector('.yt-cap') ? c.querySelector('.yt-cap').textContent : c.dataset.vid;
+      op.textContent = '#' + (i + 1) + ' ' + cap.slice(0, 22);
+      vidSel.appendChild(op);
+    });
+    vidSel.hidden = cards.length <= 1;
+    var defaultVid = sec.dataset.syncVid || (cards[0] ? cards[0].dataset.vid : '');
+    if (defaultVid) vidSel.value = defaultVid;
+    loadVid(defaultVid);
+  }
+
+  vidSel.addEventListener('change', function () {
+    loadVid(vidSel.value);
+    vidSel.blur();
+  });
+
+  function markNow() {
+    if (st.preview) return;
+    if (!st.player || !st.pReady) {
+      ensureTapPlayer(true);
+      setMsg('▶ 已啟動播放，請等唱到橘框行開頭時再按空白鍵！', false);
+      return;
+    }
+    if (st.cur >= st.lines.length) {
+      setMsg('✅ 全部行都已記錄完成！可點「🎧 試播驗證」或「📋 複製時間軸」。', false);
+      return;
+    }
+    var rawT = st.player.getCurrentTime();
+    var t = Math.max(0, Math.round(rawT * 100) / 100);
+    st.times[st.cur] = t;
+    st.skipped[st.cur] = false;
+    st.lastIdx = st.cur;
+    st.cur++;
+    saveDraft();
+    setMsg('已記第 ' + st.cur + ' 行：' + fmtTap(t) + (st.cur >= st.lines.length ? ' — 🎉 整首完成！' : ''), false);
+    refreshUI(true);
+  }
+
+  function skipNow() {
+    if (st.preview || st.cur >= st.lines.length) return;
+    st.times[st.cur] = null;
+    st.skipped[st.cur] = true;
+    st.lastIdx = st.cur;
+    st.cur++;
+    saveDraft();
+    setMsg('已跳過第 ' + st.cur + ' 行（留空 None）。', false);
+    refreshUI(true);
+  }
+
+  function undoPrev() {
+    if (st.preview) return;
+    if (st.cur > 0) st.cur--;
+    st.times[st.cur] = null;
+    st.skipped[st.cur] = false;
+    saveDraft();
+    if (st.player && st.pReady && typeof st.player.getCurrentTime === 'function') {
+      var back = Math.max(0, st.player.getCurrentTime() - 3);
+      try { st.player.seekTo(back, true); } catch (e) {}
+    }
+    setMsg('↺ 已退回第 ' + (st.cur + 1) + ' 行並倒帶 3 秒，準備好再按空白鍵。', false);
+    refreshUI(true);
+  }
+
+  function nudge(delta) {
+    var idx = (st.cur < st.lines.length && st.times[st.cur] !== null) ? st.cur : st.lastIdx;
+    if (idx < 0 || idx >= st.lines.length || st.times[idx] === null) {
+      setMsg('請先點選已記錄時間的行，再按 −0.2s / +0.2s 微調。', true);
+      return;
+    }
+    st.times[idx] = Math.max(0, Math.round((st.times[idx] + delta) * 100) / 100);
+    saveDraft();
+    setMsg('已微調第 ' + (idx + 1) + ' 行 → ' + fmtTap(st.times[idx]), false);
+    refreshUI(false);
+  }
+
+  function buildExport() {
+    var timed = st.times.filter(function (x) { return x !== null; }).length;
+    var label = st.sec ? (st.sec.dataset.label || st.pid) : st.pid;
+    var rows = [];
+    for (var i = 0; i < st.times.length; i += 10) {
+      var chunk = st.times.slice(i, i + 10).map(function (x) {
+        return x === null ? 'None' : x.toFixed(2);
+      }).join(', ');
+      rows.push('            ' + chunk + ',');
+    }
+    return '    "' + st.pid + '": {  # ' + label + ' (' + timed + '/' + st.times.length + ' timed)\n'
+      + '        "vid": "' + st.vid + '",\n'
+      + '        "offset": 0.0,\n'
+      + '        "source": "Manual tap (?sync=1)",\n'
+      + '        "lines": [\n'
+      + rows.join('\n') + '\n'
+      + '        ],\n'
+      + '    },';
+  }
+
+  // Wire buttons (blur after click so Space never re-activates them)
+  function onBtn(id, fn) {
+    var b = document.getElementById(id);
+    if (!b) return;
+    b.addEventListener('click', function () { b.blur(); fn(); });
+  }
+  onBtn('tap-play', function () {
+    if (!st.player || !st.pReady) { ensureTapPlayer(true); return; }
+    if (st.pPlaying) { try { st.player.pauseVideo(); } catch (e) {} }
+    else { try { st.player.playVideo(); } catch (e) {} }
+  });
+  onBtn('tap-rw', function () {
+    if (!st.player || !st.pReady) return;
+    var back = Math.max(0, st.player.getCurrentTime() - 3);
+    try { st.player.seekTo(back, true); } catch (e) {}
+  });
+  onBtn('tap-mark', markNow);
+  onBtn('tap-skip', skipNow);
+  onBtn('tap-undo', undoPrev);
+  onBtn('tap-minus', function () { nudge(-0.2); });
+  onBtn('tap-plus', function () { nudge(0.2); });
+  onBtn('tap-prev', function () {
+    st.preview = !st.preview;
+    st.prevIdx = -1;
+    st.lines.forEach(function (el) { el.classList.remove('tap-prev-now'); });
+    if (st.preview) {
+      setMsg('🎧 試播驗證模式：播放後會依你打的時間即時高亮，點任一行可直接跳轉。', false);
+      ensureTapPlayer(false);
+    } else {
+      setMsg('✏️ 回到打軸模式：按空白鍵繼續記錄，點任一行可移動游標。', false);
+    }
+    refreshUI(false);
+  });
+  onBtn('tap-copy', function () {
+    var code = buildExport();
+    outEl.value = code;
+    outEl.hidden = false;
+    var done = function () { setMsg('✅ 已複製純數字時間軸！直接貼給我就能幫你寫進網站。', false); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, function () {
+        outEl.select();
+        setMsg('已展開下方文字框，請按 Ctrl+C 複製貼給我。', false);
+      });
+    } else {
+      outEl.select();
+      setMsg('已展開下方文字框，請按 Ctrl+C 複製貼給我。', false);
+    }
+  });
+  onBtn('tap-clear', function () {
+    if (!confirm('確定要清空這首歌目前的打軸草稿並從第 1 行重來嗎？')) return;
+    st.times = st.lines.map(function () { return null; });
+    st.skipped = st.lines.map(function () { return false; });
+    st.cur = 0; st.lastIdx = -1; st.preview = false;
+    try { localStorage.removeItem(draftKey()); } catch (e) {}
+    outEl.hidden = true;
+    setMsg('已清空草稿，從第 1 行重新開始。', false);
+    refreshUI(true);
+  });
+
+  // Intercept thumbnail clicks on the active song's selected video so tap player owns YT.Player
+  document.addEventListener('click', function (e) {
+    var frame = e.target && e.target.closest && e.target.closest('.yt-frame');
+    if (frame && st.sec && st.sec.contains(frame)) {
+      var card = frame.closest('.yt-card');
+      if (card && card.dataset.vid === st.vid) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        ensureTapPlayer(true);
+        return;
+      }
+    }
+    var line = e.target && e.target.closest && e.target.closest('.lyrics p.line');
+    if (line && st.sec && st.sec.contains(line)) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var idx = st.lines.indexOf(line);
+      if (idx < 0) return;
+      if (st.preview) {
+        if (st.times[idx] !== null) {
+          ensureTapPlayer(false, function (p) {
+            try { p.seekTo(st.times[idx], true); } catch (err) {}
+          });
+        }
+      } else {
+        st.cur = idx;
+        st.lastIdx = idx;
+        setMsg('游標已移至第 ' + (idx + 1) + ' 行' + (st.times[idx] !== null ? '（目前 ' + fmtTap(st.times[idx]) + '）' : '') + '。', false);
+        refreshUI(false);
+      }
+    }
+  }, true);
+
+  // Focus guard: warn if user clicked inside YouTube iframe (which steals keyboard focus)
+  window.addEventListener('blur', function () {
+    setTimeout(function () {
+      if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+        setMsg('⚠️ 鍵盤焦點目前在 YouTube 影片內 — 請點一下這個控制列或歌詞區，就能恢復使用空白鍵！', true);
+      }
+    }, 40);
+  });
+  bar.addEventListener('mousedown', function (e) {
+    if (e.target.tagName !== 'SELECT' && e.target.tagName !== 'TEXTAREA') {
+      try { window.focus(); } catch (err) {}
+    }
+  });
+
+  // Keyboard shortcuts
+  window.addEventListener('keydown', function (e) {
+    var tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.code === 'Space' || e.key === ' ') {
+      e.preventDefault();
+      markNow();
+    } else if (e.key === 'Backspace') {
+      e.preventDefault();
+      undoPrev();
+    } else if (e.key === 's' || e.key === 'S') {
+      e.preventDefault();
+      skipNow();
+    } else if (e.key === 'p' || e.key === 'P') {
+      e.preventDefault();
+      document.getElementById('tap-play').click();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      nudge(-0.2);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      nudge(0.2);
+    } else if (e.key === 'ArrowUp' && !st.preview) {
+      e.preventDefault();
+      if (st.cur > 0) { st.cur--; refreshUI(true); }
+    } else if (e.key === 'ArrowDown' && !st.preview) {
+      e.preventDefault();
+      if (st.cur < st.lines.length - 1) { st.cur++; refreshUI(true); }
+    }
+  });
+
+  loadSong(initSec);
 })();
 </script>
 </body>
