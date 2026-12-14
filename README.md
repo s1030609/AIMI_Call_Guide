@@ -5,13 +5,13 @@
 
 此處彙整了一些網路上的愛美（AIMI）個人演唱會 Call 本與巡演歌單，介面以繁體中文呈現、保留日文原詞，僅供現場應援與練歌參考。
 
-- **最後更新**：`2026/12/14 00:22 (UTC+8)`
-- **收錄規模**：17 首應援整理（14 首支援 YouTube 歌詞同步，含各曲獨立頁面）／ 目前收錄 2 場巡迴共 7 場歌單
+- **最後更新**：`2026/12/14 21:50 (UTC+8)`
+- **收錄規模**：17 首應援整理（15 首支援 YouTube 歌詞同步，含各曲獨立頁面）／ 目前收錄 2 場巡迴共 7 場歌單
 
 ## ✨ 特色功能
 
 - **三色應援標註**：🟡 拍手 ／ 🔵 合唱 ／ 🩷 舞蹈・甩毛巾（粉底＋藍字＝舞蹈＆合唱）
-- **YouTube 內嵌試聽與歌詞同步（14 首）**：即時高亮演唱行、自動捲動、右下角迷你浮動播放器；點擊歌詞行跳轉進度且不改變播放／暫停狀態
+- **YouTube 內嵌試聽與歌詞同步（15 首）**：即時高亮演唱行、自動捲動、右下角迷你浮動播放器；點擊歌詞行跳轉進度且不改變播放／暫停狀態
 - **巡演場次歌單切換**：左側目錄可切換「🎵 全部歌曲」與「🎤 場次歌單」，並提供 [巡演歌單整理](https://s1030609.github.io/AIMI_Call_Guide/setlists/)
 - **練歌友善工具**：羅馬拼音開關、只看應援、黑體／明體、大字模式、螢幕恆亮、依系統自動深淺色切換
 
@@ -29,7 +29,7 @@
 | 08 | [C’est la vie drive](https://s1030609.github.io/AIMI_Call_Guide/songs/cest-la-vie-drive/) | 《LIVE IT NOW》 | 拍手・合唱・舞蹈／甩毛巾 | ✅ |
 | 09 | [オネシャス！](https://s1030609.github.io/AIMI_Call_Guide/songs/oneshasu/) | 《LIVE IT NOW》 | 拍手・合唱・舞蹈／甩毛巾 | ✅ |
 | 10 | [5&I](https://s1030609.github.io/AIMI_Call_Guide/songs/5-and-i/) | 《LIVE IT NOW》 | 合唱・舞蹈／甩毛巾 | ✅ |
-| 11 | [メリトクラシー](https://s1030609.github.io/AIMI_Call_Guide/songs/meritocracy/) | 《LIVE IT NOW》 | 拍手・合唱・舞蹈／甩毛巾 | — |
+| 11 | [メリトクラシー](https://s1030609.github.io/AIMI_Call_Guide/songs/meritocracy/) | 《LIVE IT NOW》 | 拍手・合唱・舞蹈／甩毛巾 | ✅ |
 | 12 | [STARS](https://s1030609.github.io/AIMI_Call_Guide/songs/stars/) | 《A/CODE》 | 合唱 | ✅ |
 | 13 | [What’s up FIRE!](https://s1030609.github.io/AIMI_Call_Guide/songs/whats-up-fire/) | 《A/CODE》 | 合唱・舞蹈／甩毛巾 | ✅ |
 | 14 | [キャンセルさせて人生](https://s1030609.github.io/AIMI_Call_Guide/songs/cancel-sasete-jinsei/) | 《A/CODE》 | 拍手・合唱・舞蹈／甩毛巾 | ✅ |
