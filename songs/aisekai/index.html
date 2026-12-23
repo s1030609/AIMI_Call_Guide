@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美「愛世界」應援 Call本・歌詞同步｜愛美應援整理">
 <meta name="twitter:description" content="愛美（AIMI）「愛世界」（收錄於《AIMI SOUND》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 &quot;STAR RISING&quot; 巡演歌單。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「愛世界」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/aisekai/","inLanguage":"zh-Hant","description":"愛美（AIMI）「愛世界」（收錄於《AIMI SOUND》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-15T00:55:31+08:00","about":{"@type":"MusicRecording","name":"愛世界","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"AIMI SOUND"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"愛世界","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/aisekai/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「愛世界」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/aisekai/","inLanguage":"zh-Hant","description":"愛美（AIMI）「愛世界」（收錄於《AIMI SOUND》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-23T20:35:08+08:00","about":{"@type":"MusicRecording","name":"愛世界","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"AIMI SOUND"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"愛世界","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/aisekai/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -691,14 +691,53 @@ function ensureYTApi(cb) {
   document.head.appendChild(s);
 }
 
-function registerYTFrame(id, ifr, syncVid) {
-  allYTFrames[id] = {id: id, ifr: ifr, syncVid: syncVid || null, player: null, ready: false};
+function registerYTFrame(id, ifr, syncVid, initPlaying) {
+  allYTFrames[id] = {id: id, ifr: ifr, syncVid: syncVid || null, player: null, ready: false, playing: !!initPlaying};
   return allYTFrames[id];
+}
+
+function hasOtherPlayingYT(targetVid) {
+  var exceptId = targetVid ? ('ytp-' + targetVid) : '';
+  var S = (window.YT && window.YT.PlayerState) || {PLAYING:1, BUFFERING:3};
+  var keys = Object.keys(allYTFrames);
+  for (var i = 0; i < keys.length; i++) {
+    var id = keys[i];
+    if (id === exceptId) continue;
+    var ent = allYTFrames[id];
+    if (!ent || !ent.ifr || !ent.ifr.isConnected) continue;
+    if (ent.ready && ent.player && typeof ent.player.getPlayerState === 'function') {
+      try {
+        var st = ent.player.getPlayerState();
+        if (st === S.PLAYING || st === S.BUFFERING) return true;
+      } catch (e) {}
+    } else if (ent.syncVid && ytPlayers[ent.syncVid]) {
+      if (ytPlayers[ent.syncVid].wantPlay) return true;
+    } else if (ent.playing) {
+      return true;
+    }
+  }
+  var pkeys = Object.keys(ytPlayers);
+  for (var j = 0; j < pkeys.length; j++) {
+    var pvid = pkeys[j];
+    if (pvid === targetVid) continue;
+    var prec = ytPlayers[pvid];
+    if (!prec) continue;
+    if (prec.ready && prec.player && typeof prec.player.getPlayerState === 'function') {
+      try {
+        var pst = prec.player.getPlayerState();
+        if (pst === S.PLAYING || pst === S.BUFFERING) return true;
+      } catch (e) {}
+    } else if (prec.wantPlay) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function pauseAllOtherYT(exceptId) {
   var isWeb = (location.protocol === 'http:' || location.protocol === 'https:');
   var dockDirty = false;
+  var pausedVids = {};
   Object.keys(allYTFrames).forEach(function (id) {
     var ent = allYTFrames[id];
     if (!ent || !ent.ifr || !ent.ifr.isConnected) {
@@ -706,12 +745,15 @@ function pauseAllOtherYT(exceptId) {
       return;
     }
     if (id === exceptId) return;
+    ent.playing = false;
+    if (ent.syncVid) pausedVids[ent.syncVid] = true;
     if (ent.syncVid && ytPlayers[ent.syncVid]) {
       var srec = ytPlayers[ent.syncVid];
       srec.wantPlay = false;
       if (srec.active) { srec.active = false; dockDirty = true; }
       if (activeSyncVid === ent.syncVid) {
         stopSyncTimer();
+        clearSyncHighlight(ent.syncVid);
         var curT = (srec.ready && srec.player && typeof srec.player.getCurrentTime === 'function')
           ? srec.player.getCurrentTime() : 0;
         setSyncStatus(ent.syncVid, '⏸ 已暫停 · ' + fmtSec(curT) + '（點歌詞可跳轉）', false);
@@ -727,6 +769,22 @@ function pauseAllOtherYT(exceptId) {
       try {
         ent.ifr.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube.com');
       } catch (e) {}
+    }
+  });
+  Object.keys(ytPlayers).forEach(function (pvid) {
+    if ('ytp-' + pvid === exceptId || pausedVids[pvid]) return;
+    var srec = ytPlayers[pvid];
+    if (!srec) return;
+    srec.wantPlay = false;
+    if (srec.active) { srec.active = false; dockDirty = true; }
+    if (activeSyncVid === pvid) {
+      stopSyncTimer();
+      clearSyncHighlight(pvid);
+      activeSyncVid = null;
+      dockDirty = true;
+    }
+    if (srec.ready && srec.player && typeof srec.player.pauseVideo === 'function') {
+      try { srec.player.pauseVideo(); } catch (e) {}
     }
   });
   if (dockDirty) updateYTDock();
@@ -749,7 +807,7 @@ function createTrackedYTIframe(vid, start, title, customId, autoPlay) {
 }
 
 function bindPlainYT(ifr) {
-  var ent = registerYTFrame(ifr.id, ifr, null);
+  var ent = registerYTFrame(ifr.id, ifr, null, true);
   var isWeb = (location.protocol === 'http:' || location.protocol === 'https:');
   if (!isWeb) return;
   ensureYTApi(function (failed) {
@@ -762,6 +820,7 @@ function bindPlainYT(ifr) {
             ent.ready = true;
           },
           onStateChange: function (ev) {
+            ent.playing = (ev.data === YT.PlayerState.PLAYING || ev.data === YT.PlayerState.BUFFERING);
             if (ev.data === YT.PlayerState.PLAYING) pauseAllOtherYT(ifr.id);
           }
         }
@@ -807,8 +866,19 @@ function playSyncedYT(card, el, vid, startSec, autoPlay) {
     if (existing.ready && existing.player) {
       if (wantPlay) {
         pauseAllOtherYT('ytp-' + vid);
-        if (typeof startSec === 'number') existing.player.seekTo(startSec, true);
+        existing.wantPlay = true;
+        existing.active = true;
+        activeSyncVid = vid;
+        dockSuppressedVid = null;
+        if (typeof startSec === 'number') {
+          existing.seekTarget = startSec;
+          existing.seekGuardUntil = Date.now() + 700;
+          existing.player.seekTo(startSec, true);
+          setSyncStatus(vid, '▶ 跳轉至 ' + fmtSec(startSec) + '…', true);
+        }
         existing.player.playVideo();
+        startSyncTimer();
+        updateYTDock();
       } else if (typeof startSec === 'number') {
         seekKeepState(vid, existing, startSec);
       }
@@ -826,7 +896,7 @@ function playSyncedYT(card, el, vid, startSec, autoPlay) {
   if (wantPlay) pauseAllOtherYT(ifr.id);
   // Mount synchronously inside the click gesture so mobile autoplay works on first tap
   el.replaceWith(ifr);
-  var frameEnt = registerYTFrame(ifr.id, ifr, vid);
+  var frameEnt = registerYTFrame(ifr.id, ifr, vid, wantPlay);
   if (!isWeb) {
     setSyncStatus(vid, '⚠️ 本機檔案（file://）無法啟用歌詞同步，請由線上網址開啟', false);
     return;
@@ -939,7 +1009,9 @@ function playYT(el, seekTo) {
   mountPlainYT(el, vid, typeof seekTo === 'number' ? seekTo : start);
 }
 
-// click any synced lyric line to seek WITHOUT toggling play/pause state
+// Click any synced lyric line:
+// - Same song (or nothing else playing): seek WITHOUT toggling play/pause state.
+// - Another song/video is currently playing: pause it and immediately play this song at `t`.
 document.addEventListener('click', function (e) {
   var line = e.target.closest && e.target.closest('.sync-line[data-t]');
   if (!line) return;
@@ -951,18 +1023,27 @@ document.addEventListener('click', function (e) {
   var vid = sec.dataset.syncVid;
   var t = parseFloat(line.dataset.t);
   if (isNaN(t)) return;
+  var switchPlay = hasOtherPlayingYT(vid);
   setActiveLyric(sec, t, false);
   var rec = ytPlayers[vid];
+  var card = sec.querySelector('.yt-card[data-vid="' + vid + '"]');
   if (rec && rec.ready && rec.player) {
-    seekKeepState(vid, rec, t);
+    if (switchPlay) {
+      playSyncedYT(card, null, vid, t, true);
+    } else {
+      seekKeepState(vid, rec, t);
+    }
     return;
   }
-  var card = sec.querySelector('.yt-card[data-vid="' + vid + '"]');
   var frame = card ? card.querySelector('.yt-frame') : null;
   if (card && frame) {
-    playSyncedYT(card, frame, vid, t, false);
+    playSyncedYT(card, frame, vid, t, switchPlay);
   } else if (rec) {
     ytPendingSeek[vid] = t;
+    if (switchPlay) {
+      rec.wantPlay = true;
+      pauseAllOtherYT('ytp-' + vid);
+    }
     setSyncStatus(vid, rec.wantPlay
       ? ('▶ 跳轉至 ' + fmtSec(t) + '…')
       : ('⏸ 已定位至 ' + fmtSec(t) + '（維持暫停）'), !!rec.wantPlay);
