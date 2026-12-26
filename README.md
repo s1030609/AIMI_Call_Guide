@@ -1,12 +1,12 @@
 # 愛美應援整理｜愛美 (AIMI) 演唱會 Call本
 
 👉 **線上瀏覽網頁（全曲一頁版）：[https://s1030609.github.io/AIMI_Call_Guide/](https://s1030609.github.io/AIMI_Call_Guide/)**
-🎤 **巡演歌單整理（目前收錄 7 場）：[https://s1030609.github.io/AIMI_Call_Guide/setlists/](https://s1030609.github.io/AIMI_Call_Guide/setlists/)**
+🎤 **巡演歌單整理（目前收錄 8 場）：[https://s1030609.github.io/AIMI_Call_Guide/setlists/](https://s1030609.github.io/AIMI_Call_Guide/setlists/)**
 
 此處彙整了一些網路上的愛美（AIMI）個人演唱會 Call 本與巡演歌單，介面以繁體中文呈現、保留日文原詞，僅供現場應援與練歌參考。
 
-- **最後更新**：`2026/12/24 00:02 (UTC+8)`
-- **收錄規模**：17 首應援整理（17 首支援 YouTube 歌詞同步，含各曲獨立頁面）／ 目前收錄 2 場巡迴共 7 場歌單
+- **最後更新**：`2026/12/27 03:57 (UTC+8)`
+- **收錄規模**：17 首應援整理（17 首支援 YouTube 歌詞同步，含各曲獨立頁面）／ 目前收錄 2 場巡迴共 8 場歌單
 
 ## ✨ 特色功能
 
@@ -37,7 +37,7 @@
 | 16 | [流星ランデブー](https://s1030609.github.io/AIMI_Call_Guide/songs/ryusei-rendezvous/) | 《AIM STAR》 | 合唱 | ✅ |
 | 17 | [AIM STAR](https://s1030609.github.io/AIMI_Call_Guide/songs/aim-star/) | 《AIM STAR》 | 合唱 | ✅ |
 
-## 🎤 近期巡演歌單整理（目前收錄 7 場）
+## 🎤 近期巡演歌單整理（目前收錄 8 場）
 
 | 巡迴 | 日期 | 場次 | 場地 | 曲數（含應援） |
 | --- | --- | --- | --- | :-: |
@@ -48,6 +48,7 @@
 | AIMI ASIA TOUR 2026 "STAR RISING" | 2026/11/07（六） | 首爾場 | GABIN ART HALL | 19（10） |
 | AIMI ASIA TOUR 2026 "STAR RISING" | 2026/11/15（日） | 香港場 | TIDES | 19（10） |
 | AIMI ASIA TOUR 2026 "STAR RISING" | 2026/12/05（六） | 台北場 | MOONDOG | 19（10） |
+| AIMI ASIA TOUR 2026 "STAR RISING" | 2026/12/25（五） | 東京場 | ルネこだいら 大ホール | 19（11） |
 
 ## 📚 資料來源與聲明
 
