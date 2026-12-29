@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美「瞬間SUMMER DAY!」應援 Call本・歌詞同步｜愛美應援整理">
 <meta name="twitter:description" content="愛美（AIMI）「瞬間SUMMER DAY!」（收錄於《カザニア》）演唱會應援 Call本整理：含拍手、合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「瞬間SUMMER DAY!」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/shunkan-summer-day/","inLanguage":"zh-Hant","description":"愛美（AIMI）「瞬間SUMMER DAY!」（收錄於《カザニア》）演唱會應援 Call本整理：含拍手、合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-29T22:32:37+08:00","about":{"@type":"MusicRecording","name":"瞬間SUMMER DAY!","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"カザニア"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"瞬間SUMMER DAY!","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/shunkan-summer-day/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「瞬間SUMMER DAY!」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/shunkan-summer-day/","inLanguage":"zh-Hant","description":"愛美（AIMI）「瞬間SUMMER DAY!」（收錄於《カザニア》）演唱會應援 Call本整理：含拍手、合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-29T22:55:15+08:00","about":{"@type":"MusicRecording","name":"瞬間SUMMER DAY!","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"カザニア"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"瞬間SUMMER DAY!","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/shunkan-summer-day/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -187,7 +187,7 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
   color:var(--fg); text-decoration:none; font-family:var(--font-sans); }
 .tour-chip span { color:var(--muted); font-size:.92em; }
 .tour-chip:hover { border-color:var(--accent); color:var(--accent); }
-.page-setlists .b-ruby, .page-setlists .b-calls-only { display:none !important; }
+.page-setlists .b-furi, .page-setlists .b-ruby, .page-setlists .b-calls-only { display:none !important; }
 .sl-overview h2, .sl-tour-sec h2 { font-size:1.28em; margin:26px 0 10px; padding-bottom:6px;
   border-bottom:1px solid var(--line); }
 .sl-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--card); }
@@ -307,7 +307,7 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
   border:1px solid var(--line); background:var(--bg); color:var(--muted); cursor:pointer;
   white-space:nowrap; }
 .sync-btn.on { background:var(--accent-bg); color:var(--accent-fg); border-color:var(--accent); font-weight:600; }
-.lyrics .sync-line { position:relative; padding:2px 44px 2px 8px; margin-left:-11px;
+.lyrics .sync-line { position:relative; padding:4px 48px 5px 9px; margin-left:-12px;
   border-left:3px solid transparent; border-radius:6px; cursor:pointer;
   transition:background .16s ease, border-color .16s ease, opacity .2s ease; }
 .lyrics .sync-line::after { content:attr(data-ts); position:absolute; right:8px; top:50%;
@@ -323,12 +323,12 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
 .lyrics .sync-line.sync-now::after { color:var(--accent); font-weight:700; opacity:1; }
 
 /* 60fps Karaoke sweep mode (preserves Call highlight colors & works across wrapped mobile lines) */
-:root { --k-lit:#7b2cbf; --k-dim:rgba(36,36,44,.42); }
-[data-theme="dark"] { --k-lit:#f472b6; --k-dim:rgba(232,232,240,.40); }
+:root { --k-lit:#7b2cbf; --k-dim:rgba(36,36,44,.42); --k-rom-dim:rgba(120,119,116,.55); }
+[data-theme="dark"] { --k-lit:#f472b6; --k-dim:rgba(232,232,240,.40); --k-rom-dim:rgba(155,155,155,.55); }
 section.song.k-playing .lyrics .sync-line:not(.sync-now) { opacity:.68; }
 section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
 .lyrics .sync-line.sync-now.k-line {
-  padding-right:76px; padding-bottom:5px;
+  padding:5px 78px 7px 9px;
   background:rgba(155,77,202,.11);
   box-shadow:inset 0 0 0 1px rgba(155,77,202,.24);
 }
@@ -372,6 +372,13 @@ section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
 .lyrics .k-line .hl-dance ruby.k-u.k-lit rt, .lyrics .k-line .c-blue ruby.k-u.k-lit rt {
   color:inherit; opacity:1;
 }
+.lyrics .k-line .line-romaji .k-u { opacity:.52; color:var(--muted); transition:opacity .06s linear; }
+.lyrics .k-line .line-romaji .k-u.k-lit { opacity:1; color:var(--k-lit); font-weight:500; }
+.lyrics .k-line .line-romaji span.k-u.k-cur {
+  opacity:1; font-weight:500;
+  background:linear-gradient(90deg, var(--k-lit) 0 var(--up, 50%), var(--k-rom-dim) var(--up, 50%) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
 @media (prefers-reduced-motion: reduce) {
   .lyrics .k-line .k-u { opacity:1 !important; background:none !important; color:inherit !important; }
   .lyrics .sync-line.sync-now.k-line::before { display:none; }
@@ -384,8 +391,17 @@ section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
   border:1px solid var(--line); background:var(--card); }
 .yt-inline iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:#000; }
 .lyrics p { margin:0; }
-.lyrics .line { line-height:2.35; }
-body.no-ruby .lyrics .line { line-height:1.85; }
+.lyrics .line { margin:0 0 8px; line-height:1.5; }
+.lyrics .line-jp { display:block; line-height:2.05; }
+body.no-furi .lyrics .line-jp { line-height:1.65; }
+body.no-ruby .lyrics .line { margin-bottom:3px; }
+.lyrics .line-romaji {
+  display:block;
+  font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:.76em; line-height:1.42; color:var(--muted);
+  letter-spacing:.015em; margin-top:-2px; word-break:break-word;
+}
+body.no-furi .lyrics .line-romaji { margin-top:1px; }
 .lyrics .note { color:var(--muted); font-size:.9em; line-height:1.7; margin:2px 0; }
 .gap { height:.95em; }
 .hl-clap { background:var(--clap); color:var(--clap-fg); }
@@ -402,10 +418,12 @@ body.no-ruby .lyrics .line { line-height:1.85; }
 .c-red { color:var(--red); } .c-purple { color:var(--purple); }
 .c-blue { color:var(--blue); } .c-gray { color:var(--gray); }
 .hl-dance.c-blue { color:var(--sing-ink); border-bottom:2px solid var(--sing-ink); font-weight:600; }
-ruby rt { font-family:var(--font-sans); font-size:.55em; color:var(--muted); letter-spacing:0; }
-body.no-ruby rt { display:none; }
+ruby { ruby-align:center; }
+ruby rt { font-family:var(--font-sans); font-size:.56em; font-weight:500; color:var(--muted); letter-spacing:0; }
+body.no-furi ruby rt { display:none; }
+body.no-ruby .line-romaji { display:none; }
 body.calls-only .lyrics .line:not(.call), body.calls-only .lyrics .gap { display:none; }
-body.calls-only .lyrics .line.call { margin:4px 0; }
+body.calls-only .lyrics .line.call { margin:6px 0; }
 body.calls-only .song-cover { display:none; }
 body.big .wrap { font-size:1.2em; }
 
@@ -521,7 +539,8 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   <div class="brand-wrap"><a class="brand" href="../../" title="回到首頁（全曲一頁版）"><span class="brand-txt">愛美應援整理</span><span class="brand-hint">← 回首頁</span></a></div>
   <div class="legend"><span class="chip hl-clap">👏 黃色：拍手</span><span class="chip hl-sing">🗣️ 藍色：合唱</span><span class="chip hl-dance">💃 粉色：舞蹈／甩毛巾</span></div>
   <div class="tools">
-    <button class="opt b-ruby on" onclick="tog('no-ruby')" aria-pressed="true">拼音</button>
+    <button class="opt b-furi on" onclick="tog('no-furi')" aria-pressed="true" title="顯示／隱藏漢字上方的平假名讀音">假名</button>
+    <button class="opt b-ruby on" onclick="tog('no-ruby')" aria-pressed="true" title="顯示／隱藏歌詞下方的整行羅馬拼音">拼音</button>
     <button class="opt b-calls-only" onclick="tog('calls-only')" aria-pressed="false">只看應援</button>
     <button class="opt b-serif" onclick="tog('serif')" aria-pressed="false">黑體</button>
     <button class="opt b-big" onclick="tog('big')" aria-pressed="false">大字</button>
@@ -561,7 +580,7 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   </header>
   <div class="yt-grid yt-one"><div class="yt-slot" data-slot-vid="J8IP7gvGQNo"><div class="yt-card" data-vid="J8IP7gvGQNo" data-start="0" data-sync="1"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「瞬間SummerDay!」" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/J8IP7gvGQNo/hqdefault.jpg" alt="愛美「瞬間SummerDay!」" loading="lazy"><div class="yt-head"><span class="yt-tag">官方音源</span><span class="yt-title">愛美「瞬間SummerDay!」</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-sync-pill">🎵 歌詞同步</span><span class="yt-cap">愛美「瞬間SummerDay!」</span></span><span class="yt-actions"><button type="button" class="yt-undock" onclick="undockYT()" title="取消浮動播放">✕ 收起</button><a href="https://www.youtube.com/watch?v=J8IP7gvGQNo" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div></div><div class="sync-bar" data-for="J8IP7gvGQNo"><div class="sync-left"><span class="sync-status">🎵 歌詞同步已就緒 · 播放後自動高亮，點歌詞可跳轉</span></div><div class="sync-ctrls"><button type="button" class="sync-btn b-sync-karaoke on" onclick="toggleSyncKaraoke()" aria-pressed="true" title="卡拉 OK 逐字刷色效果（關閉則改回整行高亮）">卡拉OK</button><button type="button" class="sync-btn b-sync-follow on" onclick="toggleSyncFollow()" aria-pressed="true" title="播放時自動捲動到目前演唱的歌詞">自動捲動</button><button type="button" class="sync-btn b-sync-dock on" onclick="toggleSyncDock()" aria-pressed="true" title="往下看歌詞時將影片縮小浮動於右下角">浮動播放</button></div></div>
   <div class="lyrics">
-    <p data-t="0.50" data-ts="0:00" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="3.03" data-ts="0:03" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="5.56" data-ts="0:05" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="8.09" data-ts="0:08" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="10.62" data-ts="0:10" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="13.15" data-ts="0:13" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><div class="gap"></div><p data-t="15.68" data-ts="0:15" class="line sync-line">さあさあ <ruby>皆<rt>mina</rt></ruby><ruby>手<rt>te</rt></ruby>を<ruby>叩<rt>tata</rt></ruby>こう！</p><p data-t="17.93" data-ts="0:17" class="line sync-line">やなこと<ruby>全部<rt>zenbu</rt></ruby><ruby>忘<rt>wasu</rt></ruby>れて lady and boy</p><p data-t="20.85" data-ts="0:20" class="line sync-line call has-sing">Oh oh say！<span class="hl-sing">「いい<ruby>感<rt>kan</rt></ruby>じ」</span></p><p data-t="22.86" data-ts="0:22" class="line sync-line"><ruby>夏<rt>natsu</rt></ruby>のついでに<ruby>騒<rt>sawa</rt></ruby>ごう</p><p data-t="25.71" data-ts="0:25" class="line sync-line">さあ <ruby>最高<rt>saikou</rt></ruby>だろう？</p><p data-t="27.85" data-ts="0:27" class="line sync-line">お<ruby>隣<rt>tonari</rt></ruby>さんと<ruby>目<rt>me</rt></ruby>と<ruby>目<rt>me</rt></ruby><ruby>合<rt>a</rt></ruby>わせて</p><p data-t="30.95" data-ts="0:30" class="line sync-line"><ruby>大<rt>oo</rt></ruby>きく<ruby>踏<rt>fu</rt></ruby>み<ruby>出<rt>da</rt></ruby>そう</p><p data-t="33.13" data-ts="0:33" class="line sync-line">ひとりぼっちじゃないから</p><div class="gap"></div><p data-t="35.99" data-ts="0:35" class="line sync-line">なんだかんだ<ruby>笑<rt>wara</rt></ruby>いたいんだって</p><p data-t="40.94" data-ts="0:40" class="line sync-line"><ruby>素直<rt>sunao</rt></ruby>じゃない<ruby>自分<rt>jibun</rt></ruby>も<ruby>巻<rt>ma</rt></ruby>き<ruby>込<rt>ko</rt></ruby>んで</p><p data-t="45.89" data-ts="0:45" class="line sync-line"><ruby>楽<rt>tano</rt></ruby>しんでもいいかもな</p><p data-t="48.12" data-ts="0:48" class="line sync-line"><ruby>馬鹿<rt>baka</rt></ruby>になっちゃっていいかもな</p><p data-t="51.24" data-ts="0:51" class="line sync-line">こうなりゃ<ruby>ヤケ<rt>yake</rt></ruby>だ summer！</p><div class="gap"></div><p data-t="55.88" data-ts="0:55" class="line sync-line"><ruby>青<rt>ao</rt></ruby>い<ruby>空<rt>sora</rt></ruby>まで<ruby>走<rt>hashi</rt></ruby>って<ruby>転<rt>koro</rt></ruby>がって</p><p data-t="60.85" data-ts="1:00" class="line sync-line"><ruby>笑<rt>wara</rt></ruby>えたなら この<ruby>季節<rt>kisetsu</rt></ruby>もなんだか</p><p data-t="63.63" data-ts="1:03" class="line sync-line"><ruby>前<rt>mae</rt></ruby>より<ruby>好<rt>su</rt></ruby>きになれる</p><p data-t="65.93" data-ts="1:05" class="line sync-line"><ruby>褪<rt>a</rt></ruby>せたくないな <ruby>愛<rt>ai</rt></ruby>した<ruby>夏<rt>natsu</rt></ruby>だから</p><p data-t="70.98" data-ts="1:10" class="line sync-line"><ruby>行<rt>i</rt></ruby>かないでまだだよ ずっとそばにいて</p><p data-t="76.15" data-ts="1:16" class="line sync-line"><ruby>叫<rt>sake</rt></ruby>んだっていいじゃないか</p><p data-t="78.75" data-ts="1:18" class="line sync-line"><ruby>一緒<rt>issho</rt></ruby>に<ruby>居<rt>i</rt></ruby>たいんだ</p><p data-t="81.37" data-ts="1:21" class="line sync-line"><ruby>君<rt>kimi</rt></ruby>と<ruby>出会<rt>dea</rt></ruby>えた<ruby>一瞬<rt>isshun</rt></ruby>の<ruby>夏<rt>natsu</rt></ruby> summer day！</p><div class="gap"></div><p data-t="86.38" data-ts="1:26" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="88.89" data-ts="1:28" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="91.40" data-ts="1:31" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="93.91" data-ts="1:33" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="96.42" data-ts="1:36" class="line sync-line">わがままになるんだ</p><p data-t="98.51" data-ts="1:38" class="line sync-line">せめて<ruby>陽<rt>hi</rt></ruby>が<ruby>落<rt>o</rt></ruby>ちるまでなんてさ</p><p data-t="101.51" data-ts="1:41" class="line sync-line"><ruby>帰<rt>kae</rt></ruby>りたくないな<ruby>夏<rt>natsu</rt></ruby>のせいだよ <ruby>絶対<rt>zettai</rt></ruby></p><p data-t="106.56" data-ts="1:46" class="line sync-line">さあさ <ruby>遊<rt>aso</rt></ruby>びましょう</p><p data-t="108.82" data-ts="1:48" class="line sync-line"><ruby>タイムリミット<rt>taimu rimitto</rt></ruby>が<ruby>近<rt>chika</rt></ruby>づいてる</p><p data-t="111.82" data-ts="1:51" class="line sync-line"><ruby>大<rt>oo</rt></ruby>きな<ruby>海原<rt>unabara</rt></ruby> <ruby>泳<rt>oyo</rt></ruby>ぎつくしてやろうぜ</p><p data-t="116.51" data-ts="1:56" class="line sync-line">あれもこれもやってみたいなって</p><p data-t="121.97" data-ts="2:01" class="line sync-line"><ruby>言<rt>i</rt></ruby>いたい <ruby>言<rt>i</rt></ruby>えない <ruby>自分<rt>jibun</rt></ruby>は<ruby>サヨナラ<rt>sayonara</rt></ruby>だ</p><p data-t="126.72" data-ts="2:06" class="line sync-line"><ruby>楽<rt>tano</rt></ruby>しんだら<ruby>勝<rt>ka</rt></ruby>っちゃうの？</p><p data-t="129.03" data-ts="2:09" class="line sync-line"><ruby>馬鹿<rt>baka</rt></ruby>は<ruby>風邪<rt>kaze</rt></ruby><ruby>引<rt>hi</rt></ruby>かないの？</p><p data-t="132.13" data-ts="2:12" class="line sync-line">だったら<ruby>騒<rt>sawa</rt></ruby>げ summer！</p><div class="gap"></div><p data-t="136.69" data-ts="2:16" class="line sync-line"><ruby>青<rt>ao</rt></ruby>い<ruby>僕<rt>boku</rt></ruby>らが<ruby>無意識<rt>muishiki</rt></ruby>に<ruby>過<rt>su</rt></ruby>ごした</p><p data-t="141.55" data-ts="2:21" class="line sync-line"><ruby>嘘<rt>uso</rt></ruby>みたいに<ruby>輝<rt>kagaya</rt></ruby>いてる<ruby>時間<rt>jikan</rt></ruby>を</p><p data-t="144.49" data-ts="2:24" class="line sync-line">どれだけ<ruby>感<rt>kan</rt></ruby>じ<ruby>合<rt>a</rt></ruby>える？</p><p data-t="146.84" data-ts="2:26" class="line sync-line"><ruby>汗<rt>ase</rt></ruby>だくなんだよ それすら<ruby>眩<rt>mabu</rt></ruby>しいや</p><p data-t="151.79" data-ts="2:31" class="line sync-line">いらないよ<ruby>何<rt>nan</rt></ruby>にも ずっとこのままで</p><p data-t="156.97" data-ts="2:36" class="line sync-line"><ruby>叫<rt>sake</rt></ruby>んだって<ruby>戻<rt>modo</rt></ruby>らない</p><p data-t="159.58" data-ts="2:39" class="line sync-line">だからこそ<ruby>今<rt>ima</rt></ruby>が</p><p data-t="162.18" data-ts="2:42" class="line sync-line"><ruby>青春<rt>seishun</rt></ruby>と<ruby>呼<rt>yo</rt></ruby>べる<ruby>夏<rt>natsu</rt></ruby>になる our days</p><div class="gap"></div><p data-t="177.40" data-ts="2:57" class="line sync-line">やすみたいな まだ<ruby>寝<rt>ne</rt></ruby>たいなんて<ruby>言<rt>i</rt></ruby>うけど</p><p data-t="182.57" data-ts="3:02" class="line sync-line"><ruby>気<rt>ki</rt></ruby>がついたら あっちゅう<ruby>間<rt>ma</rt></ruby>に<ruby>終<rt>o</rt></ruby>わってんだよ</p><p data-t="187.26" data-ts="3:07" class="line sync-line"><ruby>楽<rt>tano</rt></ruby>しんだら<ruby>意外<rt>igai</rt></ruby>と <ruby>悪<rt>waru</rt></ruby>くないな<ruby>アツ<rt>atsu</rt></ruby>さも</p><p data-t="192.74" data-ts="3:12" class="line sync-line">いっせーのせーので summer！</p><div class="gap"></div><p data-t="200.02" data-ts="3:20" class="line sync-line"><ruby>青<rt>ao</rt></ruby>い<ruby>空<rt>sora</rt></ruby>まで<ruby>走<rt>hashi</rt></ruby>って<ruby>転<rt>koro</rt></ruby>がって</p><p data-t="204.87" data-ts="3:24" class="line sync-line"><ruby>笑<rt>wara</rt></ruby>えたなら この<ruby>季節<rt>kisetsu</rt></ruby>もなんだか</p><p data-t="207.71" data-ts="3:27" class="line sync-line"><ruby>前<rt>mae</rt></ruby>より<ruby>好<rt>su</rt></ruby>きになれる</p><p data-t="210.05" data-ts="3:30" class="line sync-line"><ruby>褪<rt>a</rt></ruby>せたくないな <ruby>愛<rt>ai</rt></ruby>した<ruby>夏<rt>natsu</rt></ruby>だから</p><p data-t="214.98" data-ts="3:34" class="line sync-line"><ruby>行<rt>i</rt></ruby>かないでまだだよ ずっとそばにいて</p><p data-t="220.13" data-ts="3:40" class="line sync-line"><ruby>叫<rt>sake</rt></ruby>んだっていいじゃないか</p><p data-t="222.79" data-ts="3:42" class="line sync-line"><ruby>一緒<rt>issho</rt></ruby>に<ruby>居<rt>i</rt></ruby>たいんだ</p><p data-t="225.45" data-ts="3:45" class="line sync-line"><ruby>僕<rt>boku</rt></ruby>を<ruby>変<rt>ka</rt></ruby>えてく<ruby>一瞬<rt>isshun</rt></ruby>の<ruby>夏<rt>natsu</rt></ruby> summer day！</p><p data-t="230.40" data-ts="3:50" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="232.92" data-ts="3:52" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="235.44" data-ts="3:55" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p><p data-t="237.96" data-ts="3:57" class="line sync-line call has-clap"><span class="hl-clap">Oh oh, oh, oh</span></p>
+    <p data-t="0.50" data-ts="0:00" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="3.03" data-ts="0:03" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="5.56" data-ts="0:05" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="8.09" data-ts="0:08" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="10.62" data-ts="0:10" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="13.15" data-ts="0:13" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><div class="gap"></div><p data-t="15.68" data-ts="0:15" class="line sync-line"><span class="line-jp">さあさあ <ruby>皆<rt>みな</rt></ruby><ruby>手<rt>て</rt></ruby>を<ruby>叩<rt>たた</rt></ruby>こう！</span><span class="line-romaji">saa saa mina te o tatakou!</span></p><p data-t="17.93" data-ts="0:17" class="line sync-line"><span class="line-jp">やなこと<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>忘<rt>わす</rt></ruby>れて lady and boy</span><span class="line-romaji">ya na koto zenbu wasurete lady and boy</span></p><p data-t="20.85" data-ts="0:20" class="line sync-line call has-sing"><span class="line-jp">Oh oh say！<span class="hl-sing">「いい<ruby>感<rt>かん</rt></ruby>じ」</span></span><span class="line-romaji">Oh oh say! &quot;ii kanji&quot;</span></p><p data-t="22.86" data-ts="0:22" class="line sync-line"><span class="line-jp"><ruby>夏<rt>なつ</rt></ruby>のついでに<ruby>騒<rt>さわ</rt></ruby>ごう</span><span class="line-romaji">natsu no tsuide ni sawagou</span></p><p data-t="25.71" data-ts="0:25" class="line sync-line"><span class="line-jp">さあ <ruby>最高<rt>さいこう</rt></ruby>だろう？</span><span class="line-romaji">saa saikou darou?</span></p><p data-t="27.85" data-ts="0:27" class="line sync-line"><span class="line-jp">お<ruby>隣<rt>となり</rt></ruby>さんと<ruby>目<rt>め</rt></ruby>と<ruby>目<rt>め</rt></ruby><ruby>合<rt>あ</rt></ruby>わせて</span><span class="line-romaji">otonarisan to me to meawasete</span></p><p data-t="30.95" data-ts="0:30" class="line sync-line"><span class="line-jp"><ruby>大<rt>おお</rt></ruby>きく<ruby>踏<rt>ふ</rt></ruby>み<ruby>出<rt>だ</rt></ruby>そう</span><span class="line-romaji">ookiku fumida sou</span></p><p data-t="33.13" data-ts="0:33" class="line sync-line"><span class="line-jp">ひとりぼっちじゃないから</span><span class="line-romaji">hitoribotchi ja nai kara</span></p><div class="gap"></div><p data-t="35.99" data-ts="0:35" class="line sync-line"><span class="line-jp">なんだかんだ<ruby>笑<rt>わら</rt></ruby>いたいんだって</span><span class="line-romaji">nan da kan da waraitai n datte</span></p><p data-t="40.94" data-ts="0:40" class="line sync-line"><span class="line-jp"><ruby>素直<rt>すなお</rt></ruby>じゃない<ruby>自分<rt>じぶん</rt></ruby>も<ruby>巻<rt>ま</rt></ruby>き<ruby>込<rt>こ</rt></ruby>んで</span><span class="line-romaji">sunao ja nai jibun mo makikonde</span></p><p data-t="45.89" data-ts="0:45" class="line sync-line"><span class="line-jp"><ruby>楽<rt>たの</rt></ruby>しんでもいいかもな</span><span class="line-romaji">tanoshinde mo ii ka mo na</span></p><p data-t="48.12" data-ts="0:48" class="line sync-line"><span class="line-jp"><ruby>馬鹿<rt>ばか</rt></ruby>になっちゃっていいかもな</span><span class="line-romaji">baka ni natchatte ii ka mo na</span></p><p data-t="51.24" data-ts="0:51" class="line sync-line"><span class="line-jp">こうなりゃヤケだ summer！</span><span class="line-romaji">kou narya yake da summer!</span></p><div class="gap"></div><p data-t="55.88" data-ts="0:55" class="line sync-line"><span class="line-jp"><ruby>青<rt>あお</rt></ruby>い<ruby>空<rt>そら</rt></ruby>まで<ruby>走<rt>はし</rt></ruby>って<ruby>転<rt>ころ</rt></ruby>がって</span><span class="line-romaji">aoi sora made hashitte korogatte</span></p><p data-t="60.85" data-ts="1:00" class="line sync-line"><span class="line-jp"><ruby>笑<rt>わら</rt></ruby>えたなら この<ruby>季節<rt>きせつ</rt></ruby>もなんだか</span><span class="line-romaji">waraetanara kono kisetsu mo nan da ka</span></p><p data-t="63.63" data-ts="1:03" class="line sync-line"><span class="line-jp"><ruby>前<rt>まえ</rt></ruby>より<ruby>好<rt>す</rt></ruby>きになれる</span><span class="line-romaji">mae yori suki ni nareru</span></p><p data-t="65.93" data-ts="1:05" class="line sync-line"><span class="line-jp"><ruby>褪<rt>あ</rt></ruby>せたくないな <ruby>愛<rt>あい</rt></ruby>した<ruby>夏<rt>なつ</rt></ruby>だから</span><span class="line-romaji">asetaku nai na aishita natsu da kara</span></p><p data-t="70.98" data-ts="1:10" class="line sync-line"><span class="line-jp"><ruby>行<rt>い</rt></ruby>かないでまだだよ ずっとそばにいて</span><span class="line-romaji">ikanaide mada da yo zutto soba ni ite</span></p><p data-t="76.15" data-ts="1:16" class="line sync-line"><span class="line-jp"><ruby>叫<rt>さけ</rt></ruby>んだっていいじゃないか</span><span class="line-romaji">saken datte iija nai ka</span></p><p data-t="78.75" data-ts="1:18" class="line sync-line"><span class="line-jp"><ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>居<rt>い</rt></ruby>たいんだ</span><span class="line-romaji">issho ni itai n da</span></p><p data-t="81.37" data-ts="1:21" class="line sync-line"><span class="line-jp"><ruby>君<rt>きみ</rt></ruby>と<ruby>出会<rt>であ</rt></ruby>えた<ruby>一瞬<rt>いっしゅん</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby> summer day！</span><span class="line-romaji">kimi to deaeta isshun no natsu summer day!</span></p><div class="gap"></div><p data-t="86.38" data-ts="1:26" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="88.89" data-ts="1:28" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="91.40" data-ts="1:31" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="93.91" data-ts="1:33" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="96.42" data-ts="1:36" class="line sync-line"><span class="line-jp">わがままになるんだ</span><span class="line-romaji">wagamama ni naru n da</span></p><p data-t="98.51" data-ts="1:38" class="line sync-line"><span class="line-jp">せめて<ruby>陽<rt>ひ</rt></ruby>が<ruby>落<rt>お</rt></ruby>ちるまでなんてさ</span><span class="line-romaji">semete hi ga ochiru made nante sa</span></p><p data-t="101.51" data-ts="1:41" class="line sync-line"><span class="line-jp"><ruby>帰<rt>かえ</rt></ruby>りたくないな<ruby>夏<rt>なつ</rt></ruby>のせいだよ <ruby>絶対<rt>ぜったい</rt></ruby></span><span class="line-romaji">kaeritaku nai na natsu no sei da yo zettai</span></p><p data-t="106.56" data-ts="1:46" class="line sync-line"><span class="line-jp">さあさ <ruby>遊<rt>あそ</rt></ruby>びましょう</span><span class="line-romaji">saa sa asobimashou</span></p><p data-t="108.82" data-ts="1:48" class="line sync-line"><span class="line-jp">タイムリミットが<ruby>近<rt>ちか</rt></ruby>づいてる</span><span class="line-romaji">taimu rimitto ga chikazuiteru</span></p><p data-t="111.82" data-ts="1:51" class="line sync-line"><span class="line-jp"><ruby>大<rt>おお</rt></ruby>きな<ruby>海原<rt>うなばら</rt></ruby> <ruby>泳<rt>およ</rt></ruby>ぎつくしてやろうぜ</span><span class="line-romaji">ookina unabara oyogi tsukushite yarou ze</span></p><p data-t="116.51" data-ts="1:56" class="line sync-line"><span class="line-jp">あれもこれもやってみたいなって</span><span class="line-romaji">are mo kore mo yatte mitai natte</span></p><p data-t="121.97" data-ts="2:01" class="line sync-line"><span class="line-jp"><ruby>言<rt>い</rt></ruby>いたい <ruby>言<rt>い</rt></ruby>えない <ruby>自分<rt>じぶん</rt></ruby>はサヨナラだ</span><span class="line-romaji">iitai ienai jibun wa sayonara da</span></p><p data-t="126.72" data-ts="2:06" class="line sync-line"><span class="line-jp"><ruby>楽<rt>たの</rt></ruby>しんだら<ruby>勝<rt>か</rt></ruby>っちゃうの？</span><span class="line-romaji">tanoshindara katchau no?</span></p><p data-t="129.03" data-ts="2:09" class="line sync-line"><span class="line-jp"><ruby>馬鹿<rt>ばか</rt></ruby>は<ruby>風邪<rt>かぜ</rt></ruby><ruby>引<rt>ひ</rt></ruby>かないの？</span><span class="line-romaji">baka wa kaze hikanai no?</span></p><p data-t="132.13" data-ts="2:12" class="line sync-line"><span class="line-jp">だったら<ruby>騒<rt>さわ</rt></ruby>げ summer！</span><span class="line-romaji">dattara sawage summer!</span></p><div class="gap"></div><p data-t="136.69" data-ts="2:16" class="line sync-line"><span class="line-jp"><ruby>青<rt>あお</rt></ruby>い<ruby>僕<rt>ぼく</rt></ruby>らが<ruby>無意識<rt>むいしき</rt></ruby>に<ruby>過<rt>す</rt></ruby>ごした</span><span class="line-romaji">aoi bokura ga muishiki ni sugoshita</span></p><p data-t="141.55" data-ts="2:21" class="line sync-line"><span class="line-jp"><ruby>嘘<rt>うそ</rt></ruby>みたいに<ruby>輝<rt>かがや</rt></ruby>いてる<ruby>時間<rt>じかん</rt></ruby>を</span><span class="line-romaji">uso mitai ni kagayaiteru jikan o</span></p><p data-t="144.49" data-ts="2:24" class="line sync-line"><span class="line-jp">どれだけ<ruby>感<rt>かん</rt></ruby>じ<ruby>合<rt>あ</rt></ruby>える？</span><span class="line-romaji">dore dake kanji aeru?</span></p><p data-t="146.84" data-ts="2:26" class="line sync-line"><span class="line-jp"><ruby>汗<rt>あせ</rt></ruby>だくなんだよ それすら<ruby>眩<rt>まぶ</rt></ruby>しいや</span><span class="line-romaji">asedaku na n da yo sore sura mabushii ya</span></p><p data-t="151.79" data-ts="2:31" class="line sync-line"><span class="line-jp">いらないよ<ruby>何<rt>なん</rt></ruby>にも ずっとこのままで</span><span class="line-romaji">iranai yo nanni mo zutto kono mama de</span></p><p data-t="156.97" data-ts="2:36" class="line sync-line"><span class="line-jp"><ruby>叫<rt>さけ</rt></ruby>んだって<ruby>戻<rt>もど</rt></ruby>らない</span><span class="line-romaji">saken datte modoranai</span></p><p data-t="159.58" data-ts="2:39" class="line sync-line"><span class="line-jp">だからこそ<ruby>今<rt>いま</rt></ruby>が</span><span class="line-romaji">da kara koso ima ga</span></p><p data-t="162.18" data-ts="2:42" class="line sync-line"><span class="line-jp"><ruby>青春<rt>せいしゅん</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>べる<ruby>夏<rt>なつ</rt></ruby>になる our days</span><span class="line-romaji">seishun to yoberu natsu ni naru our days</span></p><div class="gap"></div><p data-t="177.40" data-ts="2:57" class="line sync-line"><span class="line-jp">やすみたいな まだ<ruby>寝<rt>ね</rt></ruby>たいなんて<ruby>言<rt>い</rt></ruby>うけど</span><span class="line-romaji">yasu mitai na mada netai nante iu kedo</span></p><p data-t="182.57" data-ts="3:02" class="line sync-line"><span class="line-jp"><ruby>気<rt>き</rt></ruby>がついたら あっちゅう<ruby>間<rt>ま</rt></ruby>に<ruby>終<rt>お</rt></ruby>わってんだよ</span><span class="line-romaji">ki ga tsuitara atchuu ma ni owatte n da yo</span></p><p data-t="187.26" data-ts="3:07" class="line sync-line"><span class="line-jp"><ruby>楽<rt>たの</rt></ruby>しんだら<ruby>意外<rt>いがい</rt></ruby>と <ruby>悪<rt>わる</rt></ruby>くないなアツさも</span><span class="line-romaji">tanoshindara igai to waruku nai na atsusa mo</span></p><p data-t="192.74" data-ts="3:12" class="line sync-line"><span class="line-jp">いっせーのせーので summer！</span><span class="line-romaji">issee nosee no de summer!</span></p><div class="gap"></div><p data-t="200.02" data-ts="3:20" class="line sync-line"><span class="line-jp"><ruby>青<rt>あお</rt></ruby>い<ruby>空<rt>そら</rt></ruby>まで<ruby>走<rt>はし</rt></ruby>って<ruby>転<rt>ころ</rt></ruby>がって</span><span class="line-romaji">aoi sora made hashitte korogatte</span></p><p data-t="204.87" data-ts="3:24" class="line sync-line"><span class="line-jp"><ruby>笑<rt>わら</rt></ruby>えたなら この<ruby>季節<rt>きせつ</rt></ruby>もなんだか</span><span class="line-romaji">waraetanara kono kisetsu mo nan da ka</span></p><p data-t="207.71" data-ts="3:27" class="line sync-line"><span class="line-jp"><ruby>前<rt>まえ</rt></ruby>より<ruby>好<rt>す</rt></ruby>きになれる</span><span class="line-romaji">mae yori suki ni nareru</span></p><p data-t="210.05" data-ts="3:30" class="line sync-line"><span class="line-jp"><ruby>褪<rt>あ</rt></ruby>せたくないな <ruby>愛<rt>あい</rt></ruby>した<ruby>夏<rt>なつ</rt></ruby>だから</span><span class="line-romaji">asetaku nai na aishita natsu da kara</span></p><p data-t="214.98" data-ts="3:34" class="line sync-line"><span class="line-jp"><ruby>行<rt>い</rt></ruby>かないでまだだよ ずっとそばにいて</span><span class="line-romaji">ikanaide mada da yo zutto soba ni ite</span></p><p data-t="220.13" data-ts="3:40" class="line sync-line"><span class="line-jp"><ruby>叫<rt>さけ</rt></ruby>んだっていいじゃないか</span><span class="line-romaji">saken datte iija nai ka</span></p><p data-t="222.79" data-ts="3:42" class="line sync-line"><span class="line-jp"><ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>居<rt>い</rt></ruby>たいんだ</span><span class="line-romaji">issho ni itai n da</span></p><p data-t="225.45" data-ts="3:45" class="line sync-line"><span class="line-jp"><ruby>僕<rt>ぼく</rt></ruby>を<ruby>変<rt>か</rt></ruby>えてく<ruby>一瞬<rt>いっしゅん</rt></ruby>の<ruby>夏<rt>なつ</rt></ruby> summer day！</span><span class="line-romaji">boku o kaeteku isshun no natsu summer day!</span></p><p data-t="230.40" data-ts="3:50" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="232.92" data-ts="3:52" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="235.44" data-ts="3:55" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p><p data-t="237.96" data-ts="3:57" class="line sync-line call has-clap"><span class="line-jp"><span class="hl-clap">Oh oh, oh, oh</span></span></p>
   </div>
   
   <nav class="song-nav" aria-label="歌曲切換">
@@ -577,7 +596,7 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   </div>
 </main>
 <script>
-var OPTS = {'no-ruby':true, 'calls-only':false, 'serif':false, 'big':false};
+var OPTS = {'no-furi':true, 'no-ruby':true, 'calls-only':false, 'serif':false, 'big':false};
 var wakeLock = null, wakeWanted = false, updateScrollSpy = function () {};
 
 var ytApiState = 'idle', ytApiQueue = [], ytPlayers = {}, ytPendingSeek = {};
@@ -677,26 +696,27 @@ function unprepKaraokeLine(el) {
     delete el.__kUnits;
     delete el.__kCum;
     delete el.__kTotalW;
+    delete el.__kRomUnits;
+    delete el.__kRomCum;
+    delete el.__kRomTotalW;
   }
   el.classList.remove('k-line');
   el.style.removeProperty('--kp');
 }
 
-function prepKaraokeLine(el) {
-  if (!el || document.body.classList.contains('tap-mode')) return;
-  if (el.__kUnits) { el.classList.add('k-line'); return; }
-  el.__kOrig = el.innerHTML;
+function instrumentTrack(root, isRomaji) {
   var units = [], weights = [];
-  var rePunct = /^[\s\u3000.,!?！？、。「」『』（）()~～〜\-—・:：…]+$/;
+  var rePunct = /^[\s\u3000.,!?！？、。「」『』（）()~～〜\-—・:：…"'`]+$/;
   function walk(node) {
     if (node.nodeType === 1) {
-      if (node.classList && node.classList.contains('cue')) return;
-      if (node.tagName === 'RUBY') {
+      if (!isRomaji && node.classList && node.classList.contains('cue')) return;
+      if (!isRomaji && node.tagName === 'RUBY') {
         node.classList.add('k-u');
         units.push(node);
         var rt = node.querySelector('rt');
-        var rlen = rt ? rt.textContent.trim().length : 2;
-        weights.push(Math.max(1.0, Math.min(4.2, rlen * 0.42)));
+        var rtxt = rt ? rt.textContent.trim() : '';
+        var morae = rtxt.replace(/[ゃゅょぁぃぅぇぉ]/g, '').length;
+        weights.push(Math.max(1.0, Math.min(6.0, morae || 2)));
         return;
       }
       [].slice.call(node.childNodes).forEach(walk);
@@ -718,20 +738,44 @@ function prepKaraokeLine(el) {
         sp.textContent = ch;
         frag.appendChild(sp);
         units.push(sp);
-        weights.push(rePunct.test(ch) ? 0.25 : (/[a-zA-Z0-9]/.test(ch) ? 0.45 : 1.0));
+        if (isRomaji) {
+          weights.push(rePunct.test(ch) ? 0.25 : 1.0);
+        } else {
+          weights.push(rePunct.test(ch) ? 0.25 : (/[a-zA-Z0-9]/.test(ch) ? 0.45 : 1.0));
+        }
       }
       node.parentNode.replaceChild(frag, node);
     }
   }
-  [].slice.call(el.childNodes).forEach(walk);
+  [].slice.call(root.childNodes).forEach(walk);
   var cum = [], acc = 0;
   for (var k = 0; k < weights.length; k++) {
     acc += weights[k];
     cum.push(acc);
   }
-  el.__kUnits = units;
-  el.__kCum = cum;
-  el.__kTotalW = acc || 1;
+  return {units: units, cum: cum, totalW: acc || 1};
+}
+
+function prepKaraokeLine(el) {
+  if (!el || document.body.classList.contains('tap-mode')) return;
+  if (el.__kUnits) { el.classList.add('k-line'); return; }
+  el.__kOrig = el.innerHTML;
+  var jpEl = el.querySelector('.line-jp') || el;
+  var romEl = el.querySelector('.line-romaji');
+  var jp = instrumentTrack(jpEl, false);
+  el.__kUnits = jp.units;
+  el.__kCum = jp.cum;
+  el.__kTotalW = jp.totalW;
+  if (romEl) {
+    var rom = instrumentTrack(romEl, true);
+    el.__kRomUnits = rom.units;
+    el.__kRomCum = rom.cum;
+    el.__kRomTotalW = rom.totalW;
+  } else {
+    el.__kRomUnits = [];
+    el.__kRomCum = [];
+    el.__kRomTotalW = 1;
+  }
   el.classList.add('k-line');
 }
 
@@ -746,15 +790,8 @@ function lineSweepDur(sec, idx, el) {
   return (gap <= estMax * 1.38) ? (gap * 0.94) : Math.min(gap * 0.90, estMax);
 }
 
-function paintKaraoke(sec, idx, curT) {
-  if (!syncKaraoke || idx < 0 || !sec.__syncLines) return;
-  var el = sec.__syncLines[idx];
-  if (!el || !el.__kUnits) return;
-  var t0 = sec.__syncTimes[idx];
-  var dur = lineSweepDur(sec, idx, el);
-  var p = Math.max(0, Math.min(1, (curT + 0.06 - t0) / dur));
-  el.style.setProperty('--kp', (p * 100).toFixed(2) + '%');
-  var units = el.__kUnits, cum = el.__kCum, targetW = p * el.__kTotalW;
+function sweepTrack(units, cum, totalW, p) {
+  var targetW = p * totalW;
   for (var i = 0; i < units.length; i++) {
     var u = units[i];
     var prevW = i > 0 ? cum[i - 1] : 0;
@@ -771,6 +808,20 @@ function paintKaraoke(sec, idx, curT) {
       if (u.classList.contains('k-lit')) u.classList.remove('k-lit');
       if (u.classList.contains('k-cur')) { u.classList.remove('k-cur'); u.style.removeProperty('--up'); }
     }
+  }
+}
+
+function paintKaraoke(sec, idx, curT) {
+  if (!syncKaraoke || idx < 0 || !sec.__syncLines) return;
+  var el = sec.__syncLines[idx];
+  if (!el || !el.__kUnits) return;
+  var t0 = sec.__syncTimes[idx];
+  var dur = lineSweepDur(sec, idx, el);
+  var p = Math.max(0, Math.min(1, (curT + 0.06 - t0) / dur));
+  el.style.setProperty('--kp', (p * 100).toFixed(2) + '%');
+  sweepTrack(el.__kUnits, el.__kCum, el.__kTotalW, p);
+  if (el.__kRomUnits && el.__kRomUnits.length) {
+    sweepTrack(el.__kRomUnits, el.__kRomCum, el.__kRomTotalW, p);
   }
 }
 
@@ -1352,7 +1403,7 @@ function toggleInlineYT(btn) {
 function syncBtns() {
   Object.keys(OPTS).forEach(function (cls) {
     var on = document.body.classList.contains(cls), inv = OPTS[cls], active = inv ? !on : on;
-    var key = cls === 'no-ruby' ? 'ruby' : cls;
+    var key = cls === 'no-ruby' ? 'ruby' : (cls === 'no-furi' ? 'furi' : cls);
     document.querySelectorAll('.b-' + key).forEach(function (b) {
       b.classList.toggle('on', active);
       b.setAttribute('aria-pressed', String(active));

@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美「AIM STAR」應援 Call本・歌詞同步｜愛美應援整理">
 <meta name="twitter:description" content="愛美（AIMI）「AIM STAR」（收錄於《AIM STAR》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 &quot;STAR RISING&quot; 巡演歌單。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「AIM STAR」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/aim-star/","inLanguage":"zh-Hant","description":"愛美（AIMI）「AIM STAR」（收錄於《AIM STAR》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-29T22:32:37+08:00","about":{"@type":"MusicRecording","name":"AIM STAR","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"AIM STAR"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"AIM STAR","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/aim-star/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「AIM STAR」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/aim-star/","inLanguage":"zh-Hant","description":"愛美（AIMI）「AIM STAR」（收錄於《AIM STAR》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-29T22:55:15+08:00","about":{"@type":"MusicRecording","name":"AIM STAR","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"AIM STAR"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"AIM STAR","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/aim-star/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -187,7 +187,7 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
   color:var(--fg); text-decoration:none; font-family:var(--font-sans); }
 .tour-chip span { color:var(--muted); font-size:.92em; }
 .tour-chip:hover { border-color:var(--accent); color:var(--accent); }
-.page-setlists .b-ruby, .page-setlists .b-calls-only { display:none !important; }
+.page-setlists .b-furi, .page-setlists .b-ruby, .page-setlists .b-calls-only { display:none !important; }
 .sl-overview h2, .sl-tour-sec h2 { font-size:1.28em; margin:26px 0 10px; padding-bottom:6px;
   border-bottom:1px solid var(--line); }
 .sl-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--card); }
@@ -307,7 +307,7 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
   border:1px solid var(--line); background:var(--bg); color:var(--muted); cursor:pointer;
   white-space:nowrap; }
 .sync-btn.on { background:var(--accent-bg); color:var(--accent-fg); border-color:var(--accent); font-weight:600; }
-.lyrics .sync-line { position:relative; padding:2px 44px 2px 8px; margin-left:-11px;
+.lyrics .sync-line { position:relative; padding:4px 48px 5px 9px; margin-left:-12px;
   border-left:3px solid transparent; border-radius:6px; cursor:pointer;
   transition:background .16s ease, border-color .16s ease, opacity .2s ease; }
 .lyrics .sync-line::after { content:attr(data-ts); position:absolute; right:8px; top:50%;
@@ -323,12 +323,12 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
 .lyrics .sync-line.sync-now::after { color:var(--accent); font-weight:700; opacity:1; }
 
 /* 60fps Karaoke sweep mode (preserves Call highlight colors & works across wrapped mobile lines) */
-:root { --k-lit:#7b2cbf; --k-dim:rgba(36,36,44,.42); }
-[data-theme="dark"] { --k-lit:#f472b6; --k-dim:rgba(232,232,240,.40); }
+:root { --k-lit:#7b2cbf; --k-dim:rgba(36,36,44,.42); --k-rom-dim:rgba(120,119,116,.55); }
+[data-theme="dark"] { --k-lit:#f472b6; --k-dim:rgba(232,232,240,.40); --k-rom-dim:rgba(155,155,155,.55); }
 section.song.k-playing .lyrics .sync-line:not(.sync-now) { opacity:.68; }
 section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
 .lyrics .sync-line.sync-now.k-line {
-  padding-right:76px; padding-bottom:5px;
+  padding:5px 78px 7px 9px;
   background:rgba(155,77,202,.11);
   box-shadow:inset 0 0 0 1px rgba(155,77,202,.24);
 }
@@ -372,6 +372,13 @@ section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
 .lyrics .k-line .hl-dance ruby.k-u.k-lit rt, .lyrics .k-line .c-blue ruby.k-u.k-lit rt {
   color:inherit; opacity:1;
 }
+.lyrics .k-line .line-romaji .k-u { opacity:.52; color:var(--muted); transition:opacity .06s linear; }
+.lyrics .k-line .line-romaji .k-u.k-lit { opacity:1; color:var(--k-lit); font-weight:500; }
+.lyrics .k-line .line-romaji span.k-u.k-cur {
+  opacity:1; font-weight:500;
+  background:linear-gradient(90deg, var(--k-lit) 0 var(--up, 50%), var(--k-rom-dim) var(--up, 50%) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
 @media (prefers-reduced-motion: reduce) {
   .lyrics .k-line .k-u { opacity:1 !important; background:none !important; color:inherit !important; }
   .lyrics .sync-line.sync-now.k-line::before { display:none; }
@@ -384,8 +391,17 @@ section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
   border:1px solid var(--line); background:var(--card); }
 .yt-inline iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:#000; }
 .lyrics p { margin:0; }
-.lyrics .line { line-height:2.35; }
-body.no-ruby .lyrics .line { line-height:1.85; }
+.lyrics .line { margin:0 0 8px; line-height:1.5; }
+.lyrics .line-jp { display:block; line-height:2.05; }
+body.no-furi .lyrics .line-jp { line-height:1.65; }
+body.no-ruby .lyrics .line { margin-bottom:3px; }
+.lyrics .line-romaji {
+  display:block;
+  font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:.76em; line-height:1.42; color:var(--muted);
+  letter-spacing:.015em; margin-top:-2px; word-break:break-word;
+}
+body.no-furi .lyrics .line-romaji { margin-top:1px; }
 .lyrics .note { color:var(--muted); font-size:.9em; line-height:1.7; margin:2px 0; }
 .gap { height:.95em; }
 .hl-clap { background:var(--clap); color:var(--clap-fg); }
@@ -402,10 +418,12 @@ body.no-ruby .lyrics .line { line-height:1.85; }
 .c-red { color:var(--red); } .c-purple { color:var(--purple); }
 .c-blue { color:var(--blue); } .c-gray { color:var(--gray); }
 .hl-dance.c-blue { color:var(--sing-ink); border-bottom:2px solid var(--sing-ink); font-weight:600; }
-ruby rt { font-family:var(--font-sans); font-size:.55em; color:var(--muted); letter-spacing:0; }
-body.no-ruby rt { display:none; }
+ruby { ruby-align:center; }
+ruby rt { font-family:var(--font-sans); font-size:.56em; font-weight:500; color:var(--muted); letter-spacing:0; }
+body.no-furi ruby rt { display:none; }
+body.no-ruby .line-romaji { display:none; }
 body.calls-only .lyrics .line:not(.call), body.calls-only .lyrics .gap { display:none; }
-body.calls-only .lyrics .line.call { margin:4px 0; }
+body.calls-only .lyrics .line.call { margin:6px 0; }
 body.calls-only .song-cover { display:none; }
 body.big .wrap { font-size:1.2em; }
 
@@ -521,7 +539,8 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   <div class="brand-wrap"><a class="brand" href="../../" title="回到首頁（全曲一頁版）"><span class="brand-txt">愛美應援整理</span><span class="brand-hint">← 回首頁</span></a></div>
   <div class="legend"><span class="chip hl-clap">👏 黃色：拍手</span><span class="chip hl-sing">🗣️ 藍色：合唱</span><span class="chip hl-dance">💃 粉色：舞蹈／甩毛巾</span></div>
   <div class="tools">
-    <button class="opt b-ruby on" onclick="tog('no-ruby')" aria-pressed="true">拼音</button>
+    <button class="opt b-furi on" onclick="tog('no-furi')" aria-pressed="true" title="顯示／隱藏漢字上方的平假名讀音">假名</button>
+    <button class="opt b-ruby on" onclick="tog('no-ruby')" aria-pressed="true" title="顯示／隱藏歌詞下方的整行羅馬拼音">拼音</button>
     <button class="opt b-calls-only" onclick="tog('calls-only')" aria-pressed="false">只看應援</button>
     <button class="opt b-serif" onclick="tog('serif')" aria-pressed="false">黑體</button>
     <button class="opt b-big" onclick="tog('big')" aria-pressed="false">大字</button>
@@ -561,7 +580,7 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   </header>
   <div class="yt-grid yt-one"><div class="yt-slot" data-slot-vid="gYQvLEs3zuY"><div class="yt-card" data-vid="gYQvLEs3zuY" data-start="0" data-sync="1"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「AIM STAR」MV" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/gYQvLEs3zuY/hqdefault.jpg" alt="愛美「AIM STAR」MV" loading="lazy"><div class="yt-head"><span class="yt-tag">官方 MV</span><span class="yt-title">愛美「AIM STAR」MV</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-sync-pill">🎵 歌詞同步</span><span class="yt-cap">愛美「AIM STAR」MV</span></span><span class="yt-actions"><button type="button" class="yt-undock" onclick="undockYT()" title="取消浮動播放">✕ 收起</button><a href="https://www.youtube.com/watch?v=gYQvLEs3zuY" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div></div><div class="sync-bar" data-for="gYQvLEs3zuY"><div class="sync-left"><span class="sync-status">🎵 歌詞同步已就緒 · 播放後自動高亮，點歌詞可跳轉</span></div><div class="sync-ctrls"><button type="button" class="sync-btn b-sync-karaoke on" onclick="toggleSyncKaraoke()" aria-pressed="true" title="卡拉 OK 逐字刷色效果（關閉則改回整行高亮）">卡拉OK</button><button type="button" class="sync-btn b-sync-follow on" onclick="toggleSyncFollow()" aria-pressed="true" title="播放時自動捲動到目前演唱的歌詞">自動捲動</button><button type="button" class="sync-btn b-sync-dock on" onclick="toggleSyncDock()" aria-pressed="true" title="往下看歌詞時將影片縮小浮動於右下角">浮動播放</button></div></div>
   <div class="lyrics">
-    <p class="note"><a href="https://www.threads.com/@okomaison_taiwan/post/Dgg9NgFk3M_" target="_blank" rel="noopener">🔗：參考來源 @okomaison_taiwan（おこめぞん台湾支部）Threads 應援整理</a></p><p class="note">作詞：愛美／作曲・編曲：藤永龍太郎(Elements Garden)</p><p class="note">⭐ 本次最重要曲目！前奏、每段副歌後、間奏、尾段長音後大喊「窩喔喔喔喔」；其餘藍底括號處熟悉後也可一起跟喊</p><div class="gap"></div><p data-t="23.51" data-ts="0:23" class="line sync-line call has-sing">～前奏～ <span class="hl-sing">窩喔喔～（woh-oh 大合唱）</span><span class="cue">〔愛美通常會帶大家一起喊，建議聽原曲記旋律〕</span></p><div class="gap"></div><p data-t="34.01" data-ts="0:34" class="line sync-line">ねえそこのSTAR</p><p data-t="35.37" data-ts="0:35" class="line sync-line">もう<ruby>時間<rt>jikan</rt></ruby>だ</p><p data-t="36.72" data-ts="0:36" class="line sync-line">そろそろ<ruby>行<rt>i</rt></ruby>かなきゃ</p><p data-t="39.33" data-ts="0:39" class="line sync-line"><ruby>息<rt>iki</rt></ruby>はあるが<ruby>死<rt>shi</rt></ruby>んでるみたいだな</p><p data-t="43.28" data-ts="0:43" class="line sync-line">ごめん<ruby>行<rt>i</rt></ruby>くよ</p><p data-t="44.74" data-ts="0:44" class="line sync-line">いつか<ruby>見<rt>mi</rt></ruby>た<ruby>夢<rt>yume</rt></ruby>の<ruby>続<rt>tsuzu</rt></ruby>き</p><p data-t="47.15" data-ts="0:47" class="line sync-line call has-sing"><span class="hl-sing">(Never end, Never end, Never ending)</span></p><p data-t="49.60" data-ts="0:49" class="line sync-line">またどうしようもなく</p><p data-t="51.59" data-ts="0:51" class="line sync-line"><ruby>触<rt>fu</rt></ruby>れたいんだ</p><p data-t="54.12" data-ts="0:54" class="line sync-line"><ruby>幸<rt>shiawa</rt></ruby>せだったよ</p><p data-t="56.11" data-ts="0:56" class="line sync-line"><ruby>アルマ<rt>aruma</rt></ruby></p><p data-t="58.31" data-ts="0:58" class="line sync-line"><ruby>宇宙<rt>sora</rt></ruby>の<ruby>果<rt>ha</rt></ruby>てで</p><p data-t="60.04" data-ts="1:00" class="line sync-line">もう<ruby>一度<rt>ichido</rt></ruby>めぐり<ruby>逢<rt>a</rt></ruby>えるだろうか</p><p data-t="64.28" data-ts="1:04" class="line sync-line">「さよなら」</p><div class="gap"></div><p data-t="65.27" data-ts="1:05" class="line sync-line call has-sing">AIM STAR　あの<ruby>星<rt>hoshi</rt></ruby><ruby>狙<rt>nera</rt></ruby>って <span class="hl-sing">窩喔喔喔喔</span></p><p data-t="69.69" data-ts="1:09" class="line sync-line call has-sing"><ruby>赤<rt>aka</rt></ruby>く<ruby>光<rt>hika</rt></ruby>った<ruby>衝動<rt>shoudou</rt></ruby> また<ruby>手<rt>te</rt></ruby>を<ruby>伸<rt>no</rt></ruby>ばして <span class="hl-sing">窩喔喔喔</span></p><p data-t="74.86" data-ts="1:14" class="line sync-line">「<ruby>狂<rt>kuru</rt></ruby>えない」</p><p data-t="75.81" data-ts="1:15" class="line sync-line"><ruby>何度<rt>nando</rt></ruby>も<ruby>誤魔化<rt>gomaka</rt></ruby>した<ruby>夜<rt>yoru</rt></ruby>を</p><p data-t="78.36" data-ts="1:18" class="line sync-line"><ruby>輝<rt>kagaya</rt></ruby>かせてみせる</p><p data-t="80.96" data-ts="1:20" class="line sync-line">じゃあね もう<ruby>行<rt>i</rt></ruby>かなくちゃ</p><div class="gap"></div><p data-t="83.60" data-ts="1:23" class="line sync-line call has-sing">～間奏～ <span class="hl-sing">窩喔喔喔喔（同前奏旋律）</span></p><div class="gap"></div><p data-t="93.97" data-ts="1:33" class="line sync-line call has-sing"><span class="hl-sing">(AIM)</span> <ruby>星<rt>hoshi</rt></ruby>を<ruby>狙<rt>nera</rt></ruby>え Aim for the stars</p><p data-t="96.52" data-ts="1:36" class="line sync-line"><ruby>振<rt>fu</rt></ruby>り<ruby>向<rt>mu</rt></ruby>いてる<ruby>時間<rt>jikan</rt></ruby>はない</p><p data-t="99.14" data-ts="1:39" class="line sync-line call has-sing"><span class="hl-sing">(AIM)</span> <ruby>狙<rt>nera</rt></ruby>いを<ruby>定<rt>sada</rt></ruby>めて Ready go</p><p data-t="101.72" data-ts="1:41" class="line sync-line"><ruby>覚悟<rt>kakugo</rt></ruby><ruby>決<rt>ki</rt></ruby>めろ <ruby>震<rt>furu</rt></ruby>えるんじゃねえ</p><p data-t="104.34" data-ts="1:44" class="line sync-line call has-sing"><span class="hl-sing">(Aim for the stars)</span></p><p data-t="106.49" data-ts="1:46" class="line sync-line">たどり<ruby>着<rt>tsu</rt></ruby>いた<ruby>先<rt>saki</rt></ruby>に<ruby>待<rt>ma</rt></ruby>っているものは</p><p data-t="109.59" data-ts="1:49" class="line sync-line call has-sing"><span class="hl-sing">(Aim for the stars)</span></p><p data-t="111.88" data-ts="1:51" class="line sync-line"><ruby>天国<rt>tengoku</rt></ruby>か<ruby>地獄<rt>jigoku</rt></ruby> <ruby>絶望<rt>zetsubou</rt></ruby> <ruby>希望<rt>kibou</rt></ruby>か</p><p data-t="119.17" data-ts="1:59" class="line sync-line">「どうして」</p><div class="gap"></div><p data-t="120.09" data-ts="2:00" class="line sync-line call has-sing">NEVER STAR また<ruby>星<rt>hoshi</rt></ruby><ruby>嫌<rt>kira</rt></ruby>って <span class="hl-sing">窩喔喔喔喔</span><span class="cue">〔同副歌旋律〕</span></p><p data-t="124.43" data-ts="2:04" class="line sync-line call has-sing"><ruby>黒<rt>kuro</rt></ruby>く<ruby>沈<rt>shizu</rt></ruby>んだ<ruby>感情<rt>kanjou</rt></ruby> いま<ruby>解<rt>to</rt></ruby>き<ruby>放<rt>hana</rt></ruby>って <span class="hl-sing">窩喔喔喔</span></p><p data-t="129.50" data-ts="2:09" class="line sync-line">「くだらない」</p><p data-t="130.46" data-ts="2:10" class="line sync-line"><ruby>何度<rt>nando</rt></ruby>も<ruby>痛<rt>ita</rt></ruby>みともなって</p><p data-t="133.26" data-ts="2:13" class="line sync-line"><ruby>殺<rt>koro</rt></ruby>した<ruby>オモイ<rt>omoi</rt></ruby><ruby>全部<rt>zenbu</rt></ruby></p><p data-t="135.73" data-ts="2:15" class="line sync-line"><ruby>連<rt>tsu</rt></ruby>れて<ruby>行<rt>i</rt></ruby>こうか STAR</p><div class="gap"></div><p data-t="161.08" data-ts="2:41" class="line sync-line">ねえ <ruby>本当<rt>hontou</rt></ruby>にこれでいいの？</p><p data-t="166.32" data-ts="2:46" class="line sync-line">ねえ <ruby>本当<rt>hontou</rt></ruby>にここがいいの？</p><p data-t="171.53" data-ts="2:51" class="line sync-line">そうだ</p><p data-t="172.55" data-ts="2:52" class="line sync-line"><ruby>怖<rt>kowa</rt></ruby>くはないよ</p><p data-t="173.96" data-ts="2:53" class="line sync-line"><ruby>宇宙<rt>sora</rt></ruby>の<ruby>果<rt>ha</rt></ruby>てで</p><p data-t="175.23" data-ts="2:55" class="line sync-line">またはじめればいいさ</p><p data-t="177.45" data-ts="2:57" class="line sync-line">もう<ruby>一度<rt>ichido</rt></ruby> <ruby>星<rt>hoshi</rt></ruby>に<ruby>願<rt>nega</rt></ruby>うんだ</p><p data-t="183.06" data-ts="3:03" class="line sync-line">「さよなら」</p><div class="gap"></div><p data-t="183.97" data-ts="3:03" class="line sync-line call has-sing">AIM STAR　あの<ruby>星<rt>hoshi</rt></ruby><ruby>狙<rt>nera</rt></ruby>って <span class="hl-sing">窩喔喔喔喔</span></p><p data-t="188.38" data-ts="3:08" class="line sync-line call has-sing"><ruby>赤<rt>aka</rt></ruby>く<ruby>光<rt>hika</rt></ruby>った<ruby>衝動<rt>shoudou</rt></ruby> また<ruby>手<rt>te</rt></ruby>を<ruby>伸<rt>no</rt></ruby>ばして <span class="hl-sing">窩喔喔喔</span></p><p data-t="193.58" data-ts="3:13" class="line sync-line">「<ruby>狂<rt>kuru</rt></ruby>えない」</p><p data-t="194.47" data-ts="3:14" class="line sync-line"><ruby>何度<rt>nando</rt></ruby>も<ruby>誤魔化<rt>gomaka</rt></ruby>した (あきらめた) <ruby>夜<rt>yoru</rt></ruby>を</p><p data-t="197.34" data-ts="3:17" class="line sync-line"><ruby>輝<rt>kagaya</rt></ruby>かせてみせる</p><p data-t="199.64" data-ts="3:19" class="line sync-line">じゃあね もう<ruby>行<rt>i</rt></ruby>かなくちゃ</p><p data-t="202.18" data-ts="3:22" class="line sync-line"><ruby>狙<rt>nera</rt></ruby>え Aim for the NEW STAR.</p><div class="gap"></div><p data-t="206.18" data-ts="3:26" class="line sync-line call has-sing">～尾段（愛美唱完長音後）～ <span class="hl-sing">窩喔喔喔喔 窩喔喔喔喔</span></p>
+    <p class="note"><a href="https://www.threads.com/@okomaison_taiwan/post/Dgg9NgFk3M_" target="_blank" rel="noopener">🔗：參考來源 @okomaison_taiwan（おこめぞん台湾支部）Threads 應援整理</a></p><p class="note">作詞：愛美／作曲・編曲：藤永龍太郎(Elements Garden)</p><p class="note">⭐ 本次最重要曲目！前奏、每段副歌後、間奏、尾段長音後大喊「窩喔喔喔喔」；其餘藍底括號處熟悉後也可一起跟喊</p><div class="gap"></div><p data-t="23.51" data-ts="0:23" class="line sync-line call has-sing"><span class="line-jp">～前奏～ <span class="hl-sing">窩喔喔～（woh-oh 大合唱）</span><span class="cue">〔愛美通常會帶大家一起喊，建議聽原曲記旋律〕</span></span></p><div class="gap"></div><p data-t="34.01" data-ts="0:34" class="line sync-line"><span class="line-jp">ねえそこのSTAR</span><span class="line-romaji">nee soko no STAR</span></p><p data-t="35.37" data-ts="0:35" class="line sync-line"><span class="line-jp">もう<ruby>時間<rt>じかん</rt></ruby>だ</span><span class="line-romaji">mou jikan da</span></p><p data-t="36.72" data-ts="0:36" class="line sync-line"><span class="line-jp">そろそろ<ruby>行<rt>い</rt></ruby>かなきゃ</span><span class="line-romaji">sorosoro ikanakya</span></p><p data-t="39.33" data-ts="0:39" class="line sync-line"><span class="line-jp"><ruby>息<rt>いき</rt></ruby>はあるが<ruby>死<rt>し</rt></ruby>んでるみたいだな</span><span class="line-romaji">iki wa aru ga shinderu mitai da na</span></p><p data-t="43.28" data-ts="0:43" class="line sync-line"><span class="line-jp">ごめん<ruby>行<rt>い</rt></ruby>くよ</span><span class="line-romaji">gomen iku yo</span></p><p data-t="44.74" data-ts="0:44" class="line sync-line"><span class="line-jp">いつか<ruby>見<rt>み</rt></ruby>た<ruby>夢<rt>ゆめ</rt></ruby>の<ruby>続<rt>つづ</rt></ruby>き</span><span class="line-romaji">itsu ka mita yume no tsuzuki</span></p><p data-t="47.15" data-ts="0:47" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">(Never end, Never end, Never ending)</span></span></p><p data-t="49.60" data-ts="0:49" class="line sync-line"><span class="line-jp">またどうしようもなく</span><span class="line-romaji">mata dou shiyou mo naku</span></p><p data-t="51.59" data-ts="0:51" class="line sync-line"><span class="line-jp"><ruby>触<rt>ふ</rt></ruby>れたいんだ</span><span class="line-romaji">furetai n da</span></p><p data-t="54.12" data-ts="0:54" class="line sync-line"><span class="line-jp"><ruby>幸<rt>しあわ</rt></ruby>せだったよ</span><span class="line-romaji">shiawase datta yo</span></p><p data-t="56.11" data-ts="0:56" class="line sync-line"><span class="line-jp">アルマ</span><span class="line-romaji">aruma</span></p><p data-t="58.31" data-ts="0:58" class="line sync-line"><span class="line-jp"><ruby>宇宙<rt>そら</rt></ruby>の<ruby>果<rt>は</rt></ruby>てで</span><span class="line-romaji">sora no hate de</span></p><p data-t="60.04" data-ts="1:00" class="line sync-line"><span class="line-jp">もう<ruby>一度<rt>いちど</rt></ruby>めぐり<ruby>逢<rt>あ</rt></ruby>えるだろうか</span><span class="line-romaji">mou ichido meguriaerudarou ka</span></p><p data-t="64.28" data-ts="1:04" class="line sync-line"><span class="line-jp">「さよなら」</span><span class="line-romaji">&quot;sayonara&quot;</span></p><div class="gap"></div><p data-t="65.27" data-ts="1:05" class="line sync-line call has-sing"><span class="line-jp">AIM STAR　あの<ruby>星<rt>ほし</rt></ruby><ruby>狙<rt>ねら</rt></ruby>って <span class="hl-sing">窩喔喔喔喔</span></span><span class="line-romaji">AIM STAR ano hoshi neratte woh - oh - oh - oh - oh</span></p><p data-t="69.69" data-ts="1:09" class="line sync-line call has-sing"><span class="line-jp"><ruby>赤<rt>あか</rt></ruby>く<ruby>光<rt>ひか</rt></ruby>った<ruby>衝動<rt>しょうどう</rt></ruby> また<ruby>手<rt>て</rt></ruby>を<ruby>伸<rt>の</rt></ruby>ばして <span class="hl-sing">窩喔喔喔</span></span><span class="line-romaji">akaku hikatta shoudou mata te o nobashite woh - oh - oh - oh</span></p><p data-t="74.86" data-ts="1:14" class="line sync-line"><span class="line-jp">「<ruby>狂<rt>くる</rt></ruby>えない」</span><span class="line-romaji">&quot;kuruenai&quot;</span></p><p data-t="75.81" data-ts="1:15" class="line sync-line"><span class="line-jp"><ruby>何度<rt>なんど</rt></ruby>も<ruby>誤魔化<rt>ごまか</rt></ruby>した<ruby>夜<rt>よる</rt></ruby>を</span><span class="line-romaji">nando mo gomakashita yoru o</span></p><p data-t="78.36" data-ts="1:18" class="line sync-line"><span class="line-jp"><ruby>輝<rt>かがや</rt></ruby>かせてみせる</span><span class="line-romaji">kagayakasete miseru</span></p><p data-t="80.96" data-ts="1:20" class="line sync-line"><span class="line-jp">じゃあね もう<ruby>行<rt>い</rt></ruby>かなくちゃ</span><span class="line-romaji">jaa ne mou ikanakucha</span></p><div class="gap"></div><p data-t="83.60" data-ts="1:23" class="line sync-line call has-sing"><span class="line-jp">～間奏～ <span class="hl-sing">窩喔喔喔喔（同前奏旋律）</span></span></p><div class="gap"></div><p data-t="93.97" data-ts="1:33" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">(AIM)</span> <ruby>星<rt>ほし</rt></ruby>を<ruby>狙<rt>ねら</rt></ruby>え Aim for the stars</span><span class="line-romaji">(AIM) hoshi o nerae Aim for the stars</span></p><p data-t="96.52" data-ts="1:36" class="line sync-line"><span class="line-jp"><ruby>振<rt>ふ</rt></ruby>り<ruby>向<rt>む</rt></ruby>いてる<ruby>時間<rt>じかん</rt></ruby>はない</span><span class="line-romaji">furimuiteru jikan wa nai</span></p><p data-t="99.14" data-ts="1:39" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">(AIM)</span> <ruby>狙<rt>ねら</rt></ruby>いを<ruby>定<rt>さだ</rt></ruby>めて Ready go</span><span class="line-romaji">(AIM) nerai o sadamete Ready go</span></p><p data-t="101.72" data-ts="1:41" class="line sync-line"><span class="line-jp"><ruby>覚悟<rt>かくご</rt></ruby><ruby>決<rt>き</rt></ruby>めろ <ruby>震<rt>ふる</rt></ruby>えるんじゃねえ</span><span class="line-romaji">kakugo kimero furueru n ja nee</span></p><p data-t="104.34" data-ts="1:44" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">(Aim for the stars)</span></span></p><p data-t="106.49" data-ts="1:46" class="line sync-line"><span class="line-jp">たどり<ruby>着<rt>つ</rt></ruby>いた<ruby>先<rt>さき</rt></ruby>に<ruby>待<rt>ま</rt></ruby>っているものは</span><span class="line-romaji">tadoritsuita saki ni matte iru mono wa</span></p><p data-t="109.59" data-ts="1:49" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">(Aim for the stars)</span></span></p><p data-t="111.88" data-ts="1:51" class="line sync-line"><span class="line-jp"><ruby>天国<rt>てんごく</rt></ruby>か<ruby>地獄<rt>じごく</rt></ruby> <ruby>絶望<rt>ぜつぼう</rt></ruby> <ruby>希望<rt>きぼう</rt></ruby>か</span><span class="line-romaji">tengoku ka jigoku zetsubou kibou ka</span></p><p data-t="119.17" data-ts="1:59" class="line sync-line"><span class="line-jp">「どうして」</span><span class="line-romaji">&quot;dou shite&quot;</span></p><div class="gap"></div><p data-t="120.09" data-ts="2:00" class="line sync-line call has-sing"><span class="line-jp">NEVER STAR また<ruby>星<rt>ほし</rt></ruby><ruby>嫌<rt>きら</rt></ruby>って <span class="hl-sing">窩喔喔喔喔</span><span class="cue">〔同副歌旋律〕</span></span><span class="line-romaji">NEVER STAR mata hoshi kiratte woh - oh - oh - oh - oh</span></p><p data-t="124.43" data-ts="2:04" class="line sync-line call has-sing"><span class="line-jp"><ruby>黒<rt>くろ</rt></ruby>く<ruby>沈<rt>しず</rt></ruby>んだ<ruby>感情<rt>かんじょう</rt></ruby> いま<ruby>解<rt>と</rt></ruby>き<ruby>放<rt>はな</rt></ruby>って <span class="hl-sing">窩喔喔喔</span></span><span class="line-romaji">kuroku shizunda kanjou ima tokihanatte woh - oh - oh - oh</span></p><p data-t="129.50" data-ts="2:09" class="line sync-line"><span class="line-jp">「くだらない」</span><span class="line-romaji">&quot;kudaranai&quot;</span></p><p data-t="130.46" data-ts="2:10" class="line sync-line"><span class="line-jp"><ruby>何度<rt>なんど</rt></ruby>も<ruby>痛<rt>いた</rt></ruby>みともなって</span><span class="line-romaji">nando mo itami tomonatte</span></p><p data-t="133.26" data-ts="2:13" class="line sync-line"><span class="line-jp"><ruby>殺<rt>ころ</rt></ruby>したオモイ<ruby>全部<rt>ぜんぶ</rt></ruby></span><span class="line-romaji">koroshita omoi zenbu</span></p><p data-t="135.73" data-ts="2:15" class="line sync-line"><span class="line-jp"><ruby>連<rt>つ</rt></ruby>れて<ruby>行<rt>い</rt></ruby>こうか STAR</span><span class="line-romaji">tsurete ikou ka STAR</span></p><div class="gap"></div><p data-t="161.08" data-ts="2:41" class="line sync-line"><span class="line-jp">ねえ <ruby>本当<rt>ほんとう</rt></ruby>にこれでいいの？</span><span class="line-romaji">nee hontou ni kore de ii no?</span></p><p data-t="166.32" data-ts="2:46" class="line sync-line"><span class="line-jp">ねえ <ruby>本当<rt>ほんとう</rt></ruby>にここがいいの？</span><span class="line-romaji">nee hontou ni koko ga ii no?</span></p><p data-t="171.53" data-ts="2:51" class="line sync-line"><span class="line-jp">そうだ</span><span class="line-romaji">sou da</span></p><p data-t="172.55" data-ts="2:52" class="line sync-line"><span class="line-jp"><ruby>怖<rt>こわ</rt></ruby>くはないよ</span><span class="line-romaji">kowaku wa nai yo</span></p><p data-t="173.96" data-ts="2:53" class="line sync-line"><span class="line-jp"><ruby>宇宙<rt>そら</rt></ruby>の<ruby>果<rt>は</rt></ruby>てで</span><span class="line-romaji">sora no hate de</span></p><p data-t="175.23" data-ts="2:55" class="line sync-line"><span class="line-jp">またはじめればいいさ</span><span class="line-romaji">mata hajimereba ii sa</span></p><p data-t="177.45" data-ts="2:57" class="line sync-line"><span class="line-jp">もう<ruby>一度<rt>いちど</rt></ruby> <ruby>星<rt>ほし</rt></ruby>に<ruby>願<rt>ねが</rt></ruby>うんだ</span><span class="line-romaji">mou ichido hoshi ni negau n da</span></p><p data-t="183.06" data-ts="3:03" class="line sync-line"><span class="line-jp">「さよなら」</span><span class="line-romaji">&quot;sayonara&quot;</span></p><div class="gap"></div><p data-t="183.97" data-ts="3:03" class="line sync-line call has-sing"><span class="line-jp">AIM STAR　あの<ruby>星<rt>ほし</rt></ruby><ruby>狙<rt>ねら</rt></ruby>って <span class="hl-sing">窩喔喔喔喔</span></span><span class="line-romaji">AIM STAR ano hoshi neratte woh - oh - oh - oh - oh</span></p><p data-t="188.38" data-ts="3:08" class="line sync-line call has-sing"><span class="line-jp"><ruby>赤<rt>あか</rt></ruby>く<ruby>光<rt>ひか</rt></ruby>った<ruby>衝動<rt>しょうどう</rt></ruby> また<ruby>手<rt>て</rt></ruby>を<ruby>伸<rt>の</rt></ruby>ばして <span class="hl-sing">窩喔喔喔</span></span><span class="line-romaji">akaku hikatta shoudou mata te o nobashite woh - oh - oh - oh</span></p><p data-t="193.58" data-ts="3:13" class="line sync-line"><span class="line-jp">「<ruby>狂<rt>くる</rt></ruby>えない」</span><span class="line-romaji">&quot;kuruenai&quot;</span></p><p data-t="194.47" data-ts="3:14" class="line sync-line"><span class="line-jp"><ruby>何度<rt>なんど</rt></ruby>も<ruby>誤魔化<rt>ごまか</rt></ruby>した (あきらめた) <ruby>夜<rt>よる</rt></ruby>を</span><span class="line-romaji">nando mo gomakashita (akirameta) yoru o</span></p><p data-t="197.34" data-ts="3:17" class="line sync-line"><span class="line-jp"><ruby>輝<rt>かがや</rt></ruby>かせてみせる</span><span class="line-romaji">kagayakasete miseru</span></p><p data-t="199.64" data-ts="3:19" class="line sync-line"><span class="line-jp">じゃあね もう<ruby>行<rt>い</rt></ruby>かなくちゃ</span><span class="line-romaji">jaa ne mou ikanakucha</span></p><p data-t="202.18" data-ts="3:22" class="line sync-line"><span class="line-jp"><ruby>狙<rt>ねら</rt></ruby>え Aim for the NEW STAR.</span><span class="line-romaji">nerae Aim for the NEW STAR.</span></p><div class="gap"></div><p data-t="206.18" data-ts="3:26" class="line sync-line call has-sing"><span class="line-jp">～尾段（愛美唱完長音後）～ <span class="hl-sing">窩喔喔喔喔 窩喔喔喔喔</span></span></p>
   </div>
   <div class="song-tours"><div class="song-tours-hd">🎤 曾收錄於巡演歌單</div><div class="song-tours-list"><a class="tour-chip" href="../../setlists/#sl-star-rising-2026-seoul"><b>AIMI ASIA TOUR 2026 &quot;STAR RISING&quot;</b><span>（首爾場・香港場・台北場・東京場）</span></a></div></div>
   <nav class="song-nav" aria-label="歌曲切換">
@@ -577,7 +596,7 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   </div>
 </main>
 <script>
-var OPTS = {'no-ruby':true, 'calls-only':false, 'serif':false, 'big':false};
+var OPTS = {'no-furi':true, 'no-ruby':true, 'calls-only':false, 'serif':false, 'big':false};
 var wakeLock = null, wakeWanted = false, updateScrollSpy = function () {};
 
 var ytApiState = 'idle', ytApiQueue = [], ytPlayers = {}, ytPendingSeek = {};
@@ -677,26 +696,27 @@ function unprepKaraokeLine(el) {
     delete el.__kUnits;
     delete el.__kCum;
     delete el.__kTotalW;
+    delete el.__kRomUnits;
+    delete el.__kRomCum;
+    delete el.__kRomTotalW;
   }
   el.classList.remove('k-line');
   el.style.removeProperty('--kp');
 }
 
-function prepKaraokeLine(el) {
-  if (!el || document.body.classList.contains('tap-mode')) return;
-  if (el.__kUnits) { el.classList.add('k-line'); return; }
-  el.__kOrig = el.innerHTML;
+function instrumentTrack(root, isRomaji) {
   var units = [], weights = [];
-  var rePunct = /^[\s\u3000.,!?！？、。「」『』（）()~～〜\-—・:：…]+$/;
+  var rePunct = /^[\s\u3000.,!?！？、。「」『』（）()~～〜\-—・:：…"'`]+$/;
   function walk(node) {
     if (node.nodeType === 1) {
-      if (node.classList && node.classList.contains('cue')) return;
-      if (node.tagName === 'RUBY') {
+      if (!isRomaji && node.classList && node.classList.contains('cue')) return;
+      if (!isRomaji && node.tagName === 'RUBY') {
         node.classList.add('k-u');
         units.push(node);
         var rt = node.querySelector('rt');
-        var rlen = rt ? rt.textContent.trim().length : 2;
-        weights.push(Math.max(1.0, Math.min(4.2, rlen * 0.42)));
+        var rtxt = rt ? rt.textContent.trim() : '';
+        var morae = rtxt.replace(/[ゃゅょぁぃぅぇぉ]/g, '').length;
+        weights.push(Math.max(1.0, Math.min(6.0, morae || 2)));
         return;
       }
       [].slice.call(node.childNodes).forEach(walk);
@@ -718,20 +738,44 @@ function prepKaraokeLine(el) {
         sp.textContent = ch;
         frag.appendChild(sp);
         units.push(sp);
-        weights.push(rePunct.test(ch) ? 0.25 : (/[a-zA-Z0-9]/.test(ch) ? 0.45 : 1.0));
+        if (isRomaji) {
+          weights.push(rePunct.test(ch) ? 0.25 : 1.0);
+        } else {
+          weights.push(rePunct.test(ch) ? 0.25 : (/[a-zA-Z0-9]/.test(ch) ? 0.45 : 1.0));
+        }
       }
       node.parentNode.replaceChild(frag, node);
     }
   }
-  [].slice.call(el.childNodes).forEach(walk);
+  [].slice.call(root.childNodes).forEach(walk);
   var cum = [], acc = 0;
   for (var k = 0; k < weights.length; k++) {
     acc += weights[k];
     cum.push(acc);
   }
-  el.__kUnits = units;
-  el.__kCum = cum;
-  el.__kTotalW = acc || 1;
+  return {units: units, cum: cum, totalW: acc || 1};
+}
+
+function prepKaraokeLine(el) {
+  if (!el || document.body.classList.contains('tap-mode')) return;
+  if (el.__kUnits) { el.classList.add('k-line'); return; }
+  el.__kOrig = el.innerHTML;
+  var jpEl = el.querySelector('.line-jp') || el;
+  var romEl = el.querySelector('.line-romaji');
+  var jp = instrumentTrack(jpEl, false);
+  el.__kUnits = jp.units;
+  el.__kCum = jp.cum;
+  el.__kTotalW = jp.totalW;
+  if (romEl) {
+    var rom = instrumentTrack(romEl, true);
+    el.__kRomUnits = rom.units;
+    el.__kRomCum = rom.cum;
+    el.__kRomTotalW = rom.totalW;
+  } else {
+    el.__kRomUnits = [];
+    el.__kRomCum = [];
+    el.__kRomTotalW = 1;
+  }
   el.classList.add('k-line');
 }
 
@@ -746,15 +790,8 @@ function lineSweepDur(sec, idx, el) {
   return (gap <= estMax * 1.38) ? (gap * 0.94) : Math.min(gap * 0.90, estMax);
 }
 
-function paintKaraoke(sec, idx, curT) {
-  if (!syncKaraoke || idx < 0 || !sec.__syncLines) return;
-  var el = sec.__syncLines[idx];
-  if (!el || !el.__kUnits) return;
-  var t0 = sec.__syncTimes[idx];
-  var dur = lineSweepDur(sec, idx, el);
-  var p = Math.max(0, Math.min(1, (curT + 0.06 - t0) / dur));
-  el.style.setProperty('--kp', (p * 100).toFixed(2) + '%');
-  var units = el.__kUnits, cum = el.__kCum, targetW = p * el.__kTotalW;
+function sweepTrack(units, cum, totalW, p) {
+  var targetW = p * totalW;
   for (var i = 0; i < units.length; i++) {
     var u = units[i];
     var prevW = i > 0 ? cum[i - 1] : 0;
@@ -771,6 +808,20 @@ function paintKaraoke(sec, idx, curT) {
       if (u.classList.contains('k-lit')) u.classList.remove('k-lit');
       if (u.classList.contains('k-cur')) { u.classList.remove('k-cur'); u.style.removeProperty('--up'); }
     }
+  }
+}
+
+function paintKaraoke(sec, idx, curT) {
+  if (!syncKaraoke || idx < 0 || !sec.__syncLines) return;
+  var el = sec.__syncLines[idx];
+  if (!el || !el.__kUnits) return;
+  var t0 = sec.__syncTimes[idx];
+  var dur = lineSweepDur(sec, idx, el);
+  var p = Math.max(0, Math.min(1, (curT + 0.06 - t0) / dur));
+  el.style.setProperty('--kp', (p * 100).toFixed(2) + '%');
+  sweepTrack(el.__kUnits, el.__kCum, el.__kTotalW, p);
+  if (el.__kRomUnits && el.__kRomUnits.length) {
+    sweepTrack(el.__kRomUnits, el.__kRomCum, el.__kRomTotalW, p);
   }
 }
 
@@ -1352,7 +1403,7 @@ function toggleInlineYT(btn) {
 function syncBtns() {
   Object.keys(OPTS).forEach(function (cls) {
     var on = document.body.classList.contains(cls), inv = OPTS[cls], active = inv ? !on : on;
-    var key = cls === 'no-ruby' ? 'ruby' : cls;
+    var key = cls === 'no-ruby' ? 'ruby' : (cls === 'no-furi' ? 'furi' : cls);
     document.querySelectorAll('.b-' + key).forEach(function (b) {
       b.classList.toggle('on', active);
       b.setAttribute('aria-pressed', String(active));

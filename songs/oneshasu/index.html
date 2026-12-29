@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美「オネシャス！」應援 Call本・歌詞同步｜愛美應援整理">
 <meta name="twitter:description" content="愛美（AIMI）「オネシャス！」（收錄於《LIVE IT NOW》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「オネシャス！」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/oneshasu/","inLanguage":"zh-Hant","description":"愛美（AIMI）「オネシャス！」（收錄於《LIVE IT NOW》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-29T22:32:37+08:00","about":{"@type":"MusicRecording","name":"オネシャス！","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"LIVE IT NOW"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"オネシャス！","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/oneshasu/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「オネシャス！」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/oneshasu/","inLanguage":"zh-Hant","description":"愛美（AIMI）「オネシャス！」（收錄於《LIVE IT NOW》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-29T22:55:15+08:00","about":{"@type":"MusicRecording","name":"オネシャス！","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"LIVE IT NOW"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"オネシャス！","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/oneshasu/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -187,7 +187,7 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
   color:var(--fg); text-decoration:none; font-family:var(--font-sans); }
 .tour-chip span { color:var(--muted); font-size:.92em; }
 .tour-chip:hover { border-color:var(--accent); color:var(--accent); }
-.page-setlists .b-ruby, .page-setlists .b-calls-only { display:none !important; }
+.page-setlists .b-furi, .page-setlists .b-ruby, .page-setlists .b-calls-only { display:none !important; }
 .sl-overview h2, .sl-tour-sec h2 { font-size:1.28em; margin:26px 0 10px; padding-bottom:6px;
   border-bottom:1px solid var(--line); }
 .sl-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--card); }
@@ -307,7 +307,7 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
   border:1px solid var(--line); background:var(--bg); color:var(--muted); cursor:pointer;
   white-space:nowrap; }
 .sync-btn.on { background:var(--accent-bg); color:var(--accent-fg); border-color:var(--accent); font-weight:600; }
-.lyrics .sync-line { position:relative; padding:2px 44px 2px 8px; margin-left:-11px;
+.lyrics .sync-line { position:relative; padding:4px 48px 5px 9px; margin-left:-12px;
   border-left:3px solid transparent; border-radius:6px; cursor:pointer;
   transition:background .16s ease, border-color .16s ease, opacity .2s ease; }
 .lyrics .sync-line::after { content:attr(data-ts); position:absolute; right:8px; top:50%;
@@ -323,12 +323,12 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
 .lyrics .sync-line.sync-now::after { color:var(--accent); font-weight:700; opacity:1; }
 
 /* 60fps Karaoke sweep mode (preserves Call highlight colors & works across wrapped mobile lines) */
-:root { --k-lit:#7b2cbf; --k-dim:rgba(36,36,44,.42); }
-[data-theme="dark"] { --k-lit:#f472b6; --k-dim:rgba(232,232,240,.40); }
+:root { --k-lit:#7b2cbf; --k-dim:rgba(36,36,44,.42); --k-rom-dim:rgba(120,119,116,.55); }
+[data-theme="dark"] { --k-lit:#f472b6; --k-dim:rgba(232,232,240,.40); --k-rom-dim:rgba(155,155,155,.55); }
 section.song.k-playing .lyrics .sync-line:not(.sync-now) { opacity:.68; }
 section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
 .lyrics .sync-line.sync-now.k-line {
-  padding-right:76px; padding-bottom:5px;
+  padding:5px 78px 7px 9px;
   background:rgba(155,77,202,.11);
   box-shadow:inset 0 0 0 1px rgba(155,77,202,.24);
 }
@@ -372,6 +372,13 @@ section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
 .lyrics .k-line .hl-dance ruby.k-u.k-lit rt, .lyrics .k-line .c-blue ruby.k-u.k-lit rt {
   color:inherit; opacity:1;
 }
+.lyrics .k-line .line-romaji .k-u { opacity:.52; color:var(--muted); transition:opacity .06s linear; }
+.lyrics .k-line .line-romaji .k-u.k-lit { opacity:1; color:var(--k-lit); font-weight:500; }
+.lyrics .k-line .line-romaji span.k-u.k-cur {
+  opacity:1; font-weight:500;
+  background:linear-gradient(90deg, var(--k-lit) 0 var(--up, 50%), var(--k-rom-dim) var(--up, 50%) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
 @media (prefers-reduced-motion: reduce) {
   .lyrics .k-line .k-u { opacity:1 !important; background:none !important; color:inherit !important; }
   .lyrics .sync-line.sync-now.k-line::before { display:none; }
@@ -384,8 +391,17 @@ section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
   border:1px solid var(--line); background:var(--card); }
 .yt-inline iframe { display:block; width:100%; aspect-ratio:16/9; border:0; background:#000; }
 .lyrics p { margin:0; }
-.lyrics .line { line-height:2.35; }
-body.no-ruby .lyrics .line { line-height:1.85; }
+.lyrics .line { margin:0 0 8px; line-height:1.5; }
+.lyrics .line-jp { display:block; line-height:2.05; }
+body.no-furi .lyrics .line-jp { line-height:1.65; }
+body.no-ruby .lyrics .line { margin-bottom:3px; }
+.lyrics .line-romaji {
+  display:block;
+  font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  font-size:.76em; line-height:1.42; color:var(--muted);
+  letter-spacing:.015em; margin-top:-2px; word-break:break-word;
+}
+body.no-furi .lyrics .line-romaji { margin-top:1px; }
 .lyrics .note { color:var(--muted); font-size:.9em; line-height:1.7; margin:2px 0; }
 .gap { height:.95em; }
 .hl-clap { background:var(--clap); color:var(--clap-fg); }
@@ -402,10 +418,12 @@ body.no-ruby .lyrics .line { line-height:1.85; }
 .c-red { color:var(--red); } .c-purple { color:var(--purple); }
 .c-blue { color:var(--blue); } .c-gray { color:var(--gray); }
 .hl-dance.c-blue { color:var(--sing-ink); border-bottom:2px solid var(--sing-ink); font-weight:600; }
-ruby rt { font-family:var(--font-sans); font-size:.55em; color:var(--muted); letter-spacing:0; }
-body.no-ruby rt { display:none; }
+ruby { ruby-align:center; }
+ruby rt { font-family:var(--font-sans); font-size:.56em; font-weight:500; color:var(--muted); letter-spacing:0; }
+body.no-furi ruby rt { display:none; }
+body.no-ruby .line-romaji { display:none; }
 body.calls-only .lyrics .line:not(.call), body.calls-only .lyrics .gap { display:none; }
-body.calls-only .lyrics .line.call { margin:4px 0; }
+body.calls-only .lyrics .line.call { margin:6px 0; }
 body.calls-only .song-cover { display:none; }
 body.big .wrap { font-size:1.2em; }
 
@@ -521,7 +539,8 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   <div class="brand-wrap"><a class="brand" href="../../" title="回到首頁（全曲一頁版）"><span class="brand-txt">愛美應援整理</span><span class="brand-hint">← 回首頁</span></a></div>
   <div class="legend"><span class="chip hl-clap">👏 黃色：拍手</span><span class="chip hl-sing">🗣️ 藍色：合唱</span><span class="chip hl-dance">💃 粉色：舞蹈／甩毛巾</span></div>
   <div class="tools">
-    <button class="opt b-ruby on" onclick="tog('no-ruby')" aria-pressed="true">拼音</button>
+    <button class="opt b-furi on" onclick="tog('no-furi')" aria-pressed="true" title="顯示／隱藏漢字上方的平假名讀音">假名</button>
+    <button class="opt b-ruby on" onclick="tog('no-ruby')" aria-pressed="true" title="顯示／隱藏歌詞下方的整行羅馬拼音">拼音</button>
     <button class="opt b-calls-only" onclick="tog('calls-only')" aria-pressed="false">只看應援</button>
     <button class="opt b-serif" onclick="tog('serif')" aria-pressed="false">黑體</button>
     <button class="opt b-big" onclick="tog('big')" aria-pressed="false">大字</button>
@@ -561,7 +580,7 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   </header>
   <div class="yt-grid"><div class="yt-slot" data-slot-vid="etdpyVFBg3E"><div class="yt-card" data-vid="etdpyVFBg3E" data-start="0" data-sync="1"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「オネシャス！」" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/etdpyVFBg3E/hqdefault.jpg" alt="愛美「オネシャス！」" loading="lazy"><div class="yt-head"><span class="yt-tag">官方音源</span><span class="yt-title">愛美「オネシャス！」</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-sync-pill">🎵 歌詞同步</span><span class="yt-cap">愛美「オネシャス！」</span></span><span class="yt-actions"><button type="button" class="yt-undock" onclick="undockYT()" title="取消浮動播放">✕ 收起</button><a href="https://www.youtube.com/watch?v=etdpyVFBg3E" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div><div class="yt-card" data-vid="T2GC-2SqbDg" data-start="0"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 オネシャス！官方舞蹈教學 Shorts" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/T2GC-2SqbDg/hqdefault.jpg" alt="オネシャス！官方舞蹈教學 Shorts" loading="lazy"><div class="yt-head"><span class="yt-tag">舞蹈教學</span><span class="yt-title">オネシャス！官方舞蹈教學 Shorts</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-cap">オネシャス！官方舞蹈教學 Shorts</span></span><span class="yt-actions"><a href="https://www.youtube.com/shorts/T2GC-2SqbDg" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div><div class="sync-bar" data-for="etdpyVFBg3E"><div class="sync-left"><span class="sync-src" title="對應影片：愛美「オネシャス！」">🎵 同步對象：官方音源</span><span class="sync-status">已就緒 · 播放後自動高亮，點歌詞可跳轉</span></div><div class="sync-ctrls"><button type="button" class="sync-btn b-sync-karaoke on" onclick="toggleSyncKaraoke()" aria-pressed="true" title="卡拉 OK 逐字刷色效果（關閉則改回整行高亮）">卡拉OK</button><button type="button" class="sync-btn b-sync-follow on" onclick="toggleSyncFollow()" aria-pressed="true" title="播放時自動捲動到目前演唱的歌詞">自動捲動</button><button type="button" class="sync-btn b-sync-dock on" onclick="toggleSyncDock()" aria-pressed="true" title="往下看歌詞時將影片縮小浮動於右下角">浮動播放</button></div></div>
   <div class="lyrics">
-    <p class="note"><a href="https://koeutanote.hateblo.jp/entry/20240705/1720145564" target="_blank" rel="noopener">🔗：已整併《こえうたのおと》オネシャス！應援教學</a></p><div class="gap"></div><p class="note scope-dance">💃 パッシュワ段動作：右左右、左右左揮手（首次進入間奏後繼續 2 輪）</p><p data-t="4.55" data-ts="0:04" class="line sync-line call has-dance"><span class="hl-dance"><ruby>パッシュワ<rt>passhuwa</rt></ruby> <ruby>パッパッパ<rt>pappappa</rt></ruby> <ruby>シュビドゥバ<rt>shubiduba</rt></ruby></span></p><p data-t="7.44" data-ts="0:07" class="line sync-line call has-dance"><span class="hl-dance"><ruby>パッシュワ<rt>passhuwa</rt></ruby> <ruby>手<rt>te</rt></ruby>のなる<ruby>方<rt>hou</rt></ruby>に<ruby>ダイブ<rt>daibu</rt></ruby></span></p><p data-t="10.11" data-ts="0:10" class="line sync-line call has-dance"><span class="hl-dance"><ruby>パッシュワ<rt>passhuwa</rt></ruby> <ruby>パッパッパ<rt>pappappa</rt></ruby> <ruby>シュビドゥバ<rt>shubiduba</rt></ruby></span></p><div class="gap"></div><p data-t="15.68" data-ts="0:15" class="line sync-line call has-clap has-dance">～間奏～ <span class="cue hl-dance">〔繼續左右揮手 2 輪〕</span> → 換小節後<span class="cue hl-clap">〔拍手：パパン パン ×8〕</span></p><div class="gap"></div><p data-t="26.25" data-ts="0:26" class="line sync-line call has-clap"><ruby>モヤ<rt>moya</rt></ruby>つく<ruby>ダーク<rt>daaku</rt></ruby>まとう<ruby>ジャケ<rt>jake</rt></ruby><ruby>脱<rt>nu</rt></ruby>ぎ<ruby>捨<rt>su</rt></ruby>て<span class="cue hl-clap">〔拍手〕</span></p><p data-t="31.31" data-ts="0:31" class="line sync-line call has-clap"><ruby>身軽<rt>migaru</rt></ruby>になった new me さぁよろしく<span class="cue hl-clap">〔從「身軽」的「る」起拍手〕</span></p><p data-t="36.79" data-ts="0:36" class="line sync-line call has-clap">そして Dance! Dance! Dance! へ<ruby>繰<rt>ku</rt></ruby>り<ruby>出<rt>da</rt></ruby>す 5<ruby>秒<rt>byou</rt></ruby><ruby>前<rt>mae</rt></ruby><span class="cue hl-clap">〔從「Dance」開頭起拍手〕</span></p><p data-t="42.26" data-ts="0:42" class="line sync-line call has-clap"><ruby>何<rt>nani</rt></ruby>もかも<ruby>忘<rt>wasu</rt></ruby>れちゃって <ruby>忘<rt>wasu</rt></ruby>れられない<ruby>思<rt>omo</rt></ruby>い<ruby>出<rt>de</rt></ruby>つくろう<span class="cue hl-clap">〔從「何も」的「も」起拍手〕</span></p><p data-t="48.18" data-ts="0:48" class="line sync-line"><ruby>切<rt>ki</rt></ruby>り<ruby>拓<rt>hira</rt></ruby>いてもゆけ つまずいてもゆけ</p><p data-t="50.85" data-ts="0:50" class="line sync-line">はじかれた<ruby>日々<rt>hibi</rt></ruby>もあんだ</p><p data-t="53.68" data-ts="0:53" class="line sync-line"><ruby>今<rt>ima</rt></ruby>だけはゆけ かなしい<ruby>歌<rt>uta</rt></ruby>どけ<ruby>気持<rt>kimo</rt></ruby>ち<ruby>マジ<rt>maji</rt></ruby><ruby>無敗<rt>muhai</rt></ruby></p><div class="gap"></div><p data-t="58.75" data-ts="0:58" class="line sync-line call has-dance"><span class="hl-dance"><ruby>今夜<rt>konya</rt></ruby> <ruby>オネシャス<rt>oneshasu</rt></ruby>! で<ruby>踊<rt>odo</rt></ruby>りだす</span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></p><p data-t="61.46" data-ts="1:01" class="line sync-line call has-dance"><span class="hl-dance">そりゃ<ruby>デリシャス<rt>derishasu</rt></ruby>な<ruby>魔法<rt>mahou</rt></ruby>みたい</span><span class="cue">〔「デ」起：拜託拍×2→萬歲×2〕</span></p><p data-t="64.62" data-ts="1:04" class="line sync-line call has-dance has-sing"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></p><p data-t="67.15" data-ts="1:07" class="line sync-line call has-dance"><span class="hl-dance"><ruby>愛<rt>ai</rt></ruby>してんだ この<ruby>瞬間<rt>shunkan</rt></ruby>を</span><span class="cue">〔手槍手勢前後揮〕</span></p><p data-t="69.85" data-ts="1:09" class="line sync-line call has-dance"><span class="hl-dance">みんな <ruby>オネシャス<rt>oneshasu</rt></ruby>! で<ruby>至高<rt>shikou</rt></ruby>の<ruby>タイム<rt>taimu</rt></ruby></span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></p><p data-t="72.43" data-ts="1:12" class="line sync-line call has-dance"><span class="hl-dance"><ruby>トドメ<rt>todome</rt></ruby>を<ruby>指<rt>sa</rt></ruby>す <ruby>平坦<rt>heitan</rt></ruby>な<ruby>ライフ<rt>raifu</rt></ruby></span><span class="cue">〔「メ」起：拜託拍×2→萬歲×2〕</span></p><p data-t="75.68" data-ts="1:15" class="line sync-line call has-dance has-sing"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></p><p data-t="78.05" data-ts="1:18" class="line sync-line call has-dance"><span class="hl-dance"><ruby>燃<rt>mo</rt></ruby>え<ruby>カス<rt>kasu</rt></ruby>だろうと <ruby>命<rt>inochi</rt></ruby><ruby>燃<rt>mo</rt></ruby>やしている</span><span class="cue">〔手槍手勢前後揮〕</span></p><div class="gap"></div><p data-t="85.11" data-ts="1:25" class="line sync-line call has-clap">～間奏～ <span class="cue hl-clap">〔拍手：パパン パン ×8〕</span></p><div class="gap"></div><p data-t="91.99" data-ts="1:31" class="line sync-line call has-dance has-sing"><ruby>シャイ<rt>shai</rt></ruby>なんて<ruby>グッ<rt>gub</rt></ruby><ruby>バイ<rt>bai</rt></ruby><span class="cue hl-dance">〔配合「グッバイ」舉拳〕</span> <span class="hl-sing">ハイ！</span></p><p data-t="93.08" data-ts="1:33" class="line sync-line call has-dance has-sing">そっから<ruby>グッド<rt>guddo</rt></ruby>な<ruby>バイブス<rt>baibusu</rt></ruby> high!<span class="cue hl-dance">〔配合「high!」舉拳〕</span> <span class="hl-sing">ハイ！</span></p><p data-t="94.72" data-ts="1:34" class="line sync-line"><ruby>人生<rt>jinsei</rt></ruby>の<ruby>ボーナス<rt>boonasu</rt></ruby><ruby>ステージ<rt>suteeji</rt></ruby>こっち</p><p data-t="96.34" data-ts="1:36" class="line sync-line"><ruby>ダッチー<rt>dacchii</rt></ruby> <ruby>ダッチー<rt>dacchii</rt></ruby> <ruby>ビート<rt>biito</rt></ruby>に<ruby>ノ<rt>no</rt></ruby>って</p><p data-t="97.89" data-ts="1:37" class="line sync-line call has-dance has-sing"><ruby>歌<rt>uta</rt></ruby>い! <ruby>集<rt>tsudo</rt></ruby>い! <ruby>ハイ<rt>hai</rt></ruby><ruby>ファイブ<rt>faibu</rt></ruby>し<ruby>合<rt>a</rt></ruby>い!<span class="cue hl-dance">〔「し合い！」後跳躍〕</span> <span class="hl-sing">フー！</span></p><p data-t="100.99" data-ts="1:40" class="line sync-line">はみだす<ruby>笑顔<rt>egao</rt></ruby>たち</p><p data-t="102.76" data-ts="1:42" class="line sync-line">そんな Dance! Dance! Dance! がほぐした<ruby>心<rt>kokoro</rt></ruby>なら</p><p data-t="108.14" data-ts="1:48" class="line sync-line"><ruby>消<rt>ki</rt></ruby>えない<ruby>傷<rt>kizu</rt></ruby>も<ruby>受<rt>u</rt></ruby>け<ruby>入<rt>i</rt></ruby>れて <ruby>消<rt>ke</rt></ruby>せやしない<ruby>光<rt>hikari</rt></ruby>になれる</p><div class="gap"></div><p data-t="114.04" data-ts="1:54" class="line sync-line">くすぶった<ruby>夢<rt>yume</rt></ruby> <ruby>声<rt>koe</rt></ruby>に<ruby>出<rt>da</rt></ruby>して<ruby>夢<rt>yume</rt></ruby></p><p data-t="116.79" data-ts="1:56" class="line sync-line"><ruby>好<rt>su</rt></ruby>きなもんに<ruby>ワケ<rt>wake</rt></ruby>はないよ</p><p data-t="119.55" data-ts="1:59" class="line sync-line"><ruby>遠慮<rt>enryo</rt></ruby>すんな<ruby>夢<rt>yume</rt></ruby> なりたいもんになれ</p><p data-t="122.65" data-ts="2:02" class="line sync-line">らしくなくちゃな yeah!</p><div class="gap"></div><p data-t="124.78" data-ts="2:04" class="line sync-line call has-dance"><span class="hl-dance"><ruby>今夜<rt>konya</rt></ruby> <ruby>オネシャス<rt>oneshasu</rt></ruby>! で<ruby>遊<rt>aso</rt></ruby>びます</span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></p><p data-t="127.23" data-ts="2:07" class="line sync-line call has-dance"><span class="hl-dance"><ruby>暴<rt>aba</rt></ruby>れ<ruby>出<rt>da</rt></ruby>しちゃう<ruby>ハート<rt>haato</rt></ruby><ruby>次第<rt>shidai</rt></ruby></span><span class="cue">〔「あ」起：拜託拍×2→萬歲×2〕</span></p><p data-t="130.41" data-ts="2:10" class="line sync-line call has-dance has-sing"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></p><p data-t="132.92" data-ts="2:12" class="line sync-line call has-dance"><span class="hl-dance"><ruby>会<rt>a</rt></ruby>えたんだ この<ruby>地球<rt>chikyuu</rt></ruby>で</span><span class="cue">〔手槍手勢前後揮〕</span></p><p data-t="135.45" data-ts="2:15" class="line sync-line call has-dance"><span class="hl-dance">みんな <ruby>オネシャス<rt>oneshasu</rt></ruby>! で<ruby>笑<rt>wara</rt></ruby>い<ruby>合<rt>a</rt></ruby>い</span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></p><p data-t="138.27" data-ts="2:18" class="line sync-line call has-dance"><span class="hl-dance">それを<ruby>絶景<rt>zekkei</rt></ruby>と<ruby>呼<rt>yo</rt></ruby>ぼうじゃない</span><span class="cue">〔「を」起：拜託拍×2→萬歲×2〕</span></p><p data-t="141.52" data-ts="2:21" class="line sync-line call has-dance has-sing"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></p><p data-t="143.82" data-ts="2:23" class="line sync-line call has-dance"><span class="hl-dance"><ruby>出会<rt>dea</rt></ruby>ってるのに まだ<ruby>会<rt>a</rt></ruby>いたい<ruby>気持<rt>kimo</rt></ruby>ち</span><span class="cue">〔手槍手勢前後揮〕</span></p><div class="gap"></div><p data-t="150.93" data-ts="2:30" class="line sync-line call has-clap">～間奏～ <span class="cue hl-clap">〔拍手：パパン パン ×8〕</span></p><div class="gap"></div><p class="note scope-dance">💃 パッシュワ段動作：右左右、左右左揮手</p><p data-t="158.13" data-ts="2:38" class="line sync-line call has-dance"><span class="hl-dance"><ruby>パッシュワ<rt>passhuwa</rt></ruby> <ruby>パッパッパ<rt>pappappa</rt></ruby> <ruby>シュビドゥバ<rt>shubiduba</rt></ruby></span></p><p data-t="161.11" data-ts="2:41" class="line sync-line call has-dance"><span class="hl-dance"><ruby>パッシュワ<rt>passhuwa</rt></ruby> <ruby>手<rt>te</rt></ruby>のなる<ruby>方<rt>hou</rt></ruby>に<ruby>ダイブ<rt>daibu</rt></ruby></span></p><p data-t="163.77" data-ts="2:43" class="line sync-line call has-dance"><span class="hl-dance"><ruby>パッシュワ<rt>passhuwa</rt></ruby> <ruby>パッパッパ<rt>pappappa</rt></ruby> <ruby>シュビドゥバ<rt>shubiduba</rt></ruby></span></p><div class="gap"></div><p data-t="169.02" data-ts="2:49" class="line sync-line call has-dance"><span class="hl-dance"><ruby>パッシュワ<rt>passhuwa</rt></ruby> <ruby>パッパッパ<rt>pappappa</rt></ruby> <ruby>シュビドゥバ<rt>shubiduba</rt></ruby></span></p><p data-t="171.93" data-ts="2:51" class="line sync-line call has-dance"><span class="hl-dance"><ruby>パッシュワ<rt>passhuwa</rt></ruby> <ruby>手<rt>te</rt></ruby>のなる<ruby>方<rt>hou</rt></ruby>に<ruby>ダイブ<rt>daibu</rt></ruby></span></p><p data-t="174.73" data-ts="2:54" class="line sync-line call has-dance"><span class="hl-dance"><ruby>パッシュワ<rt>passhuwa</rt></ruby> <ruby>パッパッパ<rt>pappappa</rt></ruby> <ruby>シュビドゥバ<rt>shubiduba</rt></ruby></span></p><div class="gap"></div><p data-t="179.68" data-ts="2:59" class="line sync-line call has-dance"><ruby>今<rt>ima</rt></ruby> <ruby>生<rt>i</rt></ruby>きてんだって<ruby>音<rt>oto</rt></ruby>がさ<span class="cue hl-dance">〔捧げ（舉手應援）〕</span></p><p data-t="182.35" data-ts="3:02" class="line sync-line call has-dance"><ruby>身体中<rt>karadajuu</rt></ruby>でざわめきあってる<span class="cue hl-dance">〔捧げ（舉手應援）〕</span></p><p data-t="185.79" data-ts="3:05" class="line sync-line call has-sing"><span class="hl-sing">La, la, la, la, la, la, la, party night!</span></p><p data-t="187.74" data-ts="3:07" class="line sync-line"><ruby>愛<rt>ai</rt></ruby>したりない この<ruby>命<rt>inochi</rt></ruby></p><p data-t="190.49" data-ts="3:10" class="line sync-line call has-dance"><ruby>本気<rt>honki</rt></ruby>になった<ruby>姿<rt>sugata</rt></ruby>が <ruby>世界中<rt>sekaijuu</rt></ruby>で<ruby>一番<rt>ichiban</rt></ruby>きれいだね<span class="cue hl-dance">〔捧げ（舉手應援）〕</span></p><p data-t="196.88" data-ts="3:16" class="line sync-line call has-sing"><span class="hl-sing">La, la, la, la, la, la, la, party night!</span></p><p data-t="198.78" data-ts="3:18" class="line sync-line"><ruby>震<rt>furu</rt></ruby>える<ruby>足<rt>ashi</rt></ruby>だって<ruby>堂々<rt>doudou</rt></ruby>と <ruby>未来<rt>mirai</rt></ruby><ruby>描<rt>ega</rt></ruby>いてゆく</p><p data-t="204.68" data-ts="3:24" class="line sync-line call has-sing"><span class="hl-sing">La, la, la, la, la, la, la, party night!</span></p><div class="gap"></div><p data-t="206.90" data-ts="3:26" class="line sync-line call has-dance"><span class="hl-dance"><ruby>今夜<rt>konya</rt></ruby> <ruby>オネシャス<rt>oneshasu</rt></ruby>! で<ruby>踊<rt>odo</rt></ruby>りだす</span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></p><p data-t="209.53" data-ts="3:29" class="line sync-line call has-dance"><span class="hl-dance">そりゃ<ruby>デリシャス<rt>derishasu</rt></ruby>な<ruby>魔法<rt>mahou</rt></ruby>みたい</span><span class="cue">〔「デ」起：拜託拍×2→萬歲×2〕</span></p><p data-t="212.97" data-ts="3:32" class="line sync-line call has-dance has-sing"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></p><p data-t="215.16" data-ts="3:35" class="line sync-line call has-dance"><span class="hl-dance"><ruby>愛<rt>ai</rt></ruby>してんだ この<ruby>瞬間<rt>shunkan</rt></ruby>を</span><span class="cue">〔手槍手勢前後揮〕</span></p><p data-t="218.07" data-ts="3:38" class="line sync-line call has-dance"><span class="hl-dance">みんな <ruby>オネシャス<rt>oneshasu</rt></ruby>! そろいの<ruby>声<rt>koe</rt></ruby></span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></p><p data-t="220.61" data-ts="3:40" class="line sync-line call has-dance"><span class="hl-dance">それが<ruby>一生<rt>isshou</rt></ruby>の<ruby>思<rt>omo</rt></ruby>い<ruby>出<rt>de</rt></ruby>となる</span><span class="cue">〔「が」起：拜託拍×2→萬歲×2〕</span></p><p data-t="223.75" data-ts="3:43" class="line sync-line call has-dance has-sing"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></p><p data-t="226.12" data-ts="3:46" class="line sync-line call has-dance"><span class="hl-dance"><ruby>命<rt>inochi</rt></ruby><ruby>燃<rt>mo</rt></ruby>やした かけがえない <ruby>今<rt>ima</rt></ruby></span><span class="cue">〔手槍手勢前後揮〕</span></p><p data-t="232.77" data-ts="3:52" class="line sync-line"><ruby>楽<rt>tano</rt></ruby>しむって<ruby>最強<rt>saikyou</rt></ruby>だよ</p><p data-t="237.91" data-ts="3:57" class="line sync-line">そして<ruby>生<rt>i</rt></ruby>きる<ruby>音<rt>oto</rt></ruby>がする</p>
+    <p class="note"><a href="https://koeutanote.hateblo.jp/entry/20240705/1720145564" target="_blank" rel="noopener">🔗：已整併《こえうたのおと》オネシャス！應援教學</a></p><div class="gap"></div><p class="note scope-dance">💃 パッシュワ段動作：右左右、左右左揮手（首次進入間奏後繼續 2 輪）</p><p data-t="4.55" data-ts="0:04" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">パッシュワ パッパッパ シュビドゥバ</span></span><span class="line-romaji">passhuwa pappappa shubiduba</span></p><p data-t="7.44" data-ts="0:07" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">パッシュワ <ruby>手<rt>て</rt></ruby>のなる<ruby>方<rt>ほう</rt></ruby>にダイブ</span></span><span class="line-romaji">passhuwa te no naru hou ni daibu</span></p><p data-t="10.11" data-ts="0:10" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">パッシュワ パッパッパ シュビドゥバ</span></span><span class="line-romaji">passhuwa pappappa shubiduba</span></p><div class="gap"></div><p data-t="15.68" data-ts="0:15" class="line sync-line call has-clap has-dance"><span class="line-jp">～間奏～ <span class="cue hl-dance">〔繼續左右揮手 2 輪〕</span> → 換小節後<span class="cue hl-clap">〔拍手：パパン パン ×8〕</span></span></p><div class="gap"></div><p data-t="26.25" data-ts="0:26" class="line sync-line call has-clap"><span class="line-jp">モヤつくダークまとうジャケ<ruby>脱<rt>ぬ</rt></ruby>ぎ<ruby>捨<rt>す</rt></ruby>て<span class="cue hl-clap">〔拍手〕</span></span><span class="line-romaji">moya tsuku daaku matou jake nugisute</span></p><p data-t="31.31" data-ts="0:31" class="line sync-line call has-clap"><span class="line-jp"><ruby>身軽<rt>みがる</rt></ruby>になった new me さぁよろしく<span class="cue hl-clap">〔從「身軽」的「る」起拍手〕</span></span><span class="line-romaji">migaru ni natta new me saa yoroshiku</span></p><p data-t="36.79" data-ts="0:36" class="line sync-line call has-clap"><span class="line-jp">そして Dance! Dance! Dance! へ<ruby>繰<rt>く</rt></ruby>り<ruby>出<rt>だ</rt></ruby>す 5<ruby>秒<rt>びょう</rt></ruby><ruby>前<rt>まえ</rt></ruby><span class="cue hl-clap">〔從「Dance」開頭起拍手〕</span></span><span class="line-romaji">soshite Dance! Dance! Dance! e kuridasu 5 byou mae</span></p><p data-t="42.26" data-ts="0:42" class="line sync-line call has-clap"><span class="line-jp"><ruby>何<rt>なに</rt></ruby>もかも<ruby>忘<rt>わす</rt></ruby>れちゃって <ruby>忘<rt>わす</rt></ruby>れられない<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>つくろう<span class="cue hl-clap">〔從「何も」的「も」起拍手〕</span></span><span class="line-romaji">nani mo ka mo wasurechatte wasurerarenai omoide tsukurou</span></p><p data-t="48.18" data-ts="0:48" class="line sync-line"><span class="line-jp"><ruby>切<rt>き</rt></ruby>り<ruby>拓<rt>ひら</rt></ruby>いてもゆけ つまずいてもゆけ</span><span class="line-romaji">kirihiraite mo yuke tsumazuite mo yuke</span></p><p data-t="50.85" data-ts="0:50" class="line sync-line"><span class="line-jp">はじかれた<ruby>日々<rt>ひび</rt></ruby>もあんだ</span><span class="line-romaji">hajikareta hibi mo a n da</span></p><p data-t="53.68" data-ts="0:53" class="line sync-line"><span class="line-jp"><ruby>今<rt>いま</rt></ruby>だけはゆけ かなしい<ruby>歌<rt>うた</rt></ruby>どけ<ruby>気持<rt>きも</rt></ruby>ちマジ<ruby>無敗<rt>むはい</rt></ruby></span><span class="line-romaji">ima dake wa yuke kanashii uta doke kimochi maji muhai</span></p><div class="gap"></div><p data-t="58.75" data-ts="0:58" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance"><ruby>今夜<rt>こんや</rt></ruby> オネシャス! で<ruby>踊<rt>おど</rt></ruby>りだす</span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">kon&#x27;ya oneshasu! de odori dasu</span></p><p data-t="61.46" data-ts="1:01" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">そりゃデリシャスな<ruby>魔法<rt>まほう</rt></ruby>みたい</span><span class="cue">〔「デ」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">sorya derishasu na mahou mitai</span></p><p data-t="64.62" data-ts="1:04" class="line sync-line call has-dance has-sing"><span class="line-jp"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></span></p><p data-t="67.15" data-ts="1:07" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance"><ruby>愛<rt>あい</rt></ruby>してんだ この<ruby>瞬間<rt>しゅんかん</rt></ruby>を</span><span class="cue">〔手槍手勢前後揮〕</span></span><span class="line-romaji">aishite n da kono shunkan o</span></p><p data-t="69.85" data-ts="1:09" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">みんな オネシャス! で<ruby>至高<rt>しこう</rt></ruby>のタイム</span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">minna oneshasu! de shikou no taimu</span></p><p data-t="72.43" data-ts="1:12" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">トドメを<ruby>指<rt>さ</rt></ruby>す <ruby>平坦<rt>へいたん</rt></ruby>なライフ</span><span class="cue">〔「メ」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">todome o sasu heitan na raifu</span></p><p data-t="75.68" data-ts="1:15" class="line sync-line call has-dance has-sing"><span class="line-jp"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></span></p><p data-t="78.05" data-ts="1:18" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance"><ruby>燃<rt>も</rt></ruby>えカスだろうと <ruby>命<rt>いのち</rt></ruby><ruby>燃<rt>も</rt></ruby>やしている</span><span class="cue">〔手槍手勢前後揮〕</span></span><span class="line-romaji">moekasu darou to inochi moyashite iru</span></p><div class="gap"></div><p data-t="85.11" data-ts="1:25" class="line sync-line call has-clap"><span class="line-jp">～間奏～ <span class="cue hl-clap">〔拍手：パパン パン ×8〕</span></span></p><div class="gap"></div><p data-t="91.99" data-ts="1:31" class="line sync-line call has-dance has-sing"><span class="line-jp">シャイなんてグッバイ<span class="cue hl-dance">〔配合「グッバイ」舉拳〕</span> <span class="hl-sing">ハイ！</span></span><span class="line-romaji">shai nante gubbai hai!</span></p><p data-t="93.08" data-ts="1:33" class="line sync-line call has-dance has-sing"><span class="line-jp">そっからグッドなバイブス high!<span class="cue hl-dance">〔配合「high!」舉拳〕</span> <span class="hl-sing">ハイ！</span></span><span class="line-romaji">sokkara guddo na bai busu high! hai!</span></p><p data-t="94.72" data-ts="1:34" class="line sync-line"><span class="line-jp"><ruby>人生<rt>じんせい</rt></ruby>のボーナスステージこっち</span><span class="line-romaji">jinsei no boonasu suteeji kotchi</span></p><p data-t="96.34" data-ts="1:36" class="line sync-line"><span class="line-jp">ダッチー ダッチー ビートにノって</span><span class="line-romaji">datchii datchii biito ni notte</span></p><p data-t="97.89" data-ts="1:37" class="line sync-line call has-dance has-sing"><span class="line-jp"><ruby>歌<rt>うた</rt></ruby>い! <ruby>集<rt>つど</rt></ruby>い! ハイファイブし<ruby>合<rt>あ</rt></ruby>い!<span class="cue hl-dance">〔「し合い！」後跳躍〕</span> <span class="hl-sing">フー！</span></span><span class="line-romaji">utai! tsudoi! hai faibu shi ai! fuu!</span></p><p data-t="100.99" data-ts="1:40" class="line sync-line"><span class="line-jp">はみだす<ruby>笑顔<rt>えがお</rt></ruby>たち</span><span class="line-romaji">hamidasu egaotachi</span></p><p data-t="102.76" data-ts="1:42" class="line sync-line"><span class="line-jp">そんな Dance! Dance! Dance! がほぐした<ruby>心<rt>こころ</rt></ruby>なら</span><span class="line-romaji">sonna Dance! Dance! Dance! ga hogushita kokoro nara</span></p><p data-t="108.14" data-ts="1:48" class="line sync-line"><span class="line-jp"><ruby>消<rt>き</rt></ruby>えない<ruby>傷<rt>きず</rt></ruby>も<ruby>受<rt>う</rt></ruby>け<ruby>入<rt>い</rt></ruby>れて <ruby>消<rt>け</rt></ruby>せやしない<ruby>光<rt>ひかり</rt></ruby>になれる</span><span class="line-romaji">kienai kizu mo ukeirete kese ya shinai hikari ni nareru</span></p><div class="gap"></div><p data-t="114.04" data-ts="1:54" class="line sync-line"><span class="line-jp">くすぶった<ruby>夢<rt>ゆめ</rt></ruby> <ruby>声<rt>こえ</rt></ruby>に<ruby>出<rt>だ</rt></ruby>して<ruby>夢<rt>ゆめ</rt></ruby></span><span class="line-romaji">kusubutta yume koe ni dashite yume</span></p><p data-t="116.79" data-ts="1:56" class="line sync-line"><span class="line-jp"><ruby>好<rt>す</rt></ruby>きなもんにワケはないよ</span><span class="line-romaji">suki na mon ni wake wa nai yo</span></p><p data-t="119.55" data-ts="1:59" class="line sync-line"><span class="line-jp"><ruby>遠慮<rt>えんりょ</rt></ruby>すんな<ruby>夢<rt>ゆめ</rt></ruby> なりたいもんになれ</span><span class="line-romaji">enryo su n na yume naritai mon ni nare</span></p><p data-t="122.65" data-ts="2:02" class="line sync-line"><span class="line-jp">らしくなくちゃな yeah!</span><span class="line-romaji">rashiku nakucha na yeah!</span></p><div class="gap"></div><p data-t="124.78" data-ts="2:04" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance"><ruby>今夜<rt>こんや</rt></ruby> オネシャス! で<ruby>遊<rt>あそ</rt></ruby>びます</span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">kon&#x27;ya oneshasu! de asobimasu</span></p><p data-t="127.23" data-ts="2:07" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance"><ruby>暴<rt>あば</rt></ruby>れ<ruby>出<rt>だ</rt></ruby>しちゃうハート<ruby>次第<rt>しだい</rt></ruby></span><span class="cue">〔「あ」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">abare dashichau haato shidai</span></p><p data-t="130.41" data-ts="2:10" class="line sync-line call has-dance has-sing"><span class="line-jp"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></span></p><p data-t="132.92" data-ts="2:12" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance"><ruby>会<rt>あ</rt></ruby>えたんだ この<ruby>地球<rt>ちきゅう</rt></ruby>で</span><span class="cue">〔手槍手勢前後揮〕</span></span><span class="line-romaji">aeta n da kono chikyuu de</span></p><p data-t="135.45" data-ts="2:15" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">みんな オネシャス! で<ruby>笑<rt>わら</rt></ruby>い<ruby>合<rt>あ</rt></ruby>い</span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">minna oneshasu! de waraiai</span></p><p data-t="138.27" data-ts="2:18" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">それを<ruby>絶景<rt>ぜっけい</rt></ruby>と<ruby>呼<rt>よ</rt></ruby>ぼうじゃない</span><span class="cue">〔「を」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">sore o zekkei to yobouja nai</span></p><p data-t="141.52" data-ts="2:21" class="line sync-line call has-dance has-sing"><span class="line-jp"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></span></p><p data-t="143.82" data-ts="2:23" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance"><ruby>出会<rt>であ</rt></ruby>ってるのに まだ<ruby>会<rt>あ</rt></ruby>いたい<ruby>気持<rt>きも</rt></ruby>ち</span><span class="cue">〔手槍手勢前後揮〕</span></span><span class="line-romaji">deatteru no ni mada aitai kimochi</span></p><div class="gap"></div><p data-t="150.93" data-ts="2:30" class="line sync-line call has-clap"><span class="line-jp">～間奏～ <span class="cue hl-clap">〔拍手：パパン パン ×8〕</span></span></p><div class="gap"></div><p class="note scope-dance">💃 パッシュワ段動作：右左右、左右左揮手</p><p data-t="158.13" data-ts="2:38" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">パッシュワ パッパッパ シュビドゥバ</span></span><span class="line-romaji">passhuwa pappappa shubiduba</span></p><p data-t="161.11" data-ts="2:41" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">パッシュワ <ruby>手<rt>て</rt></ruby>のなる<ruby>方<rt>ほう</rt></ruby>にダイブ</span></span><span class="line-romaji">passhuwa te no naru hou ni daibu</span></p><p data-t="163.77" data-ts="2:43" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">パッシュワ パッパッパ シュビドゥバ</span></span><span class="line-romaji">passhuwa pappappa shubiduba</span></p><div class="gap"></div><p data-t="169.02" data-ts="2:49" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">パッシュワ パッパッパ シュビドゥバ</span></span><span class="line-romaji">passhuwa pappappa shubiduba</span></p><p data-t="171.93" data-ts="2:51" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">パッシュワ <ruby>手<rt>て</rt></ruby>のなる<ruby>方<rt>ほう</rt></ruby>にダイブ</span></span><span class="line-romaji">passhuwa te no naru hou ni daibu</span></p><p data-t="174.73" data-ts="2:54" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">パッシュワ パッパッパ シュビドゥバ</span></span><span class="line-romaji">passhuwa pappappa shubiduba</span></p><div class="gap"></div><p data-t="179.68" data-ts="2:59" class="line sync-line call has-dance"><span class="line-jp"><ruby>今<rt>いま</rt></ruby> <ruby>生<rt>い</rt></ruby>きてんだって<ruby>音<rt>おと</rt></ruby>がさ<span class="cue hl-dance">〔捧げ（舉手應援）〕</span></span><span class="line-romaji">ima ikite n datte oto ga sa</span></p><p data-t="182.35" data-ts="3:02" class="line sync-line call has-dance"><span class="line-jp"><ruby>身体中<rt>からだじゅう</rt></ruby>でざわめきあってる<span class="cue hl-dance">〔捧げ（舉手應援）〕</span></span><span class="line-romaji">karadajuu de zawameki atteru</span></p><p data-t="185.79" data-ts="3:05" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">La, la, la, la, la, la, la, party night!</span></span></p><p data-t="187.74" data-ts="3:07" class="line sync-line"><span class="line-jp"><ruby>愛<rt>あい</rt></ruby>したりない この<ruby>命<rt>いのち</rt></ruby></span><span class="line-romaji">aishi tari nai kono inochi</span></p><p data-t="190.49" data-ts="3:10" class="line sync-line call has-dance"><span class="line-jp"><ruby>本気<rt>ほんき</rt></ruby>になった<ruby>姿<rt>すがた</rt></ruby>が <ruby>世界中<rt>せかいじゅう</rt></ruby>で<ruby>一番<rt>いちばん</rt></ruby>きれいだね<span class="cue hl-dance">〔捧げ（舉手應援）〕</span></span><span class="line-romaji">honki ni natta sugata ga sekaijuu de ichiban kirei da ne</span></p><p data-t="196.88" data-ts="3:16" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">La, la, la, la, la, la, la, party night!</span></span></p><p data-t="198.78" data-ts="3:18" class="line sync-line"><span class="line-jp"><ruby>震<rt>ふる</rt></ruby>える<ruby>足<rt>あし</rt></ruby>だって<ruby>堂々<rt>どうどう</rt></ruby>と <ruby>未来<rt>みらい</rt></ruby><ruby>描<rt>えが</rt></ruby>いてゆく</span><span class="line-romaji">furueru ashi datte doudou to mirai egaite yuku</span></p><p data-t="204.68" data-ts="3:24" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">La, la, la, la, la, la, la, party night!</span></span></p><div class="gap"></div><p data-t="206.90" data-ts="3:26" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance"><ruby>今夜<rt>こんや</rt></ruby> オネシャス! で<ruby>踊<rt>おど</rt></ruby>りだす</span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">kon&#x27;ya oneshasu! de odori dasu</span></p><p data-t="209.53" data-ts="3:29" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">そりゃデリシャスな<ruby>魔法<rt>まほう</rt></ruby>みたい</span><span class="cue">〔「デ」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">sorya derishasu na mahou mitai</span></p><p data-t="212.97" data-ts="3:32" class="line sync-line call has-dance has-sing"><span class="line-jp"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></span></p><p data-t="215.16" data-ts="3:35" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance"><ruby>愛<rt>あい</rt></ruby>してんだ この<ruby>瞬間<rt>しゅんかん</rt></ruby>を</span><span class="cue">〔手槍手勢前後揮〕</span></span><span class="line-romaji">aishite n da kono shunkan o</span></p><p data-t="218.07" data-ts="3:38" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">みんな オネシャス! そろいの<ruby>声<rt>こえ</rt></ruby></span><span class="cue">〔「オ」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">minna oneshasu! soroi no koe</span></p><p data-t="220.61" data-ts="3:40" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance">それが<ruby>一生<rt>いっしょう</rt></ruby>の<ruby>思<rt>おも</rt></ruby>い<ruby>出<rt>で</rt></ruby>となる</span><span class="cue">〔「が」起：拜託拍×2→萬歲×2〕</span></span><span class="line-romaji">sore ga isshou no omoide to naru</span></p><p data-t="223.75" data-ts="3:43" class="line sync-line call has-dance has-sing"><span class="line-jp"><span class="hl-dance c-blue">La, la, la, la, la, la, la, party night!</span><span class="cue">〔慢速左右揮手〕</span></span></p><p data-t="226.12" data-ts="3:46" class="line sync-line call has-dance"><span class="line-jp"><span class="hl-dance"><ruby>命<rt>いのち</rt></ruby><ruby>燃<rt>も</rt></ruby>やした かけがえない <ruby>今<rt>いま</rt></ruby></span><span class="cue">〔手槍手勢前後揮〕</span></span><span class="line-romaji">inochi moyashita kake ga enai ima</span></p><p data-t="232.77" data-ts="3:52" class="line sync-line"><span class="line-jp"><ruby>楽<rt>たの</rt></ruby>しむって<ruby>最強<rt>さいきょう</rt></ruby>だよ</span><span class="line-romaji">tanoshimutte saikyou da yo</span></p><p data-t="237.91" data-ts="3:57" class="line sync-line"><span class="line-jp">そして<ruby>生<rt>い</rt></ruby>きる<ruby>音<rt>おと</rt></ruby>がする</span><span class="line-romaji">soshite ikiru oto ga suru</span></p>
   </div>
   
   <nav class="song-nav" aria-label="歌曲切換">
@@ -577,7 +596,7 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   </div>
 </main>
 <script>
-var OPTS = {'no-ruby':true, 'calls-only':false, 'serif':false, 'big':false};
+var OPTS = {'no-furi':true, 'no-ruby':true, 'calls-only':false, 'serif':false, 'big':false};
 var wakeLock = null, wakeWanted = false, updateScrollSpy = function () {};
 
 var ytApiState = 'idle', ytApiQueue = [], ytPlayers = {}, ytPendingSeek = {};
@@ -677,26 +696,27 @@ function unprepKaraokeLine(el) {
     delete el.__kUnits;
     delete el.__kCum;
     delete el.__kTotalW;
+    delete el.__kRomUnits;
+    delete el.__kRomCum;
+    delete el.__kRomTotalW;
   }
   el.classList.remove('k-line');
   el.style.removeProperty('--kp');
 }
 
-function prepKaraokeLine(el) {
-  if (!el || document.body.classList.contains('tap-mode')) return;
-  if (el.__kUnits) { el.classList.add('k-line'); return; }
-  el.__kOrig = el.innerHTML;
+function instrumentTrack(root, isRomaji) {
   var units = [], weights = [];
-  var rePunct = /^[\s\u3000.,!?！？、。「」『』（）()~～〜\-—・:：…]+$/;
+  var rePunct = /^[\s\u3000.,!?！？、。「」『』（）()~～〜\-—・:：…"'`]+$/;
   function walk(node) {
     if (node.nodeType === 1) {
-      if (node.classList && node.classList.contains('cue')) return;
-      if (node.tagName === 'RUBY') {
+      if (!isRomaji && node.classList && node.classList.contains('cue')) return;
+      if (!isRomaji && node.tagName === 'RUBY') {
         node.classList.add('k-u');
         units.push(node);
         var rt = node.querySelector('rt');
-        var rlen = rt ? rt.textContent.trim().length : 2;
-        weights.push(Math.max(1.0, Math.min(4.2, rlen * 0.42)));
+        var rtxt = rt ? rt.textContent.trim() : '';
+        var morae = rtxt.replace(/[ゃゅょぁぃぅぇぉ]/g, '').length;
+        weights.push(Math.max(1.0, Math.min(6.0, morae || 2)));
         return;
       }
       [].slice.call(node.childNodes).forEach(walk);
@@ -718,20 +738,44 @@ function prepKaraokeLine(el) {
         sp.textContent = ch;
         frag.appendChild(sp);
         units.push(sp);
-        weights.push(rePunct.test(ch) ? 0.25 : (/[a-zA-Z0-9]/.test(ch) ? 0.45 : 1.0));
+        if (isRomaji) {
+          weights.push(rePunct.test(ch) ? 0.25 : 1.0);
+        } else {
+          weights.push(rePunct.test(ch) ? 0.25 : (/[a-zA-Z0-9]/.test(ch) ? 0.45 : 1.0));
+        }
       }
       node.parentNode.replaceChild(frag, node);
     }
   }
-  [].slice.call(el.childNodes).forEach(walk);
+  [].slice.call(root.childNodes).forEach(walk);
   var cum = [], acc = 0;
   for (var k = 0; k < weights.length; k++) {
     acc += weights[k];
     cum.push(acc);
   }
-  el.__kUnits = units;
-  el.__kCum = cum;
-  el.__kTotalW = acc || 1;
+  return {units: units, cum: cum, totalW: acc || 1};
+}
+
+function prepKaraokeLine(el) {
+  if (!el || document.body.classList.contains('tap-mode')) return;
+  if (el.__kUnits) { el.classList.add('k-line'); return; }
+  el.__kOrig = el.innerHTML;
+  var jpEl = el.querySelector('.line-jp') || el;
+  var romEl = el.querySelector('.line-romaji');
+  var jp = instrumentTrack(jpEl, false);
+  el.__kUnits = jp.units;
+  el.__kCum = jp.cum;
+  el.__kTotalW = jp.totalW;
+  if (romEl) {
+    var rom = instrumentTrack(romEl, true);
+    el.__kRomUnits = rom.units;
+    el.__kRomCum = rom.cum;
+    el.__kRomTotalW = rom.totalW;
+  } else {
+    el.__kRomUnits = [];
+    el.__kRomCum = [];
+    el.__kRomTotalW = 1;
+  }
   el.classList.add('k-line');
 }
 
@@ -746,15 +790,8 @@ function lineSweepDur(sec, idx, el) {
   return (gap <= estMax * 1.38) ? (gap * 0.94) : Math.min(gap * 0.90, estMax);
 }
 
-function paintKaraoke(sec, idx, curT) {
-  if (!syncKaraoke || idx < 0 || !sec.__syncLines) return;
-  var el = sec.__syncLines[idx];
-  if (!el || !el.__kUnits) return;
-  var t0 = sec.__syncTimes[idx];
-  var dur = lineSweepDur(sec, idx, el);
-  var p = Math.max(0, Math.min(1, (curT + 0.06 - t0) / dur));
-  el.style.setProperty('--kp', (p * 100).toFixed(2) + '%');
-  var units = el.__kUnits, cum = el.__kCum, targetW = p * el.__kTotalW;
+function sweepTrack(units, cum, totalW, p) {
+  var targetW = p * totalW;
   for (var i = 0; i < units.length; i++) {
     var u = units[i];
     var prevW = i > 0 ? cum[i - 1] : 0;
@@ -771,6 +808,20 @@ function paintKaraoke(sec, idx, curT) {
       if (u.classList.contains('k-lit')) u.classList.remove('k-lit');
       if (u.classList.contains('k-cur')) { u.classList.remove('k-cur'); u.style.removeProperty('--up'); }
     }
+  }
+}
+
+function paintKaraoke(sec, idx, curT) {
+  if (!syncKaraoke || idx < 0 || !sec.__syncLines) return;
+  var el = sec.__syncLines[idx];
+  if (!el || !el.__kUnits) return;
+  var t0 = sec.__syncTimes[idx];
+  var dur = lineSweepDur(sec, idx, el);
+  var p = Math.max(0, Math.min(1, (curT + 0.06 - t0) / dur));
+  el.style.setProperty('--kp', (p * 100).toFixed(2) + '%');
+  sweepTrack(el.__kUnits, el.__kCum, el.__kTotalW, p);
+  if (el.__kRomUnits && el.__kRomUnits.length) {
+    sweepTrack(el.__kRomUnits, el.__kRomCum, el.__kRomTotalW, p);
   }
 }
 
@@ -1352,7 +1403,7 @@ function toggleInlineYT(btn) {
 function syncBtns() {
   Object.keys(OPTS).forEach(function (cls) {
     var on = document.body.classList.contains(cls), inv = OPTS[cls], active = inv ? !on : on;
-    var key = cls === 'no-ruby' ? 'ruby' : cls;
+    var key = cls === 'no-ruby' ? 'ruby' : (cls === 'no-furi' ? 'furi' : cls);
     document.querySelectorAll('.b-' + key).forEach(function (b) {
       b.classList.toggle('on', active);
       b.setAttribute('aria-pressed', String(active));
