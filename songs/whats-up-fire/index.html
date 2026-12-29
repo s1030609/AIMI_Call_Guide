@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美「What’s up FIRE!」應援 Call本・歌詞同步｜愛美應援整理">
 <meta name="twitter:description" content="愛美（AIMI）「What’s up FIRE!」（收錄於《A/CODE》）演唱會應援 Call本整理：含合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;、AIMI ASIA TOUR 2026 &quot;STAR RISING&quot; 巡演歌單。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「What’s up FIRE!」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/whats-up-fire/","inLanguage":"zh-Hant","description":"愛美（AIMI）「What’s up FIRE!」（收錄於《A/CODE》）演唱會應援 Call本整理：含合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI LIVE TOUR 2025 \"NEW WORLD\"、AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-27T03:57:16+08:00","about":{"@type":"MusicRecording","name":"What’s up FIRE!","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"A/CODE"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"What’s up FIRE!","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/whats-up-fire/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「What’s up FIRE!」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/whats-up-fire/","inLanguage":"zh-Hant","description":"愛美（AIMI）「What’s up FIRE!」（收錄於《A/CODE》）演唱會應援 Call本整理：含合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI LIVE TOUR 2025 \"NEW WORLD\"、AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-29T22:32:37+08:00","about":{"@type":"MusicRecording","name":"What’s up FIRE!","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"A/CODE"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"What’s up FIRE!","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/whats-up-fire/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -309,18 +309,73 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
 .sync-btn.on { background:var(--accent-bg); color:var(--accent-fg); border-color:var(--accent); font-weight:600; }
 .lyrics .sync-line { position:relative; padding:2px 44px 2px 8px; margin-left:-11px;
   border-left:3px solid transparent; border-radius:6px; cursor:pointer;
-  transition:background .16s ease, border-color .16s ease; }
+  transition:background .16s ease, border-color .16s ease, opacity .2s ease; }
 .lyrics .sync-line::after { content:attr(data-ts); position:absolute; right:8px; top:50%;
   transform:translateY(-50%); font-family:var(--font-sans); font-size:.7em; line-height:1;
   font-variant-numeric:tabular-nums; color:var(--muted); opacity:0; pointer-events:none;
   transition:opacity .15s ease; }
-.lyrics .sync-line:hover { background:rgba(155,77,202,.08); }
+.lyrics .sync-line:hover { background:rgba(155,77,202,.08); opacity:1 !important; }
 [data-theme="dark"] .lyrics .sync-line:hover { background:rgba(200,155,240,.08); }
 .lyrics .sync-line:hover::after { opacity:.85; }
 .lyrics .sync-line.sync-now { border-left-color:var(--accent);
   background:rgba(155,77,202,.13); }
 [data-theme="dark"] .lyrics .sync-line.sync-now { background:rgba(200,155,240,.16); }
 .lyrics .sync-line.sync-now::after { color:var(--accent); font-weight:700; opacity:1; }
+
+/* 60fps Karaoke sweep mode (preserves Call highlight colors & works across wrapped mobile lines) */
+:root { --k-lit:#7b2cbf; --k-dim:rgba(36,36,44,.42); }
+[data-theme="dark"] { --k-lit:#f472b6; --k-dim:rgba(232,232,240,.40); }
+section.song.k-playing .lyrics .sync-line:not(.sync-now) { opacity:.68; }
+section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
+.lyrics .sync-line.sync-now.k-line {
+  padding-right:76px; padding-bottom:5px;
+  background:rgba(155,77,202,.11);
+  box-shadow:inset 0 0 0 1px rgba(155,77,202,.24);
+}
+[data-theme="dark"] .lyrics .sync-line.sync-now.k-line {
+  background:rgba(200,155,240,.13);
+  box-shadow:inset 0 0 0 1px rgba(200,155,240,.28);
+}
+.lyrics .sync-line.sync-now.k-line::before {
+  content:""; position:absolute; left:0; right:0; bottom:0; height:2px;
+  border-radius:0 0 6px 6px; pointer-events:none;
+  background:linear-gradient(90deg, var(--k-lit) 0 var(--kp, 0%), transparent var(--kp, 0%) 100%);
+}
+.lyrics .sync-line.sync-now.k-line::after {
+  content:"NOW " attr(data-ts); right:6px;
+  background:var(--accent); color:#fff;
+  padding:2px 6px; border-radius:999px; font-size:.66em; font-weight:700;
+  letter-spacing:.03em; opacity:1;
+}
+[data-theme="dark"] .lyrics .sync-line.sync-now.k-line::after { color:#160c24; }
+.lyrics .k-line .k-u { opacity:.40; transition:opacity .06s linear; }
+.lyrics .k-line .k-u.k-lit { opacity:1; color:var(--k-lit); font-weight:600; }
+.lyrics .k-line span.k-u.k-cur {
+  opacity:1; font-weight:600;
+  background:linear-gradient(90deg, var(--k-lit) 0 var(--up, 50%), var(--k-dim) var(--up, 50%) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.lyrics .k-line ruby.k-u.k-cur { opacity:1; color:var(--k-lit); font-weight:600; }
+.lyrics .k-line ruby.k-u rt { color:var(--muted); }
+.lyrics .k-line ruby.k-u.k-lit rt, .lyrics .k-line ruby.k-u.k-cur rt { color:var(--k-lit); opacity:.95; }
+/* Preserve yellow/blue/pink Call colors while still sweeping cleanly */
+.lyrics .k-line .hl-clap .k-u, .lyrics .k-line .hl-sing .k-u,
+.lyrics .k-line .hl-dance .k-u, .lyrics .k-line .c-blue .k-u { opacity:.46; }
+.lyrics .k-line .hl-clap .k-u.k-lit, .lyrics .k-line .hl-clap .k-u.k-cur,
+.lyrics .k-line .hl-sing .k-u.k-lit, .lyrics .k-line .hl-sing .k-u.k-cur,
+.lyrics .k-line .hl-dance .k-u.k-lit, .lyrics .k-line .hl-dance .k-u.k-cur,
+.lyrics .k-line .c-blue .k-u.k-lit, .lyrics .k-line .c-blue .k-u.k-cur {
+  opacity:1; background:none; -webkit-background-clip:border-box; background-clip:border-box;
+  color:inherit; font-weight:700; text-shadow:0 0 9px currentColor;
+}
+.lyrics .k-line .hl-clap ruby.k-u.k-lit rt, .lyrics .k-line .hl-sing ruby.k-u.k-lit rt,
+.lyrics .k-line .hl-dance ruby.k-u.k-lit rt, .lyrics .k-line .c-blue ruby.k-u.k-lit rt {
+  color:inherit; opacity:1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lyrics .k-line .k-u { opacity:1 !important; background:none !important; color:inherit !important; }
+  .lyrics .sync-line.sync-now.k-line::before { display:none; }
+}
 .yt-jump { display:inline-block; font-family:var(--font-sans); font-size:.82em;
   padding:1px 8px; margin-left:6px; border-radius:5px; border:1px solid var(--accent);
   background:var(--card); color:var(--accent); cursor:pointer; vertical-align:1px; }
@@ -445,7 +500,8 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
   .topbar, .sidebar, .overlay, .song-nav, .yt-grid, .yt-jump, .yt-inline, .site-stats, .sync-bar, .yt-undock, .crumb, .site-pill-link, .sl-all-link, .badge-link, .song-tours, .tap-bar { display:none !important; }
   .lyrics .sync-line { padding:0 !important; margin-left:0 !important; border-left:0 !important; background:transparent !important; }
-  .lyrics .sync-line::after { display:none !important; }
+  .lyrics .sync-line::after, .lyrics .sync-line.sync-now.k-line::before { display:none !important; }
+  .lyrics .k-line .k-u { opacity:1 !important; color:inherit !important; background:none !important; }
   .print-legend { display:flex !important; }
   .main { margin:0; padding:0; }
   .wrap { max-width:none; padding:0; }
@@ -503,7 +559,7 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
       <div class="badges"><span class="badge hl-dance">🧣 這首粉色＝甩毛巾（3 番前半為舉手應援）</span><span class="badge badge-src">✨ 已整併《こえうたのおと》</span><span class="badge badge-sync">🎵 支援歌詞同步</span><a class="badge badge-link" href="../../#song-5b95e5535582" title="在全曲一頁版中跳到此曲">📄 在全曲一頁版檢視</a></div>
     </div>
   </header>
-  <div class="yt-grid"><div class="yt-slot" data-slot-vid="gDvCZwNU3uI"><div class="yt-card" data-vid="gDvCZwNU3uI" data-start="0" data-sync="1"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「What’s up FIRE!」原曲音源" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/gDvCZwNU3uI/hqdefault.jpg" alt="愛美「What’s up FIRE!」原曲音源" loading="lazy"><div class="yt-head"><span class="yt-tag">官方音源</span><span class="yt-title">愛美「What’s up FIRE!」原曲音源</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-sync-pill">🎵 歌詞同步</span><span class="yt-cap">愛美「What’s up FIRE!」原曲音源</span></span><span class="yt-actions"><button type="button" class="yt-undock" onclick="undockYT()" title="取消浮動播放">✕ 收起</button><a href="https://www.youtube.com/watch?v=gDvCZwNU3uI" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div><div class="yt-card" data-vid="zrpdgy2vX7Y" data-start="0"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「What’s up FIRE!」Live Video（なんばHatch）" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/zrpdgy2vX7Y/hqdefault.jpg" alt="愛美「What’s up FIRE!」Live Video（なんばHatch）" loading="lazy"><div class="yt-head"><span class="yt-tag">官方 Live</span><span class="yt-title">愛美「What’s up FIRE!」Live Video（なんばHatch）</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-cap">愛美「What’s up FIRE!」Live Video（なんばHatch）</span></span><span class="yt-actions"><a href="https://www.youtube.com/watch?v=zrpdgy2vX7Y" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div><div class="sync-bar" data-for="gDvCZwNU3uI"><div class="sync-left"><span class="sync-src" title="對應影片：愛美「What’s up FIRE!」原曲音源">🎵 同步對象：官方音源</span><span class="sync-status">已就緒 · 播放後自動高亮，點歌詞可跳轉</span></div><div class="sync-ctrls"><button type="button" class="sync-btn b-sync-follow on" onclick="toggleSyncFollow()" aria-pressed="true" title="播放時自動捲動到目前演唱的歌詞">自動捲動</button><button type="button" class="sync-btn b-sync-dock on" onclick="toggleSyncDock()" aria-pressed="true" title="往下看歌詞時將影片縮小浮動於右下角">浮動播放</button></div></div>
+  <div class="yt-grid"><div class="yt-slot" data-slot-vid="gDvCZwNU3uI"><div class="yt-card" data-vid="gDvCZwNU3uI" data-start="0" data-sync="1"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「What’s up FIRE!」原曲音源" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/gDvCZwNU3uI/hqdefault.jpg" alt="愛美「What’s up FIRE!」原曲音源" loading="lazy"><div class="yt-head"><span class="yt-tag">官方音源</span><span class="yt-title">愛美「What’s up FIRE!」原曲音源</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-sync-pill">🎵 歌詞同步</span><span class="yt-cap">愛美「What’s up FIRE!」原曲音源</span></span><span class="yt-actions"><button type="button" class="yt-undock" onclick="undockYT()" title="取消浮動播放">✕ 收起</button><a href="https://www.youtube.com/watch?v=gDvCZwNU3uI" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div><div class="yt-card" data-vid="zrpdgy2vX7Y" data-start="0"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「What’s up FIRE!」Live Video（なんばHatch）" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/zrpdgy2vX7Y/hqdefault.jpg" alt="愛美「What’s up FIRE!」Live Video（なんばHatch）" loading="lazy"><div class="yt-head"><span class="yt-tag">官方 Live</span><span class="yt-title">愛美「What’s up FIRE!」Live Video（なんばHatch）</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-cap">愛美「What’s up FIRE!」Live Video（なんばHatch）</span></span><span class="yt-actions"><a href="https://www.youtube.com/watch?v=zrpdgy2vX7Y" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div><div class="sync-bar" data-for="gDvCZwNU3uI"><div class="sync-left"><span class="sync-src" title="對應影片：愛美「What’s up FIRE!」原曲音源">🎵 同步對象：官方音源</span><span class="sync-status">已就緒 · 播放後自動高亮，點歌詞可跳轉</span></div><div class="sync-ctrls"><button type="button" class="sync-btn b-sync-karaoke on" onclick="toggleSyncKaraoke()" aria-pressed="true" title="卡拉 OK 逐字刷色效果（關閉則改回整行高亮）">卡拉OK</button><button type="button" class="sync-btn b-sync-follow on" onclick="toggleSyncFollow()" aria-pressed="true" title="播放時自動捲動到目前演唱的歌詞">自動捲動</button><button type="button" class="sync-btn b-sync-dock on" onclick="toggleSyncDock()" aria-pressed="true" title="往下看歌詞時將影片縮小浮動於右下角">浮動播放</button></div></div>
   <div class="lyrics">
     <p class="note"><span class="hl-dance c-red"><strong>※這首歌要甩毛巾！！！</strong></span></p><p class="note"><a href="https://koeutanote.hateblo.jp/entry/20251019/1760839528" target="_blank" rel="noopener">🔗：已整併《こえうたのおと》What’s up FIRE! 應援教學</a></p><div class="gap"></div><p data-t="12.52" data-ts="0:12" class="line sync-line">Hey! What&#x27;s up lonely？</p><p data-t="14.15" data-ts="0:14" class="line sync-line call has-sing"><ruby>オヒトリサマ<rt>ohitorisama</rt></ruby> ならちょうど good<span class="hl-sing"> (<ruby>タラ<rt>tara</rt></ruby><ruby>リラ<rt>rira</rt></ruby>)</span></p><p data-t="18.17" data-ts="0:18" class="line sync-line call has-sing">Hey! ついてこいよ<ruby>俺<rt>ore</rt></ruby>らで <ruby>扉<rt>tobira</rt></ruby><ruby>開<rt>a</rt></ruby>けんだ<span class="hl-sing"> (<ruby>タラ<rt>tara</rt></ruby><ruby>リラ<rt>rira</rt></ruby>)</span></p><p data-t="23.86" data-ts="0:23" class="line sync-line"><ruby>大歓声<rt>daikansei</rt></ruby><ruby>浴<rt>a</rt></ruby>びまくろうぜ</p><p data-t="26.20" data-ts="0:26" class="line sync-line call has-sing">どうせなら ring dong dance！<span class="hl-sing">(<ruby>タラ<rt>tara</rt></ruby><ruby>リラ<rt>rira</rt></ruby>)</span></p><p data-t="29.75" data-ts="0:29" class="line sync-line"><ruby>散々<rt>sanzan</rt></ruby>な<ruby>概念<rt>gainen</rt></ruby> <ruby>壊<rt>kowa</rt></ruby>すぜ<ruby>行<rt>i</rt></ruby>けるとこまで we go！</p><div class="gap"></div><p data-t="33.87" data-ts="0:33" class="line sync-line"><ruby>最下位<rt>saikai</rt></ruby>な bad <ruby>運勢<rt>unsei</rt></ruby>　<ruby>マジ<rt>maji</rt></ruby>で sad <ruby>人生<rt>jinsei</rt></ruby></p><p data-t="36.80" data-ts="0:36" class="line sync-line call has-sing"><ruby>気<rt>ki</rt></ruby>にせんでも <ruby>無問題<rt>moumantai</rt></ruby><ruby>無問題<rt>moumantai</rt></ruby> <span class="hl-sing">(Just let it be)</span></p><p data-t="40.59" data-ts="0:40" class="line sync-line"><ruby>魂<rt>tamashii</rt></ruby><ruby>燃<rt>mo</rt></ruby>やせ <ruby>導火線<rt>doukasen</rt></ruby>はそこだ <ruby>打<rt>u</rt></ruby>ち<ruby>上<rt>a</rt></ruby>げろ fire!</p><div class="gap"></div><p data-t="45.30" data-ts="0:45" class="line sync-line call has-dance"><span class="hl-dance"><ruby>咲<rt>sa</rt></ruby>け! Fire flower！Ready, set, go, go！</span></p><p data-t="49.30" data-ts="0:49" class="line sync-line call has-dance"><span class="hl-dance"><ruby>一夜<rt>ichiya</rt></ruby><ruby>限<rt>kagi</rt></ruby>りだって burning, burning！</span></p><p data-t="52.00" data-ts="0:52" class="line sync-line call has-dance"><span class="hl-dance"><ruby>永遠<rt>eien</rt></ruby>になれ We&#x27;re born to light, we never die</span></p><p data-t="56.69" data-ts="0:56" class="line sync-line call has-dance has-sing"><span class="hl-dance"><ruby>頭<rt>atama</rt></ruby>ん<ruby>中<rt>naka</rt></ruby> </span><span class="hl-dance c-blue"><strong>(fu!!!)</strong></span><span class="hl-dance"> <ruby>燻<rt>kusubu</rt></ruby>ってる<ruby>火花<rt>hibana</rt></ruby></span></p><p data-t="59.66" data-ts="0:59" class="line sync-line call has-dance"><span class="hl-dance">そのままにしちゃいけないぜ no, no, no！</span></p><p data-t="62.54" data-ts="1:02" class="line sync-line call has-dance"><span class="hl-dance"><ruby>愛<rt>ai</rt></ruby>してるぜ<ruby>ベイ<rt>bei</rt></ruby><ruby>ベー<rt>bee</rt></ruby><ruby>ダサ<rt>dasa</rt></ruby>い</span></p><p data-t="65.00" data-ts="1:05" class="line sync-line call has-dance"><span class="hl-dance"><ruby>俺<rt>ore</rt></ruby>らの beautiful day！</span></p><div class="gap"></div><p data-t="80.12" data-ts="1:20" class="line sync-line call has-sing">Hello？Hello？<ruby>騒<rt>sawa</rt></ruby>がしいんだ あれやこれや <span class="hl-sing">(wow oh)</span></p><p data-t="85.45" data-ts="1:25" class="line sync-line">「あんなのどう?」「こんなのは?」</p><p data-t="87.92" data-ts="1:27" class="line sync-line">ちょっと<ruby>待<rt>ma</rt></ruby>って stop！<ruby>黙<rt>dama</rt></ruby>らせてよ<ruby>脳内<rt>nounai</rt></ruby></p><p data-t="91.08" data-ts="1:31" class="line sync-line">ぜんぜん<ruby>全然<rt>zenzen</rt></ruby><ruby>全然<rt>zenzen</rt></ruby><ruby>ダイ<rt>dai</rt></ruby><ruby>ジョ<rt>jo</rt></ruby><ruby>バ<rt>ba</rt></ruby><ruby>ナイ<rt>nai</rt></ruby></p><p data-t="93.58" data-ts="1:33" class="line sync-line call has-sing"><ruby>見栄<rt>mie</rt></ruby>の<ruby>張<rt>ha</rt></ruby>り<ruby>合<rt>a</rt></ruby>い かも? <span class="hl-sing">(wow oh)</span></p><p data-t="97.10" data-ts="1:37" class="line sync-line call has-sing">いや でも <ruby>繰<rt>ku</rt></ruby>り<ruby>返<rt>kae</rt></ruby>し<ruby>埒<rt>rachi</rt></ruby><ruby>明<rt>a</rt></ruby>かそうぜ come on! <span class="hl-sing">(Wow oh)</span></p><p data-t="102.50" data-ts="1:42" class="line sync-line"><ruby>テンション<rt>tenshon</rt></ruby> pump it！されど<ruby>俺<rt>ore</rt></ruby>ら<ruby>パン<rt>pan</rt></ruby><ruby>ピー<rt>pii</rt></ruby></p><p data-t="105.29" data-ts="1:45" class="line sync-line call has-sing">なんか<ruby>虚<rt>muna</rt></ruby>しいじゃん? <span class="hl-sing">(It is what it is)</span></p><p data-t="108.37" data-ts="1:48" class="line sync-line"><ruby>無理<rt>muri</rt></ruby>は<ruby>禁物<rt>kinmotsu</rt></ruby> <ruby>非常口<rt>hijouguchi</rt></ruby>はそこだ</p><p data-t="111.19" data-ts="1:51" class="line sync-line"><ruby>抜<rt>nu</rt></ruby>け<ruby>出<rt>da</rt></ruby>すぜ take off！</p><div class="gap"></div><p data-t="113.19" data-ts="1:53" class="line sync-line call has-dance"><span class="hl-dance"><ruby>跳<rt>to</rt></ruby>べ! Take it higher！Ready, set, go, go！</span></p><p data-t="116.80" data-ts="1:56" class="line sync-line call has-dance"><span class="hl-dance"><ruby>一回<rt>ikkai</rt></ruby><ruby>限<rt>kagi</rt></ruby>りだって jumping, jumping！</span></p><p data-t="119.75" data-ts="1:59" class="line sync-line call has-dance"><span class="hl-dance"><ruby>永遠<rt>eien</rt></ruby>になれ We&#x27;re born to fly, we never die</span></p><p data-t="124.47" data-ts="2:04" class="line sync-line call has-dance has-sing"><span class="hl-dance"><ruby>頭<rt>atama</rt></ruby>ん<ruby>中<rt>naka</rt></ruby> </span><span class="hl-dance c-blue"><strong>(fu!!!)</strong></span><span class="hl-dance"> <ruby>広<rt>hiro</rt></ruby>がってる<ruby>宇宙<rt>uchuu</rt></ruby></span></p><p data-t="127.04" data-ts="2:07" class="line sync-line call has-dance"><span class="hl-dance">そのままにしちゃいけないぜ no, no, no</span></p><p data-t="130.30" data-ts="2:10" class="line sync-line call has-dance"><span class="hl-dance"><ruby>愛<rt>ai</rt></ruby>しちゃうぜ<ruby>ベイ<rt>bei</rt></ruby><ruby>ベー<rt>bee</rt></ruby><ruby>キザ<rt>kiza</rt></ruby>な<ruby>俺<rt>ore</rt></ruby>らの beautiful day！</span></p><div class="gap"></div><p class="note scope-dance">🙌 3 番副歌前半（落ちサビ）：先不甩毛巾，改做「捧げ（舉手應援）」</p><p data-t="158.28" data-ts="2:38" class="line sync-line call has-dance"><span class="hl-dance"><ruby>咲<rt>sa</rt></ruby>け! Fire flower! Ready, set, go, go！</span><span class="cue">〔捧げ（舉手應援）〕</span></p><p data-t="163.24" data-ts="2:43" class="line sync-line call has-dance"><span class="hl-dance"><ruby>何度<rt>nando</rt></ruby>だっていいさ blooming, blooming！</span><span class="cue">〔捧げ〕</span></p><p data-t="165.94" data-ts="2:45" class="line sync-line call has-dance"><span class="hl-dance"><ruby>咲<rt>sa</rt></ruby>き<ruby>誇<rt>hoko</rt></ruby>れ We&#x27;re born to light, we never die</span><span class="cue">〔捧げ〕</span></p><p data-t="169.65" data-ts="2:49" class="line sync-line call has-sing"><ruby>頭<rt>atama</rt></ruby>ん<ruby>中<rt>naka</rt></ruby> <span class="hl-sing"><strong>(fu!!!)</strong></span> <ruby>燻<rt>kusubu</rt></ruby>ってる<ruby>火花<rt>hibana</rt></ruby></p><p data-t="172.59" data-ts="2:52" class="line sync-line">そのままにしちゃいけないぜ no, no, no</p><p data-t="175.45" data-ts="2:55" class="line sync-line"><ruby>愛<rt>ai</rt></ruby>してるぜ<ruby>ベイ<rt>bei</rt></ruby><ruby>ベー<rt>bee</rt></ruby><ruby>ダサ<rt>dasa</rt></ruby>い<ruby>俺<rt>ore</rt></ruby>らの beautiful day！</p>
   </div>
@@ -526,12 +582,13 @@ var wakeLock = null, wakeWanted = false, updateScrollSpy = function () {};
 
 var ytApiState = 'idle', ytApiQueue = [], ytPlayers = {}, ytPendingSeek = {};
 var allYTFrames = {}, ytFrameSeq = 0;
-var activeSyncVid = null, syncTimer = null, lastUserScrollAt = 0, autoScrollingMain = false;
-var syncFollow = true, syncDock = true, dockSuppressedVid = null;
+var activeSyncVid = null, syncTimer = null, syncRaf = null, lastUserScrollAt = 0, autoScrollingMain = false;
+var syncFollow = true, syncDock = true, syncKaraoke = true, dockSuppressedVid = null;
 
 try {
   if (localStorage.getItem('opt-sync-follow') === '0') syncFollow = false;
   if (localStorage.getItem('opt-sync-dock') === '0') syncDock = false;
+  if (localStorage.getItem('opt-sync-karaoke') === '0') syncKaraoke = false;
 } catch (e) {}
 
 function fmtSec(sec) {
@@ -541,6 +598,10 @@ function fmtSec(sec) {
 }
 
 function syncCtrlBtns() {
+  document.querySelectorAll('.b-sync-karaoke').forEach(function (b) {
+    b.classList.toggle('on', syncKaraoke);
+    b.setAttribute('aria-pressed', String(syncKaraoke));
+  });
   document.querySelectorAll('.b-sync-follow').forEach(function (b) {
     b.classList.toggle('on', syncFollow);
     b.setAttribute('aria-pressed', String(syncFollow));
@@ -549,6 +610,33 @@ function syncCtrlBtns() {
     b.classList.toggle('on', syncDock);
     b.setAttribute('aria-pressed', String(syncDock));
   });
+}
+
+function toggleSyncKaraoke() {
+  syncKaraoke = !syncKaraoke;
+  try { localStorage.setItem('opt-sync-karaoke', syncKaraoke ? '1' : '0'); } catch (e) {}
+  syncCtrlBtns();
+  // Cleanly re-render current active line in the chosen mode
+  document.querySelectorAll('section.song.k-playing').forEach(function (s) {
+    s.classList.remove('k-playing');
+    s.querySelectorAll('.sync-line.sync-past').forEach(function (el) { el.classList.remove('sync-past'); });
+    s.querySelectorAll('.sync-line.k-line').forEach(unprepKaraokeLine);
+  });
+  if (activeSyncVid) {
+    var rec = ytPlayers[activeSyncVid];
+    var sec = document.querySelector('section.song[data-sync-vid="' + activeSyncVid + '"]');
+    if (sec && rec && rec.ready && rec.player && typeof rec.player.getCurrentTime === 'function') {
+      var tNow = rec.player.getCurrentTime();
+      var idx = sec.__syncIdx;
+      if (syncKaraoke && idx >= 0 && sec.__syncLines && sec.__syncLines[idx]) {
+        sec.classList.add('k-playing');
+        for (var i = 0; i < idx; i++) sec.__syncLines[i].classList.add('sync-past');
+        prepKaraokeLine(sec.__syncLines[idx]);
+        paintKaraoke(sec, idx, tNow);
+      }
+      if (syncRaf || syncTimer) startSyncTimer();
+    }
+  }
 }
 
 function toggleSyncFollow() {
@@ -581,10 +669,121 @@ function setSyncStatus(vid, text, playing) {
   if (card) card.classList.toggle('yt-playing', !!playing);
 }
 
+function unprepKaraokeLine(el) {
+  if (!el) return;
+  if (typeof el.__kOrig === 'string') {
+    el.innerHTML = el.__kOrig;
+    delete el.__kOrig;
+    delete el.__kUnits;
+    delete el.__kCum;
+    delete el.__kTotalW;
+  }
+  el.classList.remove('k-line');
+  el.style.removeProperty('--kp');
+}
+
+function prepKaraokeLine(el) {
+  if (!el || document.body.classList.contains('tap-mode')) return;
+  if (el.__kUnits) { el.classList.add('k-line'); return; }
+  el.__kOrig = el.innerHTML;
+  var units = [], weights = [];
+  var rePunct = /^[\s\u3000.,!?！？、。「」『』（）()~～〜\-—・:：…]+$/;
+  function walk(node) {
+    if (node.nodeType === 1) {
+      if (node.classList && node.classList.contains('cue')) return;
+      if (node.tagName === 'RUBY') {
+        node.classList.add('k-u');
+        units.push(node);
+        var rt = node.querySelector('rt');
+        var rlen = rt ? rt.textContent.trim().length : 2;
+        weights.push(Math.max(1.0, Math.min(4.2, rlen * 0.42)));
+        return;
+      }
+      [].slice.call(node.childNodes).forEach(walk);
+      return;
+    }
+    if (node.nodeType === 3) {
+      var txt = node.nodeValue || '';
+      if (!txt) return;
+      var frag = document.createDocumentFragment();
+      var chars = Array.from(txt);
+      for (var i = 0; i < chars.length; i++) {
+        var ch = chars[i];
+        if (ch === ' ' || ch === '\u3000' || ch === '\n' || ch === '\t') {
+          frag.appendChild(document.createTextNode(ch));
+          continue;
+        }
+        var sp = document.createElement('span');
+        sp.className = 'k-u';
+        sp.textContent = ch;
+        frag.appendChild(sp);
+        units.push(sp);
+        weights.push(rePunct.test(ch) ? 0.25 : (/[a-zA-Z0-9]/.test(ch) ? 0.45 : 1.0));
+      }
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
+  [].slice.call(el.childNodes).forEach(walk);
+  var cum = [], acc = 0;
+  for (var k = 0; k < weights.length; k++) {
+    acc += weights[k];
+    cum.push(acc);
+  }
+  el.__kUnits = units;
+  el.__kCum = cum;
+  el.__kTotalW = acc || 1;
+  el.classList.add('k-line');
+}
+
+function lineSweepDur(sec, idx, el) {
+  var times = sec.__syncTimes || [];
+  var t0 = times[idx];
+  var t1 = (idx + 1 < times.length) ? times[idx + 1] : null;
+  var totalW = (el && el.__kTotalW) ? el.__kTotalW : 12;
+  var estMax = Math.max(1.5, totalW * 0.27 + 0.45);
+  if (t1 === null) return estMax;
+  var gap = Math.max(0.35, t1 - t0);
+  return (gap <= estMax * 1.38) ? (gap * 0.94) : Math.min(gap * 0.90, estMax);
+}
+
+function paintKaraoke(sec, idx, curT) {
+  if (!syncKaraoke || idx < 0 || !sec.__syncLines) return;
+  var el = sec.__syncLines[idx];
+  if (!el || !el.__kUnits) return;
+  var t0 = sec.__syncTimes[idx];
+  var dur = lineSweepDur(sec, idx, el);
+  var p = Math.max(0, Math.min(1, (curT + 0.06 - t0) / dur));
+  el.style.setProperty('--kp', (p * 100).toFixed(2) + '%');
+  var units = el.__kUnits, cum = el.__kCum, targetW = p * el.__kTotalW;
+  for (var i = 0; i < units.length; i++) {
+    var u = units[i];
+    var prevW = i > 0 ? cum[i - 1] : 0;
+    var curW = cum[i];
+    if (targetW >= curW) {
+      if (!u.classList.contains('k-lit')) u.classList.add('k-lit');
+      if (u.classList.contains('k-cur')) { u.classList.remove('k-cur'); u.style.removeProperty('--up'); }
+    } else if (targetW > prevW) {
+      if (u.classList.contains('k-lit')) u.classList.remove('k-lit');
+      if (!u.classList.contains('k-cur')) u.classList.add('k-cur');
+      var frac = Math.max(0, Math.min(100, ((targetW - prevW) / Math.max(0.01, curW - prevW)) * 100));
+      u.style.setProperty('--up', frac.toFixed(1) + '%');
+    } else {
+      if (u.classList.contains('k-lit')) u.classList.remove('k-lit');
+      if (u.classList.contains('k-cur')) { u.classList.remove('k-cur'); u.style.removeProperty('--up'); }
+    }
+  }
+}
+
 function clearSyncHighlight(vid) {
   var sec = document.querySelector('section.song[data-sync-vid="' + vid + '"]');
   if (!sec) return;
-  sec.querySelectorAll('.sync-line.sync-now').forEach(function (el) { el.classList.remove('sync-now'); });
+  sec.classList.remove('k-playing');
+  sec.querySelectorAll('.sync-line.sync-past').forEach(function (el) { el.classList.remove('sync-past'); });
+  sec.querySelectorAll('.sync-line.sync-now, .sync-line.k-line').forEach(function (el) {
+    unprepKaraokeLine(el);
+    el.classList.remove('sync-now');
+  });
+  sec.__syncIdx = -1;
 }
 
 function setActiveLyric(sec, t, allowScroll) {
@@ -602,46 +801,105 @@ function setActiveLyric(sec, t, allowScroll) {
     if (lead >= times[i]) idx = i;
     else break;
   }
-  if (idx === sec.__syncIdx) return idx;
-  if (sec.__syncIdx >= 0 && lines[sec.__syncIdx]) lines[sec.__syncIdx].classList.remove('sync-now');
-  sec.__syncIdx = idx;
-  if (idx >= 0 && lines[idx]) {
-    var el = lines[idx];
-    el.classList.add('sync-now');
-    if (allowScroll && syncFollow && el.offsetParent !== null && (Date.now() - lastUserScrollAt > 3000)) {
-      var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
-      var targetY = el.getBoundingClientRect().top + window.scrollY - Math.max(topOff + 36, Math.round(window.innerHeight * 0.38));
-      autoScrollingMain = true;
-      window.scrollTo({top: Math.max(0, targetY), behavior: 'smooth'});
-      setTimeout(function () { autoScrollingMain = false; }, 550);
+  var prevIdx = sec.__syncIdx;
+  if (idx !== prevIdx) {
+    if (prevIdx >= 0 && lines[prevIdx]) {
+      unprepKaraokeLine(lines[prevIdx]);
+      lines[prevIdx].classList.remove('sync-now');
+    }
+    sec.__syncIdx = idx;
+    if (syncKaraoke && !document.body.classList.contains('tap-mode')) {
+      sec.classList.toggle('k-playing', idx >= 0);
+      for (var j = 0; j < lines.length; j++) {
+        lines[j].classList.toggle('sync-past', idx >= 0 && j < idx);
+      }
+    }
+    if (idx >= 0 && lines[idx]) {
+      var el = lines[idx];
+      el.classList.add('sync-now');
+      if (syncKaraoke && !document.body.classList.contains('tap-mode')) {
+        prepKaraokeLine(el);
+      }
+      if (allowScroll && syncFollow && el.offsetParent !== null && (Date.now() - lastUserScrollAt > 3000)) {
+        var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
+        var targetY = el.getBoundingClientRect().top + window.scrollY - Math.max(topOff + 36, Math.round(window.innerHeight * 0.38));
+        autoScrollingMain = true;
+        window.scrollTo({top: Math.max(0, targetY), behavior: 'smooth'});
+        setTimeout(function () { autoScrollingMain = false; }, 550);
+      }
     }
   }
+  if (idx >= 0 && syncKaraoke && !document.body.classList.contains('tap-mode')) {
+    paintKaraoke(sec, idx, t);
+  }
   return idx;
+}
+
+function getSmoothSyncTime(rec) {
+  var ytT = rec.player.getCurrentTime();
+  var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  var S = (window.YT && window.YT.PlayerState) || {PLAYING: 1};
+  var st = (typeof rec.player.getPlayerState === 'function') ? rec.player.getPlayerState() : S.PLAYING;
+  if (st !== S.PLAYING) {
+    rec.clockYt = ytT;
+    rec.clockPerf = now;
+    return ytT;
+  }
+  var rate = (typeof rec.player.getPlaybackRate === 'function' ? rec.player.getPlaybackRate() : 1) || 1;
+  var est = (rec.clockPerf != null) ? (rec.clockYt + ((now - rec.clockPerf) / 1000) * rec.clockRate) : ytT;
+  if (rec.clockPerf == null || ytT !== rec.clockYt || Math.abs(ytT - est) > 0.35) {
+    rec.clockYt = ytT;
+    rec.clockPerf = now;
+    rec.clockRate = rate;
+    return ytT;
+  }
+  return Math.min(ytT + 0.45, est);
 }
 
 function tickSync() {
   if (!activeSyncVid) return;
   var rec = ytPlayers[activeSyncVid];
   if (!rec || !rec.ready || !rec.player || typeof rec.player.getCurrentTime !== 'function') return;
-  var t = rec.player.getCurrentTime();
+  var rawT = rec.player.getCurrentTime();
   if (rec.seekGuardUntil) {
-    if (Date.now() < rec.seekGuardUntil && Math.abs(t - rec.seekTarget) > 1.5) return;
+    if (Date.now() < rec.seekGuardUntil && Math.abs(rawT - rec.seekTarget) > 1.5) return;
     rec.seekGuardUntil = 0;
+    rec.clockPerf = null;
   }
+  var t = syncKaraoke ? getSmoothSyncTime(rec) : rawT;
   var sec = document.querySelector('section.song[data-sync-vid="' + activeSyncVid + '"]');
   if (!sec) return;
   var idx = setActiveLyric(sec, t, true);
-  setSyncStatus(activeSyncVid, (idx < 0 ? '▶ 前奏中 · ' : '▶ 同步中 · ') + fmtSec(t), true);
+  var secInt = Math.floor(t);
+  if (rec.__lastStatusSec !== secInt || rec.__lastStatusIdx !== (idx < 0 ? -1 : 1)) {
+    rec.__lastStatusSec = secInt;
+    rec.__lastStatusIdx = idx < 0 ? -1 : 1;
+    setSyncStatus(activeSyncVid, (idx < 0 ? '▶ 前奏中 · ' : '▶ 同步中 · ') + fmtSec(t), true);
+  }
 }
 
 function stopSyncTimer() {
   if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+  if (syncRaf) { cancelAnimationFrame(syncRaf); syncRaf = null; }
 }
 
 function startSyncTimer() {
   stopSyncTimer();
+  if (activeSyncVid && ytPlayers[activeSyncVid]) {
+    ytPlayers[activeSyncVid].clockPerf = null;
+    ytPlayers[activeSyncVid].__lastStatusSec = -1;
+  }
   tickSync();
-  syncTimer = setInterval(tickSync, 150);
+  if (syncKaraoke && typeof requestAnimationFrame === 'function') {
+    var loop = function () {
+      if (!activeSyncVid) { syncRaf = null; return; }
+      tickSync();
+      syncRaf = requestAnimationFrame(loop);
+    };
+    syncRaf = requestAnimationFrame(loop);
+  } else {
+    syncTimer = setInterval(tickSync, 150);
+  }
 }
 
 function updateYTDock() {

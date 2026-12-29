@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美 (AIMI) 巡演歌單整理｜NEW WORLD・STAR RISING 8 場歌單｜愛美應援整理">
 <meta name="twitter:description" content="整理近期部分愛美（AIMI）個人巡演歌單：AIMI ASIA TOUR 2026 &quot;STAR RISING&quot;（首爾、香港、台北 3 場）與 AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;（神奈川、大阪、愛知、台北 4 場），含已收錄曲目的應援 Call本直達連結。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"愛美 (AIMI) 巡演歌單整理｜NEW WORLD・STAR RISING 8 場歌單｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/setlists/","inLanguage":"zh-Hant","description":"整理近期部分愛美（AIMI）個人巡演歌單：AIMI ASIA TOUR 2026 \"STAR RISING\"（首爾、香港、台北 3 場）與 AIMI LIVE TOUR 2025 \"NEW WORLD\"（神奈川、大阪、愛知、台北 4 場），含已收錄曲目的應援 Call本直達連結。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-27T03:57:16+08:00","about":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"巡演歌單整理","item":"https://s1030609.github.io/AIMI_Call_Guide/setlists/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"愛美 (AIMI) 巡演歌單整理｜NEW WORLD・STAR RISING 8 場歌單｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/setlists/","inLanguage":"zh-Hant","description":"整理近期部分愛美（AIMI）個人巡演歌單：AIMI ASIA TOUR 2026 \"STAR RISING\"（首爾、香港、台北 3 場）與 AIMI LIVE TOUR 2025 \"NEW WORLD\"（神奈川、大阪、愛知、台北 4 場），含已收錄曲目的應援 Call本直達連結。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-29T22:32:37+08:00","about":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"巡演歌單整理","item":"https://s1030609.github.io/AIMI_Call_Guide/setlists/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -309,18 +309,73 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
 .sync-btn.on { background:var(--accent-bg); color:var(--accent-fg); border-color:var(--accent); font-weight:600; }
 .lyrics .sync-line { position:relative; padding:2px 44px 2px 8px; margin-left:-11px;
   border-left:3px solid transparent; border-radius:6px; cursor:pointer;
-  transition:background .16s ease, border-color .16s ease; }
+  transition:background .16s ease, border-color .16s ease, opacity .2s ease; }
 .lyrics .sync-line::after { content:attr(data-ts); position:absolute; right:8px; top:50%;
   transform:translateY(-50%); font-family:var(--font-sans); font-size:.7em; line-height:1;
   font-variant-numeric:tabular-nums; color:var(--muted); opacity:0; pointer-events:none;
   transition:opacity .15s ease; }
-.lyrics .sync-line:hover { background:rgba(155,77,202,.08); }
+.lyrics .sync-line:hover { background:rgba(155,77,202,.08); opacity:1 !important; }
 [data-theme="dark"] .lyrics .sync-line:hover { background:rgba(200,155,240,.08); }
 .lyrics .sync-line:hover::after { opacity:.85; }
 .lyrics .sync-line.sync-now { border-left-color:var(--accent);
   background:rgba(155,77,202,.13); }
 [data-theme="dark"] .lyrics .sync-line.sync-now { background:rgba(200,155,240,.16); }
 .lyrics .sync-line.sync-now::after { color:var(--accent); font-weight:700; opacity:1; }
+
+/* 60fps Karaoke sweep mode (preserves Call highlight colors & works across wrapped mobile lines) */
+:root { --k-lit:#7b2cbf; --k-dim:rgba(36,36,44,.42); }
+[data-theme="dark"] { --k-lit:#f472b6; --k-dim:rgba(232,232,240,.40); }
+section.song.k-playing .lyrics .sync-line:not(.sync-now) { opacity:.68; }
+section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
+.lyrics .sync-line.sync-now.k-line {
+  padding-right:76px; padding-bottom:5px;
+  background:rgba(155,77,202,.11);
+  box-shadow:inset 0 0 0 1px rgba(155,77,202,.24);
+}
+[data-theme="dark"] .lyrics .sync-line.sync-now.k-line {
+  background:rgba(200,155,240,.13);
+  box-shadow:inset 0 0 0 1px rgba(200,155,240,.28);
+}
+.lyrics .sync-line.sync-now.k-line::before {
+  content:""; position:absolute; left:0; right:0; bottom:0; height:2px;
+  border-radius:0 0 6px 6px; pointer-events:none;
+  background:linear-gradient(90deg, var(--k-lit) 0 var(--kp, 0%), transparent var(--kp, 0%) 100%);
+}
+.lyrics .sync-line.sync-now.k-line::after {
+  content:"NOW " attr(data-ts); right:6px;
+  background:var(--accent); color:#fff;
+  padding:2px 6px; border-radius:999px; font-size:.66em; font-weight:700;
+  letter-spacing:.03em; opacity:1;
+}
+[data-theme="dark"] .lyrics .sync-line.sync-now.k-line::after { color:#160c24; }
+.lyrics .k-line .k-u { opacity:.40; transition:opacity .06s linear; }
+.lyrics .k-line .k-u.k-lit { opacity:1; color:var(--k-lit); font-weight:600; }
+.lyrics .k-line span.k-u.k-cur {
+  opacity:1; font-weight:600;
+  background:linear-gradient(90deg, var(--k-lit) 0 var(--up, 50%), var(--k-dim) var(--up, 50%) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.lyrics .k-line ruby.k-u.k-cur { opacity:1; color:var(--k-lit); font-weight:600; }
+.lyrics .k-line ruby.k-u rt { color:var(--muted); }
+.lyrics .k-line ruby.k-u.k-lit rt, .lyrics .k-line ruby.k-u.k-cur rt { color:var(--k-lit); opacity:.95; }
+/* Preserve yellow/blue/pink Call colors while still sweeping cleanly */
+.lyrics .k-line .hl-clap .k-u, .lyrics .k-line .hl-sing .k-u,
+.lyrics .k-line .hl-dance .k-u, .lyrics .k-line .c-blue .k-u { opacity:.46; }
+.lyrics .k-line .hl-clap .k-u.k-lit, .lyrics .k-line .hl-clap .k-u.k-cur,
+.lyrics .k-line .hl-sing .k-u.k-lit, .lyrics .k-line .hl-sing .k-u.k-cur,
+.lyrics .k-line .hl-dance .k-u.k-lit, .lyrics .k-line .hl-dance .k-u.k-cur,
+.lyrics .k-line .c-blue .k-u.k-lit, .lyrics .k-line .c-blue .k-u.k-cur {
+  opacity:1; background:none; -webkit-background-clip:border-box; background-clip:border-box;
+  color:inherit; font-weight:700; text-shadow:0 0 9px currentColor;
+}
+.lyrics .k-line .hl-clap ruby.k-u.k-lit rt, .lyrics .k-line .hl-sing ruby.k-u.k-lit rt,
+.lyrics .k-line .hl-dance ruby.k-u.k-lit rt, .lyrics .k-line .c-blue ruby.k-u.k-lit rt {
+  color:inherit; opacity:1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lyrics .k-line .k-u { opacity:1 !important; background:none !important; color:inherit !important; }
+  .lyrics .sync-line.sync-now.k-line::before { display:none; }
+}
 .yt-jump { display:inline-block; font-family:var(--font-sans); font-size:.82em;
   padding:1px 8px; margin-left:6px; border-radius:5px; border:1px solid var(--accent);
   background:var(--card); color:var(--accent); cursor:pointer; vertical-align:1px; }
@@ -445,7 +500,8 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
   .topbar, .sidebar, .overlay, .song-nav, .yt-grid, .yt-jump, .yt-inline, .site-stats, .sync-bar, .yt-undock, .crumb, .site-pill-link, .sl-all-link, .badge-link, .song-tours, .tap-bar { display:none !important; }
   .lyrics .sync-line { padding:0 !important; margin-left:0 !important; border-left:0 !important; background:transparent !important; }
-  .lyrics .sync-line::after { display:none !important; }
+  .lyrics .sync-line::after, .lyrics .sync-line.sync-now.k-line::before { display:none !important; }
+  .lyrics .k-line .k-u { opacity:1 !important; color:inherit !important; background:none !important; }
   .print-legend { display:flex !important; }
   .main { margin:0; padding:0; }
   .wrap { max-width:none; padding:0; }
@@ -492,7 +548,7 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
     
     <nav class="crumb" aria-label="麵包屑導覽"><a href="../">首頁（全曲一頁版）</a><span>›</span><span>巡演歌單整理</span></nav><h1>愛美 (AIMI) 巡演歌單整理</h1>
     <div class="print-legend"><span class="chip hl-clap">👏 黃色：拍手</span><span class="chip hl-sing">🗣️ 藍色：合唱</span><span class="chip hl-dance">💃 粉色：舞蹈／甩毛巾</span><span class="chip hl-dance c-blue">粉底＋藍字：舞蹈＆合唱</span></div>
-    <p>此處僅整理近期部分愛美（AIMI）個人巡演場次歌單，尚未涵蓋所有過往演出，僅供參考；標有色點與箭頭的曲目可點擊前往該曲應援整理頁。</p><div class="site-meta"><span class="site-updated">🕒 最後更新 <b>2026/12/27 03:57</b> (UTC+8)</span><span class="site-updated">🎤 目前收錄 <b>2</b> 場巡迴 · <b>8</b> 場歌單</span><a class="site-pill-link" href="../">🎵 回到全曲一頁式 Call本</a></div><div class="sl-jumps"><a class="tour-chip" href="#sl-star-rising-2026-seoul">2026/11/07 首爾場</a><a class="tour-chip" href="#sl-star-rising-2026-hk">2026/11/15 香港場</a><a class="tour-chip" href="#sl-star-rising-2026-taipei">2026/12/05 台北場</a><a class="tour-chip" href="#sl-star-rising-2026-tokyo">2026/12/25 東京場</a><a class="tour-chip" href="#sl-new-world-2025-kanagawa">2025/11/01 神奈川場</a><a class="tour-chip" href="#sl-new-world-2025-osaka">2025/11/03 大阪場</a><a class="tour-chip" href="#sl-new-world-2025-aichi">2025/11/29 愛知場</a><a class="tour-chip" href="#sl-new-world-2026-taipei">2026/04/25 台北場</a></div><section class="sl-overview"><h2>近期場次總覽</h2><div class="sl-table-wrap"><table class="sl-table"><thead><tr><th>巡迴名稱</th><th>日期</th><th>場次</th><th>場地</th><th>曲數（含應援）</th></tr></thead><tbody><tr><td><span class="sl-tour-tag" title="AIMI ASIA TOUR 2026 &quot;STAR RISING&quot;">STAR RISING</span></td><td>2026/11/07（六）</td><td><a href="#sl-star-rising-2026-seoul"><b>首爾場</b></a></td><td>GABIN ART HALL</td><td class="sl-num">19（10）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI ASIA TOUR 2026 &quot;STAR RISING&quot;">STAR RISING</span></td><td>2026/11/15（日）</td><td><a href="#sl-star-rising-2026-hk"><b>香港場</b></a></td><td>TIDES</td><td class="sl-num">19（10）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI ASIA TOUR 2026 &quot;STAR RISING&quot;">STAR RISING</span></td><td>2026/12/05（六）</td><td><a href="#sl-star-rising-2026-taipei"><b>台北場</b></a></td><td>MOONDOG</td><td class="sl-num">19（10）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI ASIA TOUR 2026 &quot;STAR RISING&quot;">STAR RISING</span></td><td>2026/12/25（五）</td><td><a href="#sl-star-rising-2026-tokyo"><b>東京場</b></a></td><td>ルネこだいら 大ホール</td><td class="sl-num">19（11）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;">NEW WORLD</span></td><td>2025/11/01（六）</td><td><a href="#sl-new-world-2025-kanagawa"><b>神奈川場</b></a></td><td>YOKOHAMA Bay Hall</td><td class="sl-num">16（8）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;">NEW WORLD</span></td><td>2025/11/03（一）</td><td><a href="#sl-new-world-2025-osaka"><b>大阪場</b></a></td><td>なんばHatch</td><td class="sl-num">16（8）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;">NEW WORLD</span></td><td>2025/11/29（六）</td><td><a href="#sl-new-world-2025-aichi"><b>愛知場</b></a></td><td>ダイアモンドホール</td><td class="sl-num">16（8）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;">NEW WORLD</span></td><td>2026/04/25（六）</td><td><a href="#sl-new-world-2026-taipei"><b>台北場</b></a></td><td>MOONDOG</td><td class="sl-num">16（8）</td></tr></tbody></table></div></section>
+    <p>此處僅整理近期部分愛美（AIMI）個人巡演場次歌單，尚未涵蓋所有過往演出，僅供參考；標有色點與箭頭的曲目可點擊前往該曲應援整理頁。</p><div class="site-meta"><span class="site-updated">🕒 最後更新 <b>2026/12/29 22:32</b> (UTC+8)</span><span class="site-updated">🎤 目前收錄 <b>2</b> 場巡迴 · <b>8</b> 場歌單</span><a class="site-pill-link" href="../">🎵 回到全曲一頁式 Call本</a></div><div class="sl-jumps"><a class="tour-chip" href="#sl-star-rising-2026-seoul">2026/11/07 首爾場</a><a class="tour-chip" href="#sl-star-rising-2026-hk">2026/11/15 香港場</a><a class="tour-chip" href="#sl-star-rising-2026-taipei">2026/12/05 台北場</a><a class="tour-chip" href="#sl-star-rising-2026-tokyo">2026/12/25 東京場</a><a class="tour-chip" href="#sl-new-world-2025-kanagawa">2025/11/01 神奈川場</a><a class="tour-chip" href="#sl-new-world-2025-osaka">2025/11/03 大阪場</a><a class="tour-chip" href="#sl-new-world-2025-aichi">2025/11/29 愛知場</a><a class="tour-chip" href="#sl-new-world-2026-taipei">2026/04/25 台北場</a></div><section class="sl-overview"><h2>近期場次總覽</h2><div class="sl-table-wrap"><table class="sl-table"><thead><tr><th>巡迴名稱</th><th>日期</th><th>場次</th><th>場地</th><th>曲數（含應援）</th></tr></thead><tbody><tr><td><span class="sl-tour-tag" title="AIMI ASIA TOUR 2026 &quot;STAR RISING&quot;">STAR RISING</span></td><td>2026/11/07（六）</td><td><a href="#sl-star-rising-2026-seoul"><b>首爾場</b></a></td><td>GABIN ART HALL</td><td class="sl-num">19（10）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI ASIA TOUR 2026 &quot;STAR RISING&quot;">STAR RISING</span></td><td>2026/11/15（日）</td><td><a href="#sl-star-rising-2026-hk"><b>香港場</b></a></td><td>TIDES</td><td class="sl-num">19（10）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI ASIA TOUR 2026 &quot;STAR RISING&quot;">STAR RISING</span></td><td>2026/12/05（六）</td><td><a href="#sl-star-rising-2026-taipei"><b>台北場</b></a></td><td>MOONDOG</td><td class="sl-num">19（10）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI ASIA TOUR 2026 &quot;STAR RISING&quot;">STAR RISING</span></td><td>2026/12/25（五）</td><td><a href="#sl-star-rising-2026-tokyo"><b>東京場</b></a></td><td>ルネこだいら 大ホール</td><td class="sl-num">19（11）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;">NEW WORLD</span></td><td>2025/11/01（六）</td><td><a href="#sl-new-world-2025-kanagawa"><b>神奈川場</b></a></td><td>YOKOHAMA Bay Hall</td><td class="sl-num">16（8）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;">NEW WORLD</span></td><td>2025/11/03（一）</td><td><a href="#sl-new-world-2025-osaka"><b>大阪場</b></a></td><td>なんばHatch</td><td class="sl-num">16（8）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;">NEW WORLD</span></td><td>2025/11/29（六）</td><td><a href="#sl-new-world-2025-aichi"><b>愛知場</b></a></td><td>ダイアモンドホール</td><td class="sl-num">16（8）</td></tr><tr><td><span class="sl-tour-tag" title="AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;">NEW WORLD</span></td><td>2026/04/25（六）</td><td><a href="#sl-new-world-2026-taipei"><b>台北場</b></a></td><td>MOONDOG</td><td class="sl-num">16（8）</td></tr></tbody></table></div></section>
     <section class="sl-tour-sec"><h2>AIMI ASIA TOUR 2026 &quot;STAR RISING&quot;</h2><div class="sl-cards"><article class="sl-card" id="sl-star-rising-2026-seoul"><header class="sl-card-hd"><h3>2026/11/07 首爾場</h3><div class="sl-card-meta">2026/11/07（六） · GABIN ART HALL · 共 19 首（10 首含應援整理）</div></header><ol class="sl-list"><li class="sl-row sl-row-link"><a href="../songs/dramatic-touhikou/"><span class="sl-code">01</span><span class="sl-name"><b>ドラマチック逃避行</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cest-la-vie-drive/"><span class="sl-code">02</span><span class="sl-name"><b>C&#x27;est la vie drive</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/restarting/"><span class="sl-code">03</span><span class="sl-name"><b>ReSTARTING!!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">04</span><span class="sl-name">エスケープ</span></li><li class="sl-row sl-row-unnum"><span class="sl-code"></span><span class="sl-name">Twinkle Starry Night (樂團演奏)</span></li><li class="sl-row"><span class="sl-code">05</span><span class="sl-name">カザニア</span></li><li class="sl-row sl-row-link"><a href="../songs/ryusei-rendezvous/"><span class="sl-code">06</span><span class="sl-name"><b>流星ランデブー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">07</span><span class="sl-name">スターリア</span></li><li class="sl-row sl-row-link"><a href="../songs/whats-up-fire/"><span class="sl-code">08</span><span class="sl-name"><b>What&#x27;s up FIRE!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">09</span><span class="sl-name">We&#x27;re the stars</span></li><li class="sl-row"><span class="sl-code">10</span><span class="sl-name">ステラメロウディ</span></li><li class="sl-row sl-row-link"><a href="../songs/stars/"><span class="sl-code">11</span><span class="sl-name"><b>STARS</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/help/"><span class="sl-code">12</span><span class="sl-name"><b>HELP</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">13</span><span class="sl-name">NEO ELDOLADO</span></li><li class="sl-row sl-row-link"><a href="../songs/meritocracy/"><span class="sl-code">14</span><span class="sl-name"><b>メリトクラシー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">15</span><span class="sl-name">AthisCode</span></li><li class="sl-row sl-row-link"><a href="../songs/aim-star/"><span class="sl-code">16</span><span class="sl-name"><b>AIM STAR</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="en-div" role="separator"><span>ENCORE</span></li><li class="sl-row"><span class="sl-code en-num">EN1</span><span class="sl-name">LIVE for LIFE 〜狼たちの夜〜</span></li><li class="sl-row"><span class="sl-code en-num">EN2</span><span class="sl-name">星になれたら</span></li><li class="sl-row sl-row-link"><a href="../songs/aisekai/"><span class="sl-code en-num">EN3</span><span class="sl-name"><b>愛世界</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li></ol></article><article class="sl-card" id="sl-star-rising-2026-hk"><header class="sl-card-hd"><h3>2026/11/15 香港場</h3><div class="sl-card-meta">2026/11/15（日） · TIDES · 共 19 首（10 首含應援整理）</div></header><ol class="sl-list"><li class="sl-row sl-row-link"><a href="../songs/dramatic-touhikou/"><span class="sl-code">01</span><span class="sl-name"><b>ドラマチック逃避行</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cest-la-vie-drive/"><span class="sl-code">02</span><span class="sl-name"><b>C&#x27;est la vie drive</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/restarting/"><span class="sl-code">03</span><span class="sl-name"><b>ReSTARTING!!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">04</span><span class="sl-name">エスケープ</span></li><li class="sl-row sl-row-unnum"><span class="sl-code"></span><span class="sl-name">Twinkle Starry Night (樂團演奏)</span></li><li class="sl-row"><span class="sl-code">05</span><span class="sl-name">カザニア</span></li><li class="sl-row sl-row-link"><a href="../songs/ryusei-rendezvous/"><span class="sl-code">06</span><span class="sl-name"><b>流星ランデブー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">07</span><span class="sl-name">スターリア</span></li><li class="sl-row sl-row-link"><a href="../songs/whats-up-fire/"><span class="sl-code">08</span><span class="sl-name"><b>What&#x27;s up FIRE!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">09</span><span class="sl-name">We&#x27;re the stars</span></li><li class="sl-row"><span class="sl-code">10</span><span class="sl-name">ステラメロウディ</span></li><li class="sl-row sl-row-link"><a href="../songs/stars/"><span class="sl-code">11</span><span class="sl-name"><b>STARS</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/help/"><span class="sl-code">12</span><span class="sl-name"><b>HELP</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">13</span><span class="sl-name">NEO ELDOLADO</span></li><li class="sl-row sl-row-link"><a href="../songs/meritocracy/"><span class="sl-code">14</span><span class="sl-name"><b>メリトクラシー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">15</span><span class="sl-name">AthisCode</span></li><li class="sl-row sl-row-link"><a href="../songs/aim-star/"><span class="sl-code">16</span><span class="sl-name"><b>AIM STAR</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="en-div" role="separator"><span>ENCORE</span></li><li class="sl-row"><span class="sl-code en-num">EN1</span><span class="sl-name">Link</span></li><li class="sl-row"><span class="sl-code en-num">EN2</span><span class="sl-name">星になれたら</span></li><li class="sl-row sl-row-link"><a href="../songs/aisekai/"><span class="sl-code en-num">EN3</span><span class="sl-name"><b>愛世界</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li></ol></article><article class="sl-card" id="sl-star-rising-2026-taipei"><header class="sl-card-hd"><h3>2026/12/05 台北場</h3><div class="sl-card-meta">2026/12/05（六） · MOONDOG · 共 19 首（10 首含應援整理）</div></header><ol class="sl-list"><li class="sl-row sl-row-link"><a href="../songs/dramatic-touhikou/"><span class="sl-code">01</span><span class="sl-name"><b>ドラマチック逃避行</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cest-la-vie-drive/"><span class="sl-code">02</span><span class="sl-name"><b>C&#x27;est la vie drive</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/restarting/"><span class="sl-code">03</span><span class="sl-name"><b>ReSTARTING!!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">04</span><span class="sl-name">エスケープ</span></li><li class="sl-row sl-row-unnum"><span class="sl-code"></span><span class="sl-name">Twinkle Starry Night (樂團演奏)</span></li><li class="sl-row"><span class="sl-code">05</span><span class="sl-name">カザニア</span></li><li class="sl-row sl-row-link"><a href="../songs/ryusei-rendezvous/"><span class="sl-code">06</span><span class="sl-name"><b>流星ランデブー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">07</span><span class="sl-name">スターリア</span></li><li class="sl-row sl-row-link"><a href="../songs/whats-up-fire/"><span class="sl-code">08</span><span class="sl-name"><b>What&#x27;s up FIRE!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">09</span><span class="sl-name">We&#x27;re the stars</span></li><li class="sl-row"><span class="sl-code">10</span><span class="sl-name">ステラメロウディ</span></li><li class="sl-row sl-row-link"><a href="../songs/stars/"><span class="sl-code">11</span><span class="sl-name"><b>STARS</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/help/"><span class="sl-code">12</span><span class="sl-name"><b>HELP</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">13</span><span class="sl-name">NEO ELDOLADO</span></li><li class="sl-row sl-row-link"><a href="../songs/meritocracy/"><span class="sl-code">14</span><span class="sl-name"><b>メリトクラシー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">15</span><span class="sl-name">AthisCode</span></li><li class="sl-row sl-row-link"><a href="../songs/aim-star/"><span class="sl-code">16</span><span class="sl-name"><b>AIM STAR</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="en-div" role="separator"><span>ENCORE</span></li><li class="sl-row"><span class="sl-code en-num">EN1</span><span class="sl-name">LIVE for LIFE 〜狼たちの夜〜</span></li><li class="sl-row"><span class="sl-code en-num">EN2</span><span class="sl-name">星になれたら</span></li><li class="sl-row sl-row-link"><a href="../songs/aisekai/"><span class="sl-code en-num">EN3</span><span class="sl-name"><b>愛世界</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li></ol></article><article class="sl-card" id="sl-star-rising-2026-tokyo"><header class="sl-card-hd"><h3>2026/12/25 東京場</h3><div class="sl-card-meta">2026/12/25（五） · ルネこだいら 大ホール · 共 19 首（11 首含應援整理）</div></header><ol class="sl-list"><li class="sl-row sl-row-link"><a href="../songs/dramatic-touhikou/"><span class="sl-code">01</span><span class="sl-name"><b>ドラマチック逃避行</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cest-la-vie-drive/"><span class="sl-code">02</span><span class="sl-name"><b>C&#x27;est la vie drive</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/restarting/"><span class="sl-code">03</span><span class="sl-name"><b>ReSTARTING!!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">04</span><span class="sl-name">エスケープ</span></li><li class="sl-row sl-row-unnum"><span class="sl-code"></span><span class="sl-name">Twinkle Starry Night (樂團演奏)</span></li><li class="sl-row"><span class="sl-code">05</span><span class="sl-name">カザニア</span></li><li class="sl-row sl-row-link"><a href="../songs/ryusei-rendezvous/"><span class="sl-code">06</span><span class="sl-name"><b>流星ランデブー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">07</span><span class="sl-name">スターリア</span></li><li class="sl-row sl-row-link"><a href="../songs/whats-up-fire/"><span class="sl-code">08</span><span class="sl-name"><b>What&#x27;s up FIRE!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">09</span><span class="sl-name">We&#x27;re the stars</span></li><li class="sl-row"><span class="sl-code">10</span><span class="sl-name">ステラメロウディ</span></li><li class="sl-row sl-row-link"><a href="../songs/stars/"><span class="sl-code">11</span><span class="sl-name"><b>STARS</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/help/"><span class="sl-code">12</span><span class="sl-name"><b>HELP</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">13</span><span class="sl-name">NEO ELDOLADO</span></li><li class="sl-row sl-row-link"><a href="../songs/meritocracy/"><span class="sl-code">14</span><span class="sl-name"><b>メリトクラシー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">15</span><span class="sl-name">AthisCode</span></li><li class="sl-row sl-row-link"><a href="../songs/aim-star/"><span class="sl-code">16</span><span class="sl-name"><b>AIM STAR</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="en-div" role="separator"><span>ENCORE</span></li><li class="sl-row sl-row-link"><a href="../songs/cancel-sasete-jinsei/"><span class="sl-code en-num">EN1</span><span class="sl-name"><b>キャンセルさせて人生</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code en-num">EN2</span><span class="sl-name">星になれたら</span></li><li class="sl-row sl-row-link"><a href="../songs/aisekai/"><span class="sl-code en-num">EN3</span><span class="sl-name"><b>愛世界</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li></ol></article></div></section>
 <section class="sl-tour-sec"><h2>AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;</h2><div class="sl-cards"><article class="sl-card" id="sl-new-world-2025-kanagawa"><header class="sl-card-hd"><h3>2025/11/01 神奈川場</h3><div class="sl-card-meta">2025/11/01（六） · YOKOHAMA Bay Hall · 共 16 首（8 首含應援整理）</div></header><ol class="sl-list"><li class="sl-row"><span class="sl-code">01</span><span class="sl-name">NEO ELDOLADO</span></li><li class="sl-row"><span class="sl-code">02</span><span class="sl-name">Noise in me</span></li><li class="sl-row"><span class="sl-code">03</span><span class="sl-name">AthisCode</span></li><li class="sl-row sl-row-link"><a href="../songs/magical-destroyer/"><span class="sl-code">04</span><span class="sl-name"><b>MAGICAL DESTROYER</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cancel-sasete-jinsei/"><span class="sl-code">05</span><span class="sl-name"><b>キャンセルさせて人生</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cest-la-vie-drive/"><span class="sl-code">06</span><span class="sl-name"><b>C&#x27;est la vie drive</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">07</span><span class="sl-name">LIGHTS</span></li><li class="sl-row sl-row-link"><a href="../songs/whats-up-fire/"><span class="sl-code">08</span><span class="sl-name"><b>What&#x27;s up FIRE!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/stars/"><span class="sl-code">09</span><span class="sl-name"><b>STARS</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/the-sensation/"><span class="sl-code">10</span><span class="sl-name"><b>ザ・センセーション</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/help/"><span class="sl-code">11</span><span class="sl-name"><b>HELP</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">12</span><span class="sl-name">will</span></li><li class="sl-row"><span class="sl-code">13</span><span class="sl-name">ドレス</span></li><li class="sl-row"><span class="sl-code">14</span><span class="sl-name">CROWNED</span></li><li class="en-div" role="separator"><span>ENCORE</span></li><li class="sl-row"><span class="sl-code en-num">EN1</span><span class="sl-name">不完全ドリーマー</span></li><li class="sl-row sl-row-link"><a href="../songs/meritocracy/"><span class="sl-code en-num">EN2</span><span class="sl-name"><b>メリトクラシー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li></ol></article><article class="sl-card" id="sl-new-world-2025-osaka"><header class="sl-card-hd"><h3>2025/11/03 大阪場</h3><div class="sl-card-meta">2025/11/03（一） · なんばHatch · 共 16 首（8 首含應援整理）</div></header><ol class="sl-list"><li class="sl-row"><span class="sl-code">01</span><span class="sl-name">NEO ELDOLADO</span></li><li class="sl-row"><span class="sl-code">02</span><span class="sl-name">Noise in me</span></li><li class="sl-row"><span class="sl-code">03</span><span class="sl-name">AthisCode</span></li><li class="sl-row sl-row-link"><a href="../songs/magical-destroyer/"><span class="sl-code">04</span><span class="sl-name"><b>MAGICAL DESTROYER</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cancel-sasete-jinsei/"><span class="sl-code">05</span><span class="sl-name"><b>キャンセルさせて人生</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cest-la-vie-drive/"><span class="sl-code">06</span><span class="sl-name"><b>C&#x27;est la vie drive</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">07</span><span class="sl-name">LIGHTS</span></li><li class="sl-row sl-row-link"><a href="../songs/whats-up-fire/"><span class="sl-code">08</span><span class="sl-name"><b>What&#x27;s up FIRE!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/stars/"><span class="sl-code">09</span><span class="sl-name"><b>STARS</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/the-sensation/"><span class="sl-code">10</span><span class="sl-name"><b>ザ・センセーション</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/help/"><span class="sl-code">11</span><span class="sl-name"><b>HELP</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">12</span><span class="sl-name">will</span></li><li class="sl-row"><span class="sl-code">13</span><span class="sl-name">ドレス</span></li><li class="sl-row"><span class="sl-code">14</span><span class="sl-name">CROWNED</span></li><li class="en-div" role="separator"><span>ENCORE</span></li><li class="sl-row"><span class="sl-code en-num">EN1</span><span class="sl-name">不完全ドリーマー</span></li><li class="sl-row sl-row-link"><a href="../songs/meritocracy/"><span class="sl-code en-num">EN2</span><span class="sl-name"><b>メリトクラシー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li></ol></article><article class="sl-card" id="sl-new-world-2025-aichi"><header class="sl-card-hd"><h3>2025/11/29 愛知場</h3><div class="sl-card-meta">2025/11/29（六） · ダイアモンドホール · 共 16 首（8 首含應援整理）</div></header><ol class="sl-list"><li class="sl-row"><span class="sl-code">01</span><span class="sl-name">NEO ELDOLADO</span></li><li class="sl-row"><span class="sl-code">02</span><span class="sl-name">Noise in me</span></li><li class="sl-row"><span class="sl-code">03</span><span class="sl-name">AthisCode</span></li><li class="sl-row sl-row-link"><a href="../songs/magical-destroyer/"><span class="sl-code">04</span><span class="sl-name"><b>MAGICAL DESTROYER</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cancel-sasete-jinsei/"><span class="sl-code">05</span><span class="sl-name"><b>キャンセルさせて人生</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cest-la-vie-drive/"><span class="sl-code">06</span><span class="sl-name"><b>C&#x27;est la vie drive</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">07</span><span class="sl-name">LIGHTS</span></li><li class="sl-row sl-row-link"><a href="../songs/whats-up-fire/"><span class="sl-code">08</span><span class="sl-name"><b>What&#x27;s up FIRE!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/stars/"><span class="sl-code">09</span><span class="sl-name"><b>STARS</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/the-sensation/"><span class="sl-code">10</span><span class="sl-name"><b>ザ・センセーション</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/help/"><span class="sl-code">11</span><span class="sl-name"><b>HELP</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">12</span><span class="sl-name">will</span></li><li class="sl-row"><span class="sl-code">13</span><span class="sl-name">ドレス</span></li><li class="sl-row"><span class="sl-code">14</span><span class="sl-name">CROWNED</span></li><li class="en-div" role="separator"><span>ENCORE</span></li><li class="sl-row"><span class="sl-code en-num">EN1</span><span class="sl-name">MAYDAY</span></li><li class="sl-row sl-row-link"><a href="../songs/meritocracy/"><span class="sl-code en-num">EN2</span><span class="sl-name"><b>メリトクラシー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li></ol></article><article class="sl-card" id="sl-new-world-2026-taipei"><header class="sl-card-hd"><h3>2026/04/25 台北場</h3><div class="sl-card-meta">2026/04/25（六） · MOONDOG · 共 16 首（8 首含應援整理）</div></header><ol class="sl-list"><li class="sl-row"><span class="sl-code">01</span><span class="sl-name">NEO ELDOLADO</span></li><li class="sl-row"><span class="sl-code">02</span><span class="sl-name">Noise in me</span></li><li class="sl-row"><span class="sl-code">03</span><span class="sl-name">AthisCode</span></li><li class="sl-row sl-row-link"><a href="../songs/magical-destroyer/"><span class="sl-code">04</span><span class="sl-name"><b>MAGICAL DESTROYER</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cancel-sasete-jinsei/"><span class="sl-code">05</span><span class="sl-name"><b>キャンセルさせて人生</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cest-la-vie-drive/"><span class="sl-code">06</span><span class="sl-name"><b>C&#x27;est la vie drive</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">07</span><span class="sl-name">LIGHTS</span></li><li class="sl-row sl-row-link"><a href="../songs/whats-up-fire/"><span class="sl-code">08</span><span class="sl-name"><b>What&#x27;s up FIRE!</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/stars/"><span class="sl-code">09</span><span class="sl-name"><b>STARS</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/the-sensation/"><span class="sl-code">10</span><span class="sl-name"><b>ザ・センセーション</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/help/"><span class="sl-code">11</span><span class="sl-name"><b>HELP</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row"><span class="sl-code">12</span><span class="sl-name">will</span></li><li class="sl-row"><span class="sl-code">13</span><span class="sl-name">ドレス</span></li><li class="sl-row"><span class="sl-code">14</span><span class="sl-name">CROWNED</span></li><li class="en-div" role="separator"><span>ENCORE</span></li><li class="sl-row"><span class="sl-code en-num">EN1</span><span class="sl-name">MAYDAY</span></li><li class="sl-row sl-row-link"><a href="../songs/meritocracy/"><span class="sl-code en-num">EN2</span><span class="sl-name"><b>メリトクラシー</b></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li></ol></article></div></section>
 <section class="sl-tour-sec"><h2>已收錄應援 Call本曲目一覽（全 17 首）</h2><div class="sl-card"><ol class="sl-list"><li class="sl-row sl-row-link"><a href="../songs/restarting/"><span class="sl-code">01</span><span class="sl-name"><b>ReSTARTING!!</b> <small class="sl-alb">《ReSTARTING!!》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/shunkan-summer-day/"><span class="sl-code">02</span><span class="sl-name"><b>瞬間SUMMER DAY!</b> <small class="sl-alb">《カザニア》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/aisekai/"><span class="sl-code">03</span><span class="sl-name"><b>愛世界</b> <small class="sl-alb">《AIMI SOUND》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/magical-destroyer/"><span class="sl-code">04</span><span class="sl-name"><b>MAGICAL DESTROYER</b> <small class="sl-alb">《MAGICAL DESTROYER》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/bonnou-paradise/"><span class="sl-code">05</span><span class="sl-name"><b>煩悩☆パラダイス</b> <small class="sl-alb">《煩悩☆パラダイス》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/help/"><span class="sl-code">06</span><span class="sl-name"><b>HELP</b> <small class="sl-alb">《HELP》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/the-sensation/"><span class="sl-code">07</span><span class="sl-name"><b>ザ・センセーション</b> <small class="sl-alb">《HELP》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cest-la-vie-drive/"><span class="sl-code">08</span><span class="sl-name"><b>C’est la vie drive</b> <small class="sl-alb">《LIVE IT NOW》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/oneshasu/"><span class="sl-code">09</span><span class="sl-name"><b>オネシャス！</b> <small class="sl-alb">《LIVE IT NOW》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/5-and-i/"><span class="sl-code">10</span><span class="sl-name"><b>5&amp;I</b> <small class="sl-alb">《LIVE IT NOW》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/meritocracy/"><span class="sl-code">11</span><span class="sl-name"><b>メリトクラシー</b> <small class="sl-alb">《LIVE IT NOW》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/stars/"><span class="sl-code">12</span><span class="sl-name"><b>STARS</b> <small class="sl-alb">《A/CODE》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/whats-up-fire/"><span class="sl-code">13</span><span class="sl-name"><b>What’s up FIRE!</b> <small class="sl-alb">《A/CODE》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/cancel-sasete-jinsei/"><span class="sl-code">14</span><span class="sl-name"><b>キャンセルさせて人生</b> <small class="sl-alb">《A/CODE》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-clap" title="含拍手"></i><i class="dot d-sing" title="含合唱"></i><i class="dot d-dance" title="含舞蹈／甩毛巾"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/dramatic-touhikou/"><span class="sl-code">15</span><span class="sl-name"><b>ドラマチック逃避行</b> <small class="sl-alb">《AIM STAR》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/ryusei-rendezvous/"><span class="sl-code">16</span><span class="sl-name"><b>流星ランデブー</b> <small class="sl-alb">《AIM STAR》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li><li class="sl-row sl-row-link"><a href="../songs/aim-star/"><span class="sl-code">17</span><span class="sl-name"><b>AIM STAR</b> <small class="sl-alb">《AIM STAR》</small></span><span class="sl-right"><span class="sl-sync-mini">🎵 同步</span><span class="dots"><i class="dot d-sing" title="含合唱"></i></span><span class="sl-go">應援 →</span></span></a></li></ol></div></section>
@@ -508,12 +564,13 @@ var wakeLock = null, wakeWanted = false, updateScrollSpy = function () {};
 
 var ytApiState = 'idle', ytApiQueue = [], ytPlayers = {}, ytPendingSeek = {};
 var allYTFrames = {}, ytFrameSeq = 0;
-var activeSyncVid = null, syncTimer = null, lastUserScrollAt = 0, autoScrollingMain = false;
-var syncFollow = true, syncDock = true, dockSuppressedVid = null;
+var activeSyncVid = null, syncTimer = null, syncRaf = null, lastUserScrollAt = 0, autoScrollingMain = false;
+var syncFollow = true, syncDock = true, syncKaraoke = true, dockSuppressedVid = null;
 
 try {
   if (localStorage.getItem('opt-sync-follow') === '0') syncFollow = false;
   if (localStorage.getItem('opt-sync-dock') === '0') syncDock = false;
+  if (localStorage.getItem('opt-sync-karaoke') === '0') syncKaraoke = false;
 } catch (e) {}
 
 function fmtSec(sec) {
@@ -523,6 +580,10 @@ function fmtSec(sec) {
 }
 
 function syncCtrlBtns() {
+  document.querySelectorAll('.b-sync-karaoke').forEach(function (b) {
+    b.classList.toggle('on', syncKaraoke);
+    b.setAttribute('aria-pressed', String(syncKaraoke));
+  });
   document.querySelectorAll('.b-sync-follow').forEach(function (b) {
     b.classList.toggle('on', syncFollow);
     b.setAttribute('aria-pressed', String(syncFollow));
@@ -531,6 +592,33 @@ function syncCtrlBtns() {
     b.classList.toggle('on', syncDock);
     b.setAttribute('aria-pressed', String(syncDock));
   });
+}
+
+function toggleSyncKaraoke() {
+  syncKaraoke = !syncKaraoke;
+  try { localStorage.setItem('opt-sync-karaoke', syncKaraoke ? '1' : '0'); } catch (e) {}
+  syncCtrlBtns();
+  // Cleanly re-render current active line in the chosen mode
+  document.querySelectorAll('section.song.k-playing').forEach(function (s) {
+    s.classList.remove('k-playing');
+    s.querySelectorAll('.sync-line.sync-past').forEach(function (el) { el.classList.remove('sync-past'); });
+    s.querySelectorAll('.sync-line.k-line').forEach(unprepKaraokeLine);
+  });
+  if (activeSyncVid) {
+    var rec = ytPlayers[activeSyncVid];
+    var sec = document.querySelector('section.song[data-sync-vid="' + activeSyncVid + '"]');
+    if (sec && rec && rec.ready && rec.player && typeof rec.player.getCurrentTime === 'function') {
+      var tNow = rec.player.getCurrentTime();
+      var idx = sec.__syncIdx;
+      if (syncKaraoke && idx >= 0 && sec.__syncLines && sec.__syncLines[idx]) {
+        sec.classList.add('k-playing');
+        for (var i = 0; i < idx; i++) sec.__syncLines[i].classList.add('sync-past');
+        prepKaraokeLine(sec.__syncLines[idx]);
+        paintKaraoke(sec, idx, tNow);
+      }
+      if (syncRaf || syncTimer) startSyncTimer();
+    }
+  }
 }
 
 function toggleSyncFollow() {
@@ -563,10 +651,121 @@ function setSyncStatus(vid, text, playing) {
   if (card) card.classList.toggle('yt-playing', !!playing);
 }
 
+function unprepKaraokeLine(el) {
+  if (!el) return;
+  if (typeof el.__kOrig === 'string') {
+    el.innerHTML = el.__kOrig;
+    delete el.__kOrig;
+    delete el.__kUnits;
+    delete el.__kCum;
+    delete el.__kTotalW;
+  }
+  el.classList.remove('k-line');
+  el.style.removeProperty('--kp');
+}
+
+function prepKaraokeLine(el) {
+  if (!el || document.body.classList.contains('tap-mode')) return;
+  if (el.__kUnits) { el.classList.add('k-line'); return; }
+  el.__kOrig = el.innerHTML;
+  var units = [], weights = [];
+  var rePunct = /^[\s\u3000.,!?！？、。「」『』（）()~～〜\-—・:：…]+$/;
+  function walk(node) {
+    if (node.nodeType === 1) {
+      if (node.classList && node.classList.contains('cue')) return;
+      if (node.tagName === 'RUBY') {
+        node.classList.add('k-u');
+        units.push(node);
+        var rt = node.querySelector('rt');
+        var rlen = rt ? rt.textContent.trim().length : 2;
+        weights.push(Math.max(1.0, Math.min(4.2, rlen * 0.42)));
+        return;
+      }
+      [].slice.call(node.childNodes).forEach(walk);
+      return;
+    }
+    if (node.nodeType === 3) {
+      var txt = node.nodeValue || '';
+      if (!txt) return;
+      var frag = document.createDocumentFragment();
+      var chars = Array.from(txt);
+      for (var i = 0; i < chars.length; i++) {
+        var ch = chars[i];
+        if (ch === ' ' || ch === '\u3000' || ch === '\n' || ch === '\t') {
+          frag.appendChild(document.createTextNode(ch));
+          continue;
+        }
+        var sp = document.createElement('span');
+        sp.className = 'k-u';
+        sp.textContent = ch;
+        frag.appendChild(sp);
+        units.push(sp);
+        weights.push(rePunct.test(ch) ? 0.25 : (/[a-zA-Z0-9]/.test(ch) ? 0.45 : 1.0));
+      }
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
+  [].slice.call(el.childNodes).forEach(walk);
+  var cum = [], acc = 0;
+  for (var k = 0; k < weights.length; k++) {
+    acc += weights[k];
+    cum.push(acc);
+  }
+  el.__kUnits = units;
+  el.__kCum = cum;
+  el.__kTotalW = acc || 1;
+  el.classList.add('k-line');
+}
+
+function lineSweepDur(sec, idx, el) {
+  var times = sec.__syncTimes || [];
+  var t0 = times[idx];
+  var t1 = (idx + 1 < times.length) ? times[idx + 1] : null;
+  var totalW = (el && el.__kTotalW) ? el.__kTotalW : 12;
+  var estMax = Math.max(1.5, totalW * 0.27 + 0.45);
+  if (t1 === null) return estMax;
+  var gap = Math.max(0.35, t1 - t0);
+  return (gap <= estMax * 1.38) ? (gap * 0.94) : Math.min(gap * 0.90, estMax);
+}
+
+function paintKaraoke(sec, idx, curT) {
+  if (!syncKaraoke || idx < 0 || !sec.__syncLines) return;
+  var el = sec.__syncLines[idx];
+  if (!el || !el.__kUnits) return;
+  var t0 = sec.__syncTimes[idx];
+  var dur = lineSweepDur(sec, idx, el);
+  var p = Math.max(0, Math.min(1, (curT + 0.06 - t0) / dur));
+  el.style.setProperty('--kp', (p * 100).toFixed(2) + '%');
+  var units = el.__kUnits, cum = el.__kCum, targetW = p * el.__kTotalW;
+  for (var i = 0; i < units.length; i++) {
+    var u = units[i];
+    var prevW = i > 0 ? cum[i - 1] : 0;
+    var curW = cum[i];
+    if (targetW >= curW) {
+      if (!u.classList.contains('k-lit')) u.classList.add('k-lit');
+      if (u.classList.contains('k-cur')) { u.classList.remove('k-cur'); u.style.removeProperty('--up'); }
+    } else if (targetW > prevW) {
+      if (u.classList.contains('k-lit')) u.classList.remove('k-lit');
+      if (!u.classList.contains('k-cur')) u.classList.add('k-cur');
+      var frac = Math.max(0, Math.min(100, ((targetW - prevW) / Math.max(0.01, curW - prevW)) * 100));
+      u.style.setProperty('--up', frac.toFixed(1) + '%');
+    } else {
+      if (u.classList.contains('k-lit')) u.classList.remove('k-lit');
+      if (u.classList.contains('k-cur')) { u.classList.remove('k-cur'); u.style.removeProperty('--up'); }
+    }
+  }
+}
+
 function clearSyncHighlight(vid) {
   var sec = document.querySelector('section.song[data-sync-vid="' + vid + '"]');
   if (!sec) return;
-  sec.querySelectorAll('.sync-line.sync-now').forEach(function (el) { el.classList.remove('sync-now'); });
+  sec.classList.remove('k-playing');
+  sec.querySelectorAll('.sync-line.sync-past').forEach(function (el) { el.classList.remove('sync-past'); });
+  sec.querySelectorAll('.sync-line.sync-now, .sync-line.k-line').forEach(function (el) {
+    unprepKaraokeLine(el);
+    el.classList.remove('sync-now');
+  });
+  sec.__syncIdx = -1;
 }
 
 function setActiveLyric(sec, t, allowScroll) {
@@ -584,46 +783,105 @@ function setActiveLyric(sec, t, allowScroll) {
     if (lead >= times[i]) idx = i;
     else break;
   }
-  if (idx === sec.__syncIdx) return idx;
-  if (sec.__syncIdx >= 0 && lines[sec.__syncIdx]) lines[sec.__syncIdx].classList.remove('sync-now');
-  sec.__syncIdx = idx;
-  if (idx >= 0 && lines[idx]) {
-    var el = lines[idx];
-    el.classList.add('sync-now');
-    if (allowScroll && syncFollow && el.offsetParent !== null && (Date.now() - lastUserScrollAt > 3000)) {
-      var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
-      var targetY = el.getBoundingClientRect().top + window.scrollY - Math.max(topOff + 36, Math.round(window.innerHeight * 0.38));
-      autoScrollingMain = true;
-      window.scrollTo({top: Math.max(0, targetY), behavior: 'smooth'});
-      setTimeout(function () { autoScrollingMain = false; }, 550);
+  var prevIdx = sec.__syncIdx;
+  if (idx !== prevIdx) {
+    if (prevIdx >= 0 && lines[prevIdx]) {
+      unprepKaraokeLine(lines[prevIdx]);
+      lines[prevIdx].classList.remove('sync-now');
+    }
+    sec.__syncIdx = idx;
+    if (syncKaraoke && !document.body.classList.contains('tap-mode')) {
+      sec.classList.toggle('k-playing', idx >= 0);
+      for (var j = 0; j < lines.length; j++) {
+        lines[j].classList.toggle('sync-past', idx >= 0 && j < idx);
+      }
+    }
+    if (idx >= 0 && lines[idx]) {
+      var el = lines[idx];
+      el.classList.add('sync-now');
+      if (syncKaraoke && !document.body.classList.contains('tap-mode')) {
+        prepKaraokeLine(el);
+      }
+      if (allowScroll && syncFollow && el.offsetParent !== null && (Date.now() - lastUserScrollAt > 3000)) {
+        var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
+        var targetY = el.getBoundingClientRect().top + window.scrollY - Math.max(topOff + 36, Math.round(window.innerHeight * 0.38));
+        autoScrollingMain = true;
+        window.scrollTo({top: Math.max(0, targetY), behavior: 'smooth'});
+        setTimeout(function () { autoScrollingMain = false; }, 550);
+      }
     }
   }
+  if (idx >= 0 && syncKaraoke && !document.body.classList.contains('tap-mode')) {
+    paintKaraoke(sec, idx, t);
+  }
   return idx;
+}
+
+function getSmoothSyncTime(rec) {
+  var ytT = rec.player.getCurrentTime();
+  var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  var S = (window.YT && window.YT.PlayerState) || {PLAYING: 1};
+  var st = (typeof rec.player.getPlayerState === 'function') ? rec.player.getPlayerState() : S.PLAYING;
+  if (st !== S.PLAYING) {
+    rec.clockYt = ytT;
+    rec.clockPerf = now;
+    return ytT;
+  }
+  var rate = (typeof rec.player.getPlaybackRate === 'function' ? rec.player.getPlaybackRate() : 1) || 1;
+  var est = (rec.clockPerf != null) ? (rec.clockYt + ((now - rec.clockPerf) / 1000) * rec.clockRate) : ytT;
+  if (rec.clockPerf == null || ytT !== rec.clockYt || Math.abs(ytT - est) > 0.35) {
+    rec.clockYt = ytT;
+    rec.clockPerf = now;
+    rec.clockRate = rate;
+    return ytT;
+  }
+  return Math.min(ytT + 0.45, est);
 }
 
 function tickSync() {
   if (!activeSyncVid) return;
   var rec = ytPlayers[activeSyncVid];
   if (!rec || !rec.ready || !rec.player || typeof rec.player.getCurrentTime !== 'function') return;
-  var t = rec.player.getCurrentTime();
+  var rawT = rec.player.getCurrentTime();
   if (rec.seekGuardUntil) {
-    if (Date.now() < rec.seekGuardUntil && Math.abs(t - rec.seekTarget) > 1.5) return;
+    if (Date.now() < rec.seekGuardUntil && Math.abs(rawT - rec.seekTarget) > 1.5) return;
     rec.seekGuardUntil = 0;
+    rec.clockPerf = null;
   }
+  var t = syncKaraoke ? getSmoothSyncTime(rec) : rawT;
   var sec = document.querySelector('section.song[data-sync-vid="' + activeSyncVid + '"]');
   if (!sec) return;
   var idx = setActiveLyric(sec, t, true);
-  setSyncStatus(activeSyncVid, (idx < 0 ? '▶ 前奏中 · ' : '▶ 同步中 · ') + fmtSec(t), true);
+  var secInt = Math.floor(t);
+  if (rec.__lastStatusSec !== secInt || rec.__lastStatusIdx !== (idx < 0 ? -1 : 1)) {
+    rec.__lastStatusSec = secInt;
+    rec.__lastStatusIdx = idx < 0 ? -1 : 1;
+    setSyncStatus(activeSyncVid, (idx < 0 ? '▶ 前奏中 · ' : '▶ 同步中 · ') + fmtSec(t), true);
+  }
 }
 
 function stopSyncTimer() {
   if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+  if (syncRaf) { cancelAnimationFrame(syncRaf); syncRaf = null; }
 }
 
 function startSyncTimer() {
   stopSyncTimer();
+  if (activeSyncVid && ytPlayers[activeSyncVid]) {
+    ytPlayers[activeSyncVid].clockPerf = null;
+    ytPlayers[activeSyncVid].__lastStatusSec = -1;
+  }
   tickSync();
-  syncTimer = setInterval(tickSync, 150);
+  if (syncKaraoke && typeof requestAnimationFrame === 'function') {
+    var loop = function () {
+      if (!activeSyncVid) { syncRaf = null; return; }
+      tickSync();
+      syncRaf = requestAnimationFrame(loop);
+    };
+    syncRaf = requestAnimationFrame(loop);
+  } else {
+    syncTimer = setInterval(tickSync, 150);
+  }
 }
 
 function updateYTDock() {

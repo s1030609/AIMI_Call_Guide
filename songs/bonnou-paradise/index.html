@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美「煩悩☆パラダイス」應援 Call本・歌詞同步｜愛美應援整理">
 <meta name="twitter:description" content="愛美（AIMI）「煩悩☆パラダイス」（收錄於《煩悩☆パラダイス》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「煩悩☆パラダイス」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/bonnou-paradise/","inLanguage":"zh-Hant","description":"愛美（AIMI）「煩悩☆パラダイス」（收錄於《煩悩☆パラダイス》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-27T03:57:16+08:00","about":{"@type":"MusicRecording","name":"煩悩☆パラダイス","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"煩悩☆パラダイス"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"煩悩☆パラダイス","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/bonnou-paradise/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「煩悩☆パラダイス」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/bonnou-paradise/","inLanguage":"zh-Hant","description":"愛美（AIMI）「煩悩☆パラダイス」（收錄於《煩悩☆パラダイス》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-29T22:32:37+08:00","about":{"@type":"MusicRecording","name":"煩悩☆パラダイス","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"煩悩☆パラダイス"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"煩悩☆パラダイス","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/bonnou-paradise/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -309,18 +309,73 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
 .sync-btn.on { background:var(--accent-bg); color:var(--accent-fg); border-color:var(--accent); font-weight:600; }
 .lyrics .sync-line { position:relative; padding:2px 44px 2px 8px; margin-left:-11px;
   border-left:3px solid transparent; border-radius:6px; cursor:pointer;
-  transition:background .16s ease, border-color .16s ease; }
+  transition:background .16s ease, border-color .16s ease, opacity .2s ease; }
 .lyrics .sync-line::after { content:attr(data-ts); position:absolute; right:8px; top:50%;
   transform:translateY(-50%); font-family:var(--font-sans); font-size:.7em; line-height:1;
   font-variant-numeric:tabular-nums; color:var(--muted); opacity:0; pointer-events:none;
   transition:opacity .15s ease; }
-.lyrics .sync-line:hover { background:rgba(155,77,202,.08); }
+.lyrics .sync-line:hover { background:rgba(155,77,202,.08); opacity:1 !important; }
 [data-theme="dark"] .lyrics .sync-line:hover { background:rgba(200,155,240,.08); }
 .lyrics .sync-line:hover::after { opacity:.85; }
 .lyrics .sync-line.sync-now { border-left-color:var(--accent);
   background:rgba(155,77,202,.13); }
 [data-theme="dark"] .lyrics .sync-line.sync-now { background:rgba(200,155,240,.16); }
 .lyrics .sync-line.sync-now::after { color:var(--accent); font-weight:700; opacity:1; }
+
+/* 60fps Karaoke sweep mode (preserves Call highlight colors & works across wrapped mobile lines) */
+:root { --k-lit:#7b2cbf; --k-dim:rgba(36,36,44,.42); }
+[data-theme="dark"] { --k-lit:#f472b6; --k-dim:rgba(232,232,240,.40); }
+section.song.k-playing .lyrics .sync-line:not(.sync-now) { opacity:.68; }
+section.song.k-playing .lyrics .sync-line.sync-past { opacity:.40; }
+.lyrics .sync-line.sync-now.k-line {
+  padding-right:76px; padding-bottom:5px;
+  background:rgba(155,77,202,.11);
+  box-shadow:inset 0 0 0 1px rgba(155,77,202,.24);
+}
+[data-theme="dark"] .lyrics .sync-line.sync-now.k-line {
+  background:rgba(200,155,240,.13);
+  box-shadow:inset 0 0 0 1px rgba(200,155,240,.28);
+}
+.lyrics .sync-line.sync-now.k-line::before {
+  content:""; position:absolute; left:0; right:0; bottom:0; height:2px;
+  border-radius:0 0 6px 6px; pointer-events:none;
+  background:linear-gradient(90deg, var(--k-lit) 0 var(--kp, 0%), transparent var(--kp, 0%) 100%);
+}
+.lyrics .sync-line.sync-now.k-line::after {
+  content:"NOW " attr(data-ts); right:6px;
+  background:var(--accent); color:#fff;
+  padding:2px 6px; border-radius:999px; font-size:.66em; font-weight:700;
+  letter-spacing:.03em; opacity:1;
+}
+[data-theme="dark"] .lyrics .sync-line.sync-now.k-line::after { color:#160c24; }
+.lyrics .k-line .k-u { opacity:.40; transition:opacity .06s linear; }
+.lyrics .k-line .k-u.k-lit { opacity:1; color:var(--k-lit); font-weight:600; }
+.lyrics .k-line span.k-u.k-cur {
+  opacity:1; font-weight:600;
+  background:linear-gradient(90deg, var(--k-lit) 0 var(--up, 50%), var(--k-dim) var(--up, 50%) 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.lyrics .k-line ruby.k-u.k-cur { opacity:1; color:var(--k-lit); font-weight:600; }
+.lyrics .k-line ruby.k-u rt { color:var(--muted); }
+.lyrics .k-line ruby.k-u.k-lit rt, .lyrics .k-line ruby.k-u.k-cur rt { color:var(--k-lit); opacity:.95; }
+/* Preserve yellow/blue/pink Call colors while still sweeping cleanly */
+.lyrics .k-line .hl-clap .k-u, .lyrics .k-line .hl-sing .k-u,
+.lyrics .k-line .hl-dance .k-u, .lyrics .k-line .c-blue .k-u { opacity:.46; }
+.lyrics .k-line .hl-clap .k-u.k-lit, .lyrics .k-line .hl-clap .k-u.k-cur,
+.lyrics .k-line .hl-sing .k-u.k-lit, .lyrics .k-line .hl-sing .k-u.k-cur,
+.lyrics .k-line .hl-dance .k-u.k-lit, .lyrics .k-line .hl-dance .k-u.k-cur,
+.lyrics .k-line .c-blue .k-u.k-lit, .lyrics .k-line .c-blue .k-u.k-cur {
+  opacity:1; background:none; -webkit-background-clip:border-box; background-clip:border-box;
+  color:inherit; font-weight:700; text-shadow:0 0 9px currentColor;
+}
+.lyrics .k-line .hl-clap ruby.k-u.k-lit rt, .lyrics .k-line .hl-sing ruby.k-u.k-lit rt,
+.lyrics .k-line .hl-dance ruby.k-u.k-lit rt, .lyrics .k-line .c-blue ruby.k-u.k-lit rt {
+  color:inherit; opacity:1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lyrics .k-line .k-u { opacity:1 !important; background:none !important; color:inherit !important; }
+  .lyrics .sync-line.sync-now.k-line::before { display:none; }
+}
 .yt-jump { display:inline-block; font-family:var(--font-sans); font-size:.82em;
   padding:1px 8px; margin-left:6px; border-radius:5px; border:1px solid var(--accent);
   background:var(--card); color:var(--accent); cursor:pointer; vertical-align:1px; }
@@ -445,7 +500,8 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
   .topbar, .sidebar, .overlay, .song-nav, .yt-grid, .yt-jump, .yt-inline, .site-stats, .sync-bar, .yt-undock, .crumb, .site-pill-link, .sl-all-link, .badge-link, .song-tours, .tap-bar { display:none !important; }
   .lyrics .sync-line { padding:0 !important; margin-left:0 !important; border-left:0 !important; background:transparent !important; }
-  .lyrics .sync-line::after { display:none !important; }
+  .lyrics .sync-line::after, .lyrics .sync-line.sync-now.k-line::before { display:none !important; }
+  .lyrics .k-line .k-u { opacity:1 !important; color:inherit !important; background:none !important; }
   .print-legend { display:flex !important; }
   .main { margin:0; padding:0; }
   .wrap { max-width:none; padding:0; }
@@ -503,7 +559,7 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
       <div class="badges"><span class="badge badge-src">✨ 已整併《こえうたのおと》</span><span class="badge badge-sync">🎵 支援歌詞同步</span><a class="badge badge-link" href="../../#song-fa95e5535582" title="在全曲一頁版中跳到此曲">📄 在全曲一頁版檢視</a></div>
     </div>
   </header>
-  <div class="yt-grid"><div class="yt-slot" data-slot-vid="aqTeNG4pmBY"><div class="yt-card" data-vid="aqTeNG4pmBY" data-start="0" data-sync="1"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「煩悩☆パラダイス」原曲音源" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/aqTeNG4pmBY/hqdefault.jpg" alt="愛美「煩悩☆パラダイス」原曲音源" loading="lazy"><div class="yt-head"><span class="yt-tag">官方音源</span><span class="yt-title">愛美「煩悩☆パラダイス」原曲音源</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-sync-pill">🎵 歌詞同步</span><span class="yt-cap">愛美「煩悩☆パラダイス」原曲音源</span></span><span class="yt-actions"><button type="button" class="yt-undock" onclick="undockYT()" title="取消浮動播放">✕ 收起</button><a href="https://www.youtube.com/watch?v=aqTeNG4pmBY" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div><div class="yt-card" data-vid="_jrUnIoRWeA" data-start="0"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「煩悩☆パラダイス」MV" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/_jrUnIoRWeA/hqdefault.jpg" alt="愛美「煩悩☆パラダイス」MV" loading="lazy"><div class="yt-head"><span class="yt-tag">官方 MV</span><span class="yt-title">愛美「煩悩☆パラダイス」MV</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-cap">愛美「煩悩☆パラダイス」MV</span></span><span class="yt-actions"><a href="https://www.youtube.com/watch?v=_jrUnIoRWeA" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div><div class="yt-card" data-vid="dKYMXelhh5s" data-start="0"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 煩悩☆パラダイス DANCE PRACTICE Ver." onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/dKYMXelhh5s/hqdefault.jpg" alt="煩悩☆パラダイス DANCE PRACTICE Ver." loading="lazy"><div class="yt-head"><span class="yt-tag">舞蹈練習</span><span class="yt-title">煩悩☆パラダイス DANCE PRACTICE Ver.</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-cap">煩悩☆パラダイス DANCE PRACTICE Ver.</span></span><span class="yt-actions"><a href="https://www.youtube.com/watch?v=dKYMXelhh5s" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div><div class="yt-card" data-vid="iyRrY9q5a5I" data-start="0"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 煩悩☆舞蹈挑戰（feat. 上坂すみれ）" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/iyRrY9q5a5I/hqdefault.jpg" alt="煩悩☆舞蹈挑戰（feat. 上坂すみれ）" loading="lazy"><div class="yt-head"><span class="yt-tag">推薦教學</span><span class="yt-title">煩悩☆舞蹈挑戰（feat. 上坂すみれ）</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-cap">煩悩☆舞蹈挑戰（feat. 上坂すみれ）</span></span><span class="yt-actions"><a href="https://www.youtube.com/shorts/iyRrY9q5a5I" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div><div class="sync-bar" data-for="aqTeNG4pmBY"><div class="sync-left"><span class="sync-src" title="對應影片：愛美「煩悩☆パラダイス」原曲音源">🎵 同步對象：官方音源</span><span class="sync-status">已就緒 · 播放後自動高亮，點歌詞可跳轉</span></div><div class="sync-ctrls"><button type="button" class="sync-btn b-sync-follow on" onclick="toggleSyncFollow()" aria-pressed="true" title="播放時自動捲動到目前演唱的歌詞">自動捲動</button><button type="button" class="sync-btn b-sync-dock on" onclick="toggleSyncDock()" aria-pressed="true" title="往下看歌詞時將影片縮小浮動於右下角">浮動播放</button></div></div>
+  <div class="yt-grid"><div class="yt-slot" data-slot-vid="aqTeNG4pmBY"><div class="yt-card" data-vid="aqTeNG4pmBY" data-start="0" data-sync="1"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「煩悩☆パラダイス」原曲音源" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/aqTeNG4pmBY/hqdefault.jpg" alt="愛美「煩悩☆パラダイス」原曲音源" loading="lazy"><div class="yt-head"><span class="yt-tag">官方音源</span><span class="yt-title">愛美「煩悩☆パラダイス」原曲音源</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-sync-pill">🎵 歌詞同步</span><span class="yt-cap">愛美「煩悩☆パラダイス」原曲音源</span></span><span class="yt-actions"><button type="button" class="yt-undock" onclick="undockYT()" title="取消浮動播放">✕ 收起</button><a href="https://www.youtube.com/watch?v=aqTeNG4pmBY" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div><div class="yt-card" data-vid="_jrUnIoRWeA" data-start="0"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「煩悩☆パラダイス」MV" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/_jrUnIoRWeA/hqdefault.jpg" alt="愛美「煩悩☆パラダイス」MV" loading="lazy"><div class="yt-head"><span class="yt-tag">官方 MV</span><span class="yt-title">愛美「煩悩☆パラダイス」MV</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-cap">愛美「煩悩☆パラダイス」MV</span></span><span class="yt-actions"><a href="https://www.youtube.com/watch?v=_jrUnIoRWeA" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div><div class="yt-card" data-vid="dKYMXelhh5s" data-start="0"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 煩悩☆パラダイス DANCE PRACTICE Ver." onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/dKYMXelhh5s/hqdefault.jpg" alt="煩悩☆パラダイス DANCE PRACTICE Ver." loading="lazy"><div class="yt-head"><span class="yt-tag">舞蹈練習</span><span class="yt-title">煩悩☆パラダイス DANCE PRACTICE Ver.</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-cap">煩悩☆パラダイス DANCE PRACTICE Ver.</span></span><span class="yt-actions"><a href="https://www.youtube.com/watch?v=dKYMXelhh5s" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div><div class="yt-card" data-vid="iyRrY9q5a5I" data-start="0"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 煩悩☆舞蹈挑戰（feat. 上坂すみれ）" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/iyRrY9q5a5I/hqdefault.jpg" alt="煩悩☆舞蹈挑戰（feat. 上坂すみれ）" loading="lazy"><div class="yt-head"><span class="yt-tag">推薦教學</span><span class="yt-title">煩悩☆舞蹈挑戰（feat. 上坂すみれ）</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-cap">煩悩☆舞蹈挑戰（feat. 上坂すみれ）</span></span><span class="yt-actions"><a href="https://www.youtube.com/shorts/iyRrY9q5a5I" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div><div class="sync-bar" data-for="aqTeNG4pmBY"><div class="sync-left"><span class="sync-src" title="對應影片：愛美「煩悩☆パラダイス」原曲音源">🎵 同步對象：官方音源</span><span class="sync-status">已就緒 · 播放後自動高亮，點歌詞可跳轉</span></div><div class="sync-ctrls"><button type="button" class="sync-btn b-sync-karaoke on" onclick="toggleSyncKaraoke()" aria-pressed="true" title="卡拉 OK 逐字刷色效果（關閉則改回整行高亮）">卡拉OK</button><button type="button" class="sync-btn b-sync-follow on" onclick="toggleSyncFollow()" aria-pressed="true" title="播放時自動捲動到目前演唱的歌詞">自動捲動</button><button type="button" class="sync-btn b-sync-dock on" onclick="toggleSyncDock()" aria-pressed="true" title="往下看歌詞時將影片縮小浮動於右下角">浮動播放</button></div></div>
   <div class="lyrics">
     <p class="note"><a href="https://koeutanote.hateblo.jp/entry/20240704/1720067888" target="_blank" rel="noopener">🔗：已整併《こえうたのおと》煩悩☆パラダイス 應援教學</a></p><div class="gap"></div><p data-t="2.96" data-ts="0:02" class="line sync-line"><ruby>煩悩<rt>bonnou</rt></ruby> no <ruby>パラダイス<rt>paradaisu</rt></ruby>！</p><div class="gap"></div><p data-t="6.23" data-ts="0:06" class="line sync-line call has-sing">～前奏～ <span class="hl-sing">ハイ！、ハイ！、ハイ！ハイ！ハイ！ ×3</span></p><p data-t="13.30" data-ts="0:13" class="line sync-line call has-sing">～前奏～ <span class="hl-sing">ハイ！、ハイ！、（空 2 拍）フッフッフー！</span></p><div class="gap"></div><p data-t="15.86" data-ts="0:15" class="line sync-line call has-clap"><ruby>本能<rt>honnou</rt></ruby>！ <ruby>自制心<rt>jiseishin</rt></ruby><ruby>崩壊<rt>houkai</rt></ruby>！<span class="cue hl-clap">〔拍手〕</span></p><p data-t="18.40" data-ts="0:18" class="line sync-line call has-clap"><ruby>青天<rt>seiten</rt></ruby>の<ruby>霹靂<rt>hekireki</rt></ruby> <ruby>トゥナイト<rt>tunaito</rt></ruby><span class="cue hl-clap">〔拍手〕</span></p><p data-t="20.52" data-ts="0:20" class="line sync-line call has-clap">Baby, falling love！<span class="cue hl-clap">〔拍手〕</span></p><p data-t="23.18" data-ts="0:23" class="line sync-line call has-clap"><ruby>運命<rt>unmei</rt></ruby>ってこーゆーもんなの？<span class="cue hl-clap">〔拍手〕</span></p><div class="gap"></div><p data-t="26.08" data-ts="0:26" class="line sync-line"><ruby>煩悩<rt>bonnou</rt></ruby>！ <ruby>雑念<rt>zatsunen</rt></ruby><ruby>退散<rt>taisan</rt></ruby>！</p><p data-t="28.46" data-ts="0:28" class="line sync-line"><ruby>頭<rt>atama</rt></ruby>じゃわかってんだけど</p><p data-t="30.63" data-ts="0:30" class="line sync-line">Baby I need you！</p><p data-t="33.33" data-ts="0:33" class="line sync-line"><ruby>求<rt>moto</rt></ruby>めちゃってるの you know？</p><p data-t="35.80" data-ts="0:35" class="line sync-line call has-sing"><span class="hl-sing">I don&#x27;t care!</span> <ruby>知<rt>shi</rt></ruby>らない<ruby>フリ<rt>furi</rt></ruby>で<ruby>誤魔化<rt>gomaka</rt></ruby>してみる</p><p data-t="40.75" data-ts="0:40" class="line sync-line call has-sing"><span class="hl-sing">Why I love you？</span> ねぇねぇ <ruby>愛<rt>ai</rt></ruby>とか<ruby>恋<rt>koi</rt></ruby>だとかって</p><p data-t="45.88" data-ts="0:45" class="line sync-line"><ruby>言<rt>i</rt></ruby>ってる<ruby>場合<rt>baai</rt></ruby>じゃなくない！？</p><div class="gap"></div><p data-t="49.83" data-ts="0:49" class="line sync-line call has-sing"><span class="hl-sing">て・ら・せ！</span></p><p class="note scope-dance"><a href="https://www.youtube.com/watch?v=dKYMXelhh5s&amp;t=48s" target="_blank" rel="noopener">💃 1 番副歌：煩惱舞（點擊直達練習影片 0:48）</a><button type="button" class="yt-jump" data-vid="dKYMXelhh5s" data-start="48" data-label="▶ 0:48 站內播" onclick="toggleInlineYT(this)">▶ 0:48 站內播</button></p><p data-t="50.90" data-ts="0:50" class="line sync-line call has-dance"><span class="hl-dance"><ruby>無理<rt>muri</rt></ruby><ruby>難題<rt>nandai</rt></ruby> <ruby>百<rt>hyaku</rt></ruby>も<ruby>承知<rt>shouchi</rt></ruby> <ruby>ネバギバ<rt>nebagiba</rt></ruby>！ <ruby>体当<rt>taia</rt></ruby>たりで<ruby>上等<rt>joutou</rt></ruby>！</span></p><p data-t="55.67" data-ts="0:55" class="line sync-line call has-dance"><span class="hl-dance">てな<ruby>感<rt>kan</rt></ruby>じじゃ もう<ruby>限界<rt>genkai</rt></ruby>！？ <ruby>甘<rt>ama</rt></ruby>えちゃってもいいですか？</span></p><p data-t="60.81" data-ts="1:00" class="line sync-line call has-dance"><span class="hl-dance"><ruby>アレ<rt>are</rt></ruby>もしたい<ruby>コレ<rt>kore</rt></ruby>もしたい</span></p><p data-t="62.95" data-ts="1:02" class="line sync-line call has-dance"><span class="hl-dance"><ruby>滅茶<rt>mecha</rt></ruby><ruby>滅茶<rt>mecha</rt></ruby> <ruby>欲望<rt>yokubou</rt></ruby>まみれジャン！</span></p><p data-t="65.91" data-ts="1:05" class="line sync-line call has-dance"><span class="hl-dance"><ruby>初心<rt>ubu</rt></ruby>な<ruby>感情<rt>kanjou</rt></ruby> ほっとけない</span></p><p data-t="68.45" data-ts="1:08" class="line sync-line call has-dance"><span class="hl-dance">108<ruby>イジョー<rt>ijoo</rt></ruby>な<ruby>恋模様<rt>koimoyou</rt></ruby></span></p><p data-t="70.85" data-ts="1:10" class="line sync-line call has-dance"><span class="hl-dance"><ruby>煩悩<rt>bonnou</rt></ruby> no <ruby>パラダイス<rt>paradaisu</rt></ruby>！</span></p><div class="gap"></div><p data-t="73.65" data-ts="1:13" class="line sync-line call has-sing"><span class="hl-sing">No! no! <ruby>煩悩<rt>bonnou</rt></ruby>！ no!</span></p><p data-t="76.27" data-ts="1:16" class="line sync-line call has-sing"><span class="hl-sing">No! no! <ruby>煩悩<rt>bonnou</rt></ruby>！ no!</span></p><p data-t="78.87" data-ts="1:18" class="line sync-line call has-sing"><span class="hl-sing">No! no! <ruby>煩悩<rt>bonnou</rt></ruby>！ no!</span></p><div class="gap"></div><p data-t="83.64" data-ts="1:23" class="line sync-line"><ruby>座禅<rt>zazen</rt></ruby>！ <ruby>写経<rt>shakyou</rt></ruby>！ <ruby>魔境<rt>makyou</rt></ruby><ruby>体験<rt>taiken</rt></ruby>！</p><p data-t="86.17" data-ts="1:26" class="line sync-line"><ruby>修行<rt>shugyou</rt></ruby>して<ruby>悟<rt>sato</rt></ruby>るぜ <ruby>トゥナイト<rt>tunaito</rt></ruby></p><p data-t="88.57" data-ts="1:28" class="line sync-line">Baby, want you love！</p><p data-t="90.98" data-ts="1:30" class="line sync-line">いやむしろ <ruby>逆効果<rt>gyakkouka</rt></ruby>です！？</p><p data-t="93.83" data-ts="1:33" class="line sync-line"><ruby>修繕<rt>shuzen</rt></ruby><ruby>不可能<rt>fukanou</rt></ruby>！ <ruby>解散<rt>kaisan</rt></ruby>！</p><p data-t="96.33" data-ts="1:36" class="line sync-line"><ruby>真剣<rt>maji</rt></ruby>な<ruby>気持<rt>kimo</rt></ruby>ち<ruby>足<rt>ta</rt></ruby>りないの<ruby>カナ<rt>kana</rt></ruby>？</p><p data-t="98.48" data-ts="1:38" class="line sync-line">Baby I miss you！</p><p data-t="101.06" data-ts="1:41" class="line sync-line"><ruby>泣<rt>na</rt></ruby>きたくなるの you know？</p><p data-t="103.70" data-ts="1:43" class="line sync-line call has-sing"><span class="hl-sing">I don&#x27;t cry！</span> <ruby>強気<rt>tsuyoki</rt></ruby>な<ruby>フリ<rt>furi</rt></ruby>で<ruby>誤魔化<rt>gomaka</rt></ruby>してみる</p><p data-t="108.62" data-ts="1:48" class="line sync-line call has-sing"><span class="hl-sing">Oh my god！</span> どうか<ruby>神様<rt>kamisama</rt></ruby><ruby>仏様<rt>hotokesama</rt></ruby>も</p><p data-t="113.60" data-ts="1:53" class="line sync-line">みんな<ruby>助<rt>tasu</rt></ruby>けてください！</p><div class="gap"></div><p data-t="117.57" data-ts="1:57" class="line sync-line call has-sing"><span class="hl-sing">て・ら・せ！</span></p><p class="note scope-dance"><a href="https://www.youtube.com/watch?v=dKYMXelhh5s&amp;t=116s" target="_blank" rel="noopener">💃 2 番副歌：煩惱舞（點擊直達練習影片 1:56）</a><button type="button" class="yt-jump" data-vid="dKYMXelhh5s" data-start="116" data-label="▶ 1:56 站內播" onclick="toggleInlineYT(this)">▶ 1:56 站內播</button></p><p data-t="118.63" data-ts="1:58" class="line sync-line call has-dance"><span class="hl-dance"><ruby>前途<rt>zento</rt></ruby><ruby>多難<rt>tanan</rt></ruby> ご<ruby>心配<rt>shinpai</rt></ruby><ruby>無用<rt>muyou</rt></ruby> <ruby>ギラギラ<rt>giragira</rt></ruby>！ <ruby>滾<rt>tagi</rt></ruby>れ！ <ruby>捨<rt>su</rt></ruby>て<ruby>身<rt>mi</rt></ruby><ruby>上等<rt>joutou</rt></ruby>！</span></p><p data-t="123.76" data-ts="2:03" class="line sync-line call has-dance"><span class="hl-dance">あれれ？ もしや<ruby>バタンキュー<rt>batan kyuu</rt></ruby>！</span></p><p data-t="126.11" data-ts="2:06" class="line sync-line call has-dance"><span class="hl-dance"><ruby>弱音<rt>yowane</rt></ruby>はいちゃっていいですか...？</span></p><p data-t="128.59" data-ts="2:08" class="line sync-line call has-dance"><span class="hl-dance"><ruby>アレ<rt>are</rt></ruby>も<ruby>欲<rt>ho</rt></ruby>しい<ruby>コレ<rt>kore</rt></ruby>も<ruby>欲<rt>ho</rt></ruby>しい</span></p><p data-t="130.70" data-ts="2:10" class="line sync-line call has-dance"><span class="hl-dance"><ruby>駄目<rt>dame</rt></ruby><ruby>駄目<rt>dame</rt></ruby> <ruby>我儘<rt>wagamama</rt></ruby>だらけジャン！</span></p><p data-t="133.62" data-ts="2:13" class="line sync-line call has-dance"><span class="hl-dance"><ruby>本音<rt>honne</rt></ruby>どうなってんの？ My heart！</span></p><p data-t="136.27" data-ts="2:16" class="line sync-line call has-dance"><span class="hl-dance">『<ruby>キミ<rt>kimi</rt></ruby>の<ruby>トク<rt>toku</rt></ruby><ruby>ベツ<rt>betsu</rt></ruby>♡になりたいな』</span></p><p data-t="138.62" data-ts="2:18" class="line sync-line call has-dance"><span class="hl-dance">ちょっと<ruby>待<rt>ma</rt></ruby>って めっちゃ<ruby>煩悩<rt>bonnou</rt></ruby>！</span></p><div class="gap"></div><p data-t="141.63" data-ts="2:21" class="line sync-line call has-sing"><span class="hl-sing">その1 </span>：<ruby>人<rt>hito</rt></ruby>は<ruby>一人<rt>hitori</rt></ruby>で<ruby>生<rt>i</rt></ruby>きるにあらず</p><p data-t="144.84" data-ts="2:24" class="line sync-line call has-sing"><span class="hl-sing">その2</span>：<ruby>悟<rt>sato</rt></ruby>ろうとすること... それそのものが<ruby>悟<rt>sato</rt></ruby>りへの<ruby>道<rt>michi</rt></ruby>である</p><p data-t="149.33" data-ts="2:29" class="line sync-line call has-sing"><span class="hl-sing">その3</span>：<ruby>休<rt>yasu</rt></ruby>みも<ruby>修行<rt>shugyou</rt></ruby>の<ruby>内<rt>uchi</rt></ruby></p><p data-t="152.09" data-ts="2:32" class="line sync-line call has-sing"><span class="hl-sing">その4</span>：<ruby>全<rt>sube</rt></ruby>ての<ruby>縁<rt>en</rt></ruby>を<ruby>大切<rt>taisetsu</rt></ruby>にし<ruby>感謝<rt>kansha</rt></ruby>すること</p><p data-t="155.89" data-ts="2:35" class="line sync-line call has-sing"><span class="hl-sing">その5</span>：<ruby>己<rt>onore</rt></ruby>の<ruby>弱<rt>yowa</rt></ruby>さから<ruby>逃<rt>ni</rt></ruby>げるべからず</p><div class="gap"></div><p data-t="159.19" data-ts="2:39" class="line sync-line call has-sing"><span class="hl-sing">No! no! <ruby>煩悩<rt>bonnou</rt></ruby>！ no!</span></p><div class="gap"></div><p data-t="161.60" data-ts="2:41" class="line sync-line call has-sing">～間奏～ <span class="hl-sing">ハイ！、ハイ！、ハイ！、ハイ！ ×7</span></p><div class="gap"></div><p data-t="180.50" data-ts="3:00" class="line sync-line call has-clap">あのね もっともっと<ruby>頑張<rt>ganba</rt></ruby>らなきゃ<span class="cue hl-clap">〔拍手〕</span></p><p data-t="183.93" data-ts="3:03" class="line sync-line call has-clap">「<ruby>完璧<rt>kanpeki</rt></ruby>」<ruby>目指<rt>meza</rt></ruby>してるんだよ<span class="cue hl-clap">〔拍手〕</span></p><p data-t="186.34" data-ts="3:06" class="line sync-line call has-clap has-dance">だけど ひとりじゃ<ruby>限界<rt>genkai</rt></ruby>！<span class="cue hl-clap">〔拍手〕</span> <span class="hl-dance"><ruby>支<rt>sasa</rt></ruby>えちゃってくれませんか？</span></p><div class="gap"></div><p class="note scope-dance"><a href="https://www.youtube.com/watch?v=dKYMXelhh5s&amp;t=189s" target="_blank" rel="noopener">💃 大副歌：煩惱舞（點擊直達練習影片 3:09）</a><button type="button" class="yt-jump" data-vid="dKYMXelhh5s" data-start="189" data-label="▶ 3:09 站內播" onclick="toggleInlineYT(this)">▶ 3:09 站內播</button></p><p data-t="191.42" data-ts="3:11" class="line sync-line call has-dance has-sing"><span class="hl-dance"><ruby>好<rt>su</rt></ruby>きなんです そうなんです</span><span class="cue hl-sing">〔「好き」後喊 フー！〕</span></p><p data-t="193.55" data-ts="3:13" class="line sync-line call has-dance"><span class="hl-dance"><ruby>四六時中<rt>shirokujichuu</rt></ruby> <ruby>大好<rt>daisu</rt></ruby>きなんです！</span></p><p data-t="196.58" data-ts="3:16" class="line sync-line call has-dance"><span class="hl-dance"><ruby>初心<rt>ubu</rt></ruby>な<ruby>感情<rt>kanjou</rt></ruby> ほっとけない</span></p><p data-t="198.90" data-ts="3:18" class="line sync-line call has-dance"><span class="hl-dance">108<ruby>イジョー<rt>ijoo</rt></ruby>な<ruby>恋模様<rt>koimoyou</rt></ruby></span></p><p data-t="201.64" data-ts="3:21" class="line sync-line call has-dance"><span class="hl-dance"><ruby>煩悩<rt>bonnou</rt></ruby> yes <ruby>パラダイス<rt>paradaisu</rt></ruby>！</span></p><p data-t="204.20" data-ts="3:24" class="line sync-line call has-sing"><span class="hl-sing">No! No! <ruby>煩悩<rt>bonnou</rt></ruby>！ No!</span></p><p data-t="206.87" data-ts="3:26" class="line sync-line call has-sing"><span class="hl-sing">No! No! <ruby>煩悩<rt>bonnou</rt></ruby>！ No!</span></p><p data-t="209.26" data-ts="3:29" class="line sync-line call has-sing"><span class="hl-sing">No! No! <ruby>煩悩<rt>bonnou</rt></ruby>！ No!</span></p><p data-t="211.87" data-ts="3:31" class="line sync-line call has-sing"><span class="hl-sing">No! No! <ruby>煩悩<rt>bonnou</rt></ruby>！ No!</span></p>
   </div>
@@ -526,12 +582,13 @@ var wakeLock = null, wakeWanted = false, updateScrollSpy = function () {};
 
 var ytApiState = 'idle', ytApiQueue = [], ytPlayers = {}, ytPendingSeek = {};
 var allYTFrames = {}, ytFrameSeq = 0;
-var activeSyncVid = null, syncTimer = null, lastUserScrollAt = 0, autoScrollingMain = false;
-var syncFollow = true, syncDock = true, dockSuppressedVid = null;
+var activeSyncVid = null, syncTimer = null, syncRaf = null, lastUserScrollAt = 0, autoScrollingMain = false;
+var syncFollow = true, syncDock = true, syncKaraoke = true, dockSuppressedVid = null;
 
 try {
   if (localStorage.getItem('opt-sync-follow') === '0') syncFollow = false;
   if (localStorage.getItem('opt-sync-dock') === '0') syncDock = false;
+  if (localStorage.getItem('opt-sync-karaoke') === '0') syncKaraoke = false;
 } catch (e) {}
 
 function fmtSec(sec) {
@@ -541,6 +598,10 @@ function fmtSec(sec) {
 }
 
 function syncCtrlBtns() {
+  document.querySelectorAll('.b-sync-karaoke').forEach(function (b) {
+    b.classList.toggle('on', syncKaraoke);
+    b.setAttribute('aria-pressed', String(syncKaraoke));
+  });
   document.querySelectorAll('.b-sync-follow').forEach(function (b) {
     b.classList.toggle('on', syncFollow);
     b.setAttribute('aria-pressed', String(syncFollow));
@@ -549,6 +610,33 @@ function syncCtrlBtns() {
     b.classList.toggle('on', syncDock);
     b.setAttribute('aria-pressed', String(syncDock));
   });
+}
+
+function toggleSyncKaraoke() {
+  syncKaraoke = !syncKaraoke;
+  try { localStorage.setItem('opt-sync-karaoke', syncKaraoke ? '1' : '0'); } catch (e) {}
+  syncCtrlBtns();
+  // Cleanly re-render current active line in the chosen mode
+  document.querySelectorAll('section.song.k-playing').forEach(function (s) {
+    s.classList.remove('k-playing');
+    s.querySelectorAll('.sync-line.sync-past').forEach(function (el) { el.classList.remove('sync-past'); });
+    s.querySelectorAll('.sync-line.k-line').forEach(unprepKaraokeLine);
+  });
+  if (activeSyncVid) {
+    var rec = ytPlayers[activeSyncVid];
+    var sec = document.querySelector('section.song[data-sync-vid="' + activeSyncVid + '"]');
+    if (sec && rec && rec.ready && rec.player && typeof rec.player.getCurrentTime === 'function') {
+      var tNow = rec.player.getCurrentTime();
+      var idx = sec.__syncIdx;
+      if (syncKaraoke && idx >= 0 && sec.__syncLines && sec.__syncLines[idx]) {
+        sec.classList.add('k-playing');
+        for (var i = 0; i < idx; i++) sec.__syncLines[i].classList.add('sync-past');
+        prepKaraokeLine(sec.__syncLines[idx]);
+        paintKaraoke(sec, idx, tNow);
+      }
+      if (syncRaf || syncTimer) startSyncTimer();
+    }
+  }
 }
 
 function toggleSyncFollow() {
@@ -581,10 +669,121 @@ function setSyncStatus(vid, text, playing) {
   if (card) card.classList.toggle('yt-playing', !!playing);
 }
 
+function unprepKaraokeLine(el) {
+  if (!el) return;
+  if (typeof el.__kOrig === 'string') {
+    el.innerHTML = el.__kOrig;
+    delete el.__kOrig;
+    delete el.__kUnits;
+    delete el.__kCum;
+    delete el.__kTotalW;
+  }
+  el.classList.remove('k-line');
+  el.style.removeProperty('--kp');
+}
+
+function prepKaraokeLine(el) {
+  if (!el || document.body.classList.contains('tap-mode')) return;
+  if (el.__kUnits) { el.classList.add('k-line'); return; }
+  el.__kOrig = el.innerHTML;
+  var units = [], weights = [];
+  var rePunct = /^[\s\u3000.,!?！？、。「」『』（）()~～〜\-—・:：…]+$/;
+  function walk(node) {
+    if (node.nodeType === 1) {
+      if (node.classList && node.classList.contains('cue')) return;
+      if (node.tagName === 'RUBY') {
+        node.classList.add('k-u');
+        units.push(node);
+        var rt = node.querySelector('rt');
+        var rlen = rt ? rt.textContent.trim().length : 2;
+        weights.push(Math.max(1.0, Math.min(4.2, rlen * 0.42)));
+        return;
+      }
+      [].slice.call(node.childNodes).forEach(walk);
+      return;
+    }
+    if (node.nodeType === 3) {
+      var txt = node.nodeValue || '';
+      if (!txt) return;
+      var frag = document.createDocumentFragment();
+      var chars = Array.from(txt);
+      for (var i = 0; i < chars.length; i++) {
+        var ch = chars[i];
+        if (ch === ' ' || ch === '\u3000' || ch === '\n' || ch === '\t') {
+          frag.appendChild(document.createTextNode(ch));
+          continue;
+        }
+        var sp = document.createElement('span');
+        sp.className = 'k-u';
+        sp.textContent = ch;
+        frag.appendChild(sp);
+        units.push(sp);
+        weights.push(rePunct.test(ch) ? 0.25 : (/[a-zA-Z0-9]/.test(ch) ? 0.45 : 1.0));
+      }
+      node.parentNode.replaceChild(frag, node);
+    }
+  }
+  [].slice.call(el.childNodes).forEach(walk);
+  var cum = [], acc = 0;
+  for (var k = 0; k < weights.length; k++) {
+    acc += weights[k];
+    cum.push(acc);
+  }
+  el.__kUnits = units;
+  el.__kCum = cum;
+  el.__kTotalW = acc || 1;
+  el.classList.add('k-line');
+}
+
+function lineSweepDur(sec, idx, el) {
+  var times = sec.__syncTimes || [];
+  var t0 = times[idx];
+  var t1 = (idx + 1 < times.length) ? times[idx + 1] : null;
+  var totalW = (el && el.__kTotalW) ? el.__kTotalW : 12;
+  var estMax = Math.max(1.5, totalW * 0.27 + 0.45);
+  if (t1 === null) return estMax;
+  var gap = Math.max(0.35, t1 - t0);
+  return (gap <= estMax * 1.38) ? (gap * 0.94) : Math.min(gap * 0.90, estMax);
+}
+
+function paintKaraoke(sec, idx, curT) {
+  if (!syncKaraoke || idx < 0 || !sec.__syncLines) return;
+  var el = sec.__syncLines[idx];
+  if (!el || !el.__kUnits) return;
+  var t0 = sec.__syncTimes[idx];
+  var dur = lineSweepDur(sec, idx, el);
+  var p = Math.max(0, Math.min(1, (curT + 0.06 - t0) / dur));
+  el.style.setProperty('--kp', (p * 100).toFixed(2) + '%');
+  var units = el.__kUnits, cum = el.__kCum, targetW = p * el.__kTotalW;
+  for (var i = 0; i < units.length; i++) {
+    var u = units[i];
+    var prevW = i > 0 ? cum[i - 1] : 0;
+    var curW = cum[i];
+    if (targetW >= curW) {
+      if (!u.classList.contains('k-lit')) u.classList.add('k-lit');
+      if (u.classList.contains('k-cur')) { u.classList.remove('k-cur'); u.style.removeProperty('--up'); }
+    } else if (targetW > prevW) {
+      if (u.classList.contains('k-lit')) u.classList.remove('k-lit');
+      if (!u.classList.contains('k-cur')) u.classList.add('k-cur');
+      var frac = Math.max(0, Math.min(100, ((targetW - prevW) / Math.max(0.01, curW - prevW)) * 100));
+      u.style.setProperty('--up', frac.toFixed(1) + '%');
+    } else {
+      if (u.classList.contains('k-lit')) u.classList.remove('k-lit');
+      if (u.classList.contains('k-cur')) { u.classList.remove('k-cur'); u.style.removeProperty('--up'); }
+    }
+  }
+}
+
 function clearSyncHighlight(vid) {
   var sec = document.querySelector('section.song[data-sync-vid="' + vid + '"]');
   if (!sec) return;
-  sec.querySelectorAll('.sync-line.sync-now').forEach(function (el) { el.classList.remove('sync-now'); });
+  sec.classList.remove('k-playing');
+  sec.querySelectorAll('.sync-line.sync-past').forEach(function (el) { el.classList.remove('sync-past'); });
+  sec.querySelectorAll('.sync-line.sync-now, .sync-line.k-line').forEach(function (el) {
+    unprepKaraokeLine(el);
+    el.classList.remove('sync-now');
+  });
+  sec.__syncIdx = -1;
 }
 
 function setActiveLyric(sec, t, allowScroll) {
@@ -602,46 +801,105 @@ function setActiveLyric(sec, t, allowScroll) {
     if (lead >= times[i]) idx = i;
     else break;
   }
-  if (idx === sec.__syncIdx) return idx;
-  if (sec.__syncIdx >= 0 && lines[sec.__syncIdx]) lines[sec.__syncIdx].classList.remove('sync-now');
-  sec.__syncIdx = idx;
-  if (idx >= 0 && lines[idx]) {
-    var el = lines[idx];
-    el.classList.add('sync-now');
-    if (allowScroll && syncFollow && el.offsetParent !== null && (Date.now() - lastUserScrollAt > 3000)) {
-      var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
-      var targetY = el.getBoundingClientRect().top + window.scrollY - Math.max(topOff + 36, Math.round(window.innerHeight * 0.38));
-      autoScrollingMain = true;
-      window.scrollTo({top: Math.max(0, targetY), behavior: 'smooth'});
-      setTimeout(function () { autoScrollingMain = false; }, 550);
+  var prevIdx = sec.__syncIdx;
+  if (idx !== prevIdx) {
+    if (prevIdx >= 0 && lines[prevIdx]) {
+      unprepKaraokeLine(lines[prevIdx]);
+      lines[prevIdx].classList.remove('sync-now');
+    }
+    sec.__syncIdx = idx;
+    if (syncKaraoke && !document.body.classList.contains('tap-mode')) {
+      sec.classList.toggle('k-playing', idx >= 0);
+      for (var j = 0; j < lines.length; j++) {
+        lines[j].classList.toggle('sync-past', idx >= 0 && j < idx);
+      }
+    }
+    if (idx >= 0 && lines[idx]) {
+      var el = lines[idx];
+      el.classList.add('sync-now');
+      if (syncKaraoke && !document.body.classList.contains('tap-mode')) {
+        prepKaraokeLine(el);
+      }
+      if (allowScroll && syncFollow && el.offsetParent !== null && (Date.now() - lastUserScrollAt > 3000)) {
+        var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
+        var targetY = el.getBoundingClientRect().top + window.scrollY - Math.max(topOff + 36, Math.round(window.innerHeight * 0.38));
+        autoScrollingMain = true;
+        window.scrollTo({top: Math.max(0, targetY), behavior: 'smooth'});
+        setTimeout(function () { autoScrollingMain = false; }, 550);
+      }
     }
   }
+  if (idx >= 0 && syncKaraoke && !document.body.classList.contains('tap-mode')) {
+    paintKaraoke(sec, idx, t);
+  }
   return idx;
+}
+
+function getSmoothSyncTime(rec) {
+  var ytT = rec.player.getCurrentTime();
+  var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+  var S = (window.YT && window.YT.PlayerState) || {PLAYING: 1};
+  var st = (typeof rec.player.getPlayerState === 'function') ? rec.player.getPlayerState() : S.PLAYING;
+  if (st !== S.PLAYING) {
+    rec.clockYt = ytT;
+    rec.clockPerf = now;
+    return ytT;
+  }
+  var rate = (typeof rec.player.getPlaybackRate === 'function' ? rec.player.getPlaybackRate() : 1) || 1;
+  var est = (rec.clockPerf != null) ? (rec.clockYt + ((now - rec.clockPerf) / 1000) * rec.clockRate) : ytT;
+  if (rec.clockPerf == null || ytT !== rec.clockYt || Math.abs(ytT - est) > 0.35) {
+    rec.clockYt = ytT;
+    rec.clockPerf = now;
+    rec.clockRate = rate;
+    return ytT;
+  }
+  return Math.min(ytT + 0.45, est);
 }
 
 function tickSync() {
   if (!activeSyncVid) return;
   var rec = ytPlayers[activeSyncVid];
   if (!rec || !rec.ready || !rec.player || typeof rec.player.getCurrentTime !== 'function') return;
-  var t = rec.player.getCurrentTime();
+  var rawT = rec.player.getCurrentTime();
   if (rec.seekGuardUntil) {
-    if (Date.now() < rec.seekGuardUntil && Math.abs(t - rec.seekTarget) > 1.5) return;
+    if (Date.now() < rec.seekGuardUntil && Math.abs(rawT - rec.seekTarget) > 1.5) return;
     rec.seekGuardUntil = 0;
+    rec.clockPerf = null;
   }
+  var t = syncKaraoke ? getSmoothSyncTime(rec) : rawT;
   var sec = document.querySelector('section.song[data-sync-vid="' + activeSyncVid + '"]');
   if (!sec) return;
   var idx = setActiveLyric(sec, t, true);
-  setSyncStatus(activeSyncVid, (idx < 0 ? '▶ 前奏中 · ' : '▶ 同步中 · ') + fmtSec(t), true);
+  var secInt = Math.floor(t);
+  if (rec.__lastStatusSec !== secInt || rec.__lastStatusIdx !== (idx < 0 ? -1 : 1)) {
+    rec.__lastStatusSec = secInt;
+    rec.__lastStatusIdx = idx < 0 ? -1 : 1;
+    setSyncStatus(activeSyncVid, (idx < 0 ? '▶ 前奏中 · ' : '▶ 同步中 · ') + fmtSec(t), true);
+  }
 }
 
 function stopSyncTimer() {
   if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+  if (syncRaf) { cancelAnimationFrame(syncRaf); syncRaf = null; }
 }
 
 function startSyncTimer() {
   stopSyncTimer();
+  if (activeSyncVid && ytPlayers[activeSyncVid]) {
+    ytPlayers[activeSyncVid].clockPerf = null;
+    ytPlayers[activeSyncVid].__lastStatusSec = -1;
+  }
   tickSync();
-  syncTimer = setInterval(tickSync, 150);
+  if (syncKaraoke && typeof requestAnimationFrame === 'function') {
+    var loop = function () {
+      if (!activeSyncVid) { syncRaf = null; return; }
+      tickSync();
+      syncRaf = requestAnimationFrame(loop);
+    };
+    syncRaf = requestAnimationFrame(loop);
+  } else {
+    syncTimer = setInterval(tickSync, 150);
+  }
 }
 
 function updateYTDock() {
