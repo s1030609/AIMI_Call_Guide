@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美「AIM STAR」應援 Call本・歌詞同步｜愛美應援整理">
 <meta name="twitter:description" content="愛美（AIMI）「AIM STAR」（收錄於《AIM STAR》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 &quot;STAR RISING&quot; 巡演歌單。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「AIM STAR」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/aim-star/","inLanguage":"zh-Hant","description":"愛美（AIMI）「AIM STAR」（收錄於《AIM STAR》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-30T21:45:13+08:00","about":{"@type":"MusicRecording","name":"AIM STAR","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"AIM STAR"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"AIM STAR","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/aim-star/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「AIM STAR」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/aim-star/","inLanguage":"zh-Hant","description":"愛美（AIMI）「AIM STAR」（收錄於《AIM STAR》）演唱會應援 Call本整理：含合唱標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-30T22:14:19+08:00","about":{"@type":"MusicRecording","name":"AIM STAR","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"AIM STAR"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"AIM STAR","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/aim-star/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -301,6 +301,9 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
 .sync-left { display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0; }
 .sync-src { flex:0 0 auto; background:var(--accent-bg); color:var(--accent-fg);
   font-size:.88em; font-weight:700; padding:1px 7px; border-radius:4px; white-space:nowrap; }
+.sync-word-pill { flex:0 0 auto; background:var(--accent-bg); color:var(--accent-fg);
+  border:1px solid var(--accent); font-size:.84em; font-weight:700;
+  padding:0 6px; border-radius:4px; white-space:nowrap; }
 .sync-status { min-width:0; font-variant-numeric:tabular-nums; }
 .sync-ctrls { display:flex; gap:5px; flex:0 0 auto; }
 .sync-btn { font:inherit; font-size:.92em; padding:2px 8px; border-radius:5px;
@@ -699,6 +702,8 @@ function unprepKaraokeLine(el) {
     delete el.__kRomUnits;
     delete el.__kRomCum;
     delete el.__kRomTotalW;
+    delete el.__kStarts;
+    delete el.__kEnds;
   }
   el.classList.remove('k-line');
   el.style.removeProperty('--kp');
@@ -776,6 +781,21 @@ function prepKaraokeLine(el) {
     el.__kRomCum = [];
     el.__kRomTotalW = 1;
   }
+  var ktAttr = el.getAttribute('data-kt');
+  var t0 = parseFloat(el.dataset.t);
+  if (ktAttr && !isNaN(t0)) {
+    var segs = ktAttr.split(',');
+    if (segs.length === el.__kUnits.length) {
+      var st = [], en = [];
+      for (var si = 0; si < segs.length; si++) {
+        var ab = segs[si].split('-');
+        st.push(t0 + parseInt(ab[0], 10) / 100);
+        en.push(t0 + parseInt(ab[1], 10) / 100);
+      }
+      el.__kStarts = st;
+      el.__kEnds = en;
+    }
+  }
   el.classList.add('k-line');
 }
 
@@ -815,6 +835,36 @@ function paintKaraoke(sec, idx, curT) {
   if (!syncKaraoke || idx < 0 || !sec.__syncLines) return;
   var el = sec.__syncLines[idx];
   if (!el || !el.__kUnits) return;
+  if (el.__kStarts && el.__kEnds) {
+    var t = curT + 0.04;
+    var units = el.__kUnits, cum = el.__kCum, st = el.__kStarts, en = el.__kEnds;
+    var litW = 0;
+    for (var i = 0; i < units.length; i++) {
+      var u = units[i];
+      var prevW = i > 0 ? cum[i - 1] : 0;
+      var curW = cum[i];
+      if (t >= en[i]) {
+        if (!u.classList.contains('k-lit')) u.classList.add('k-lit');
+        if (u.classList.contains('k-cur')) { u.classList.remove('k-cur'); u.style.removeProperty('--up'); }
+        litW = curW;
+      } else if (t > st[i]) {
+        if (u.classList.contains('k-lit')) u.classList.remove('k-lit');
+        if (!u.classList.contains('k-cur')) u.classList.add('k-cur');
+        var frac = Math.max(0, Math.min(1, (t - st[i]) / Math.max(0.02, en[i] - st[i])));
+        u.style.setProperty('--up', (frac * 100).toFixed(1) + '%');
+        litW = prevW + frac * (curW - prevW);
+      } else {
+        if (u.classList.contains('k-lit')) u.classList.remove('k-lit');
+        if (u.classList.contains('k-cur')) { u.classList.remove('k-cur'); u.style.removeProperty('--up'); }
+      }
+    }
+    var pk = Math.max(0, Math.min(1, litW / (el.__kTotalW || 1)));
+    el.style.setProperty('--kp', (pk * 100).toFixed(2) + '%');
+    if (el.__kRomUnits && el.__kRomUnits.length) {
+      sweepTrack(el.__kRomUnits, el.__kRomCum, el.__kRomTotalW, pk);
+    }
+    return;
+  }
   var t0 = sec.__syncTimes[idx];
   var dur = lineSweepDur(sec, idx, el);
   var p = Math.max(0, Math.min(1, (curT + 0.06 - t0) / dur));
