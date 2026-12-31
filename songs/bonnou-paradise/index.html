@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美「煩悩☆パラダイス」應援 Call本・歌詞同步｜愛美應援整理">
 <meta name="twitter:description" content="愛美（AIMI）「煩悩☆パラダイス」（收錄於《煩悩☆パラダイス》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「煩悩☆パラダイス」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/bonnou-paradise/","inLanguage":"zh-Hant","description":"愛美（AIMI）「煩悩☆パラダイス」（收錄於《煩悩☆パラダイス》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-31T23:52:31+08:00","about":{"@type":"MusicRecording","name":"煩悩☆パラダイス","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"煩悩☆パラダイス"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"煩悩☆パラダイス","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/bonnou-paradise/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「煩悩☆パラダイス」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/bonnou-paradise/","inLanguage":"zh-Hant","description":"愛美（AIMI）「煩悩☆パラダイス」（收錄於《煩悩☆パラダイス》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2027-01-01T01:55:34+08:00","about":{"@type":"MusicRecording","name":"煩悩☆パラダイス","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"煩悩☆パラダイス"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"煩悩☆パラダイス","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/bonnou-paradise/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -307,7 +307,14 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
 body.mp-open:not(.tap-mode) .mini-player { transform:translateY(0); opacity:1; pointer-events:auto; }
 body.mp-open:not(.tap-mode) .main { padding-bottom:96px; }
 body.mp-open:not(.tap-mode) .yt-card.yt-dock { bottom:96px; }
-.mp-inner { max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:4px; }
+.mp-inner { max-width:820px; margin:0 auto; display:flex; align-items:center; gap:11px; }
+.mp-thumb { flex:0 0 auto; width:46px; height:46px; padding:0; border-radius:8px;
+  border:1px solid var(--line); background-color:var(--card);
+  background-size:cover; background-position:center 20%; background-repeat:no-repeat;
+  box-shadow:0 2px 8px rgba(0,0,0,.22); cursor:pointer;
+  transition:transform .15s ease, border-color .15s ease; }
+.mp-thumb:hover { border-color:var(--accent); transform:scale(1.03); }
+.mp-body { flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:3px; }
 .mp-prog-row { display:flex; align-items:center; gap:8px; }
 .mp-time { font-size:.74em; font-variant-numeric:tabular-nums; color:var(--muted); min-width:3.1em; flex:0 0 auto; }
 .mp-cur { text-align:right; }
@@ -555,10 +562,12 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   body.mp-open:not(.tap-mode) .yt-card.yt-dock { bottom:104px; }
 }
 @media (max-width: 520px) {
-  .mp-btns { gap:4px; }
-  .mp-btn { font-size:.74em; padding:4px 6px; }
-  .mp-play { min-width:32px; }
-  .mp-title { font-size:.8em; }
+  .mp-inner { gap:8px; }
+  .mp-thumb { width:38px; height:38px; border-radius:7px; }
+  .mp-btns { gap:3px; }
+  .mp-btn { font-size:.73em; padding:4px 5px; }
+  .mp-play { min-width:30px; }
+  .mp-title { font-size:.79em; }
 }
 .side-tools { display:none; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
 .side-tools button { font:inherit; font-size:.83em; padding:4px 10px; border-radius:6px;
@@ -656,20 +665,23 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
 </main>
 <div id="mini-player" class="mini-player" role="region" aria-label="音樂播放控制" aria-hidden="true">
   <div class="mp-inner">
-    <div class="mp-prog-row">
-      <span class="mp-time mp-cur" id="mp-cur">0:00</span>
-      <input type="range" id="mp-seek" class="mp-seek" min="0" max="100" step="0.1" value="0" aria-label="播放進度">
-      <span class="mp-time mp-dur" id="mp-dur">0:00</span>
-    </div>
-    <div class="mp-ctrl-row">
-      <button type="button" class="mp-title" id="mp-title" onclick="mpJumpToSong()" title="捲回影片位置"></button>
-      <div class="mp-btns">
-        <button type="button" class="mp-btn" onclick="mpSkip(-5)" title="倒退 5 秒 (←)" aria-label="倒退 5 秒">-5s</button>
-        <button type="button" class="mp-btn mp-play" id="mp-play" onclick="mpTogglePlay()" title="播放／暫停 (空白鍵)" aria-label="播放或暫停">▶</button>
-        <button type="button" class="mp-btn" onclick="mpSkip(5)" title="快進 5 秒 (→)" aria-label="快進 5 秒">+5s</button>
-        <button type="button" class="mp-btn mp-rate" id="mp-rate" onclick="mpCycleRate()" title="切換播放速度（練歌用）" aria-label="播放速度">1x</button>
-        <button type="button" class="mp-btn b-sync-dock" id="mp-pip" onclick="toggleSyncDock()" aria-pressed="false" title="捲動時顯示／隱藏右下角懸浮小視窗">小窗</button>
-        <button type="button" class="mp-btn mp-close" onclick="mpClose()" title="暫停並關閉播放列" aria-label="關閉播放列">✕</button>
+    <button type="button" class="mp-thumb" id="mp-thumb" onclick="mpJumpToSong()" title="捲回影片位置" aria-label="曲目封面（點擊捲回影片位置）"></button>
+    <div class="mp-body">
+      <div class="mp-prog-row">
+        <span class="mp-time mp-cur" id="mp-cur">0:00</span>
+        <input type="range" id="mp-seek" class="mp-seek" min="0" max="100" step="0.1" value="0" aria-label="播放進度">
+        <span class="mp-time mp-dur" id="mp-dur">0:00</span>
+      </div>
+      <div class="mp-ctrl-row">
+        <button type="button" class="mp-title" id="mp-title" onclick="mpJumpToSong()" title="捲回影片位置"></button>
+        <div class="mp-btns">
+          <button type="button" class="mp-btn" onclick="mpSkip(-5)" title="倒退 5 秒 (←)" aria-label="倒退 5 秒">-5s</button>
+          <button type="button" class="mp-btn mp-play" id="mp-play" onclick="mpTogglePlay()" title="播放／暫停 (空白鍵)" aria-label="播放或暫停">▶</button>
+          <button type="button" class="mp-btn" onclick="mpSkip(5)" title="快進 5 秒 (→)" aria-label="快進 5 秒">+5s</button>
+          <button type="button" class="mp-btn mp-rate" id="mp-rate" onclick="mpCycleRate()" title="切換播放速度（練歌用）" aria-label="播放速度">1x</button>
+          <button type="button" class="mp-btn b-sync-dock" id="mp-pip" onclick="toggleSyncDock()" aria-pressed="false" title="捲動時顯示／隱藏右下角懸浮小視窗">小窗</button>
+          <button type="button" class="mp-btn mp-close" onclick="mpClose()" title="暫停並關閉播放列" aria-label="關閉播放列">✕</button>
+        </div>
       </div>
     </div>
   </div>
@@ -682,7 +694,7 @@ var ytApiState = 'idle', ytApiQueue = [], ytPlayers = {}, ytPendingSeek = {};
 var allYTFrames = {}, ytFrameSeq = 0;
 var activeSyncVid = null, syncTimer = null, syncRaf = null, lastUserScrollAt = 0, autoScrollingMain = false;
 var syncFollow = true, syncDock = false, syncKaraoke = true, dockSuppressedVid = null;
-var miniVid = null, miniOpen = false, mpDragging = false, mpRate = 1, MP_RATES = [1, 0.75, 1.25];
+var miniVid = null, miniOpen = false, mpDragging = false, mpLastScrubIdx = -999, mpRate = 1, MP_RATES = [1, 0.75, 1.25];
 
 try {
   if (localStorage.getItem('opt-sync-follow') === '0') syncFollow = false;
@@ -812,6 +824,53 @@ function updateMiniProgress(t, rec, force) {
   }
 }
 
+function mpUpdateThumb(vid) {
+  var th = document.getElementById('mp-thumb');
+  if (!th) return;
+  th.className = 'mp-thumb';
+  var sec = document.querySelector('section.song[data-sync-vid="' + vid + '"]');
+  var cov = sec ? sec.querySelector('.song-cover') : null;
+  if (cov) {
+    cov.classList.forEach(function (c) {
+      if (c.indexOf('cv') === 0) th.classList.add(c);
+    });
+  }
+}
+
+function mpScrollToLyric(sec, idx, instant) {
+  if (!sec) return;
+  var lines = sec.__syncLines || [].slice.call(sec.querySelectorAll('.lyrics .sync-line[data-t]'));
+  var targetEl = (idx >= 0 && lines[idx]) ? lines[idx] : (lines[0] || sec.querySelector('.yt-card') || sec);
+  if (targetEl && targetEl.offsetParent === null && lines.length) {
+    var base = idx >= 0 ? idx : 0;
+    for (var d = 1; d < lines.length; d++) {
+      if (base + d < lines.length && lines[base + d].offsetParent !== null) {
+        targetEl = lines[base + d];
+        break;
+      }
+      if (base - d >= 0 && lines[base - d].offsetParent !== null) {
+        targetEl = lines[base - d];
+        break;
+      }
+    }
+  }
+  if (!targetEl) return;
+  var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
+  var mpEl = document.getElementById('mini-player');
+  var botOff = (miniOpen && mpEl) ? mpEl.offsetHeight : 0;
+  var availH = Math.max(120, window.innerHeight - topOff - botOff);
+  var targetY = targetEl.getBoundingClientRect().top + window.scrollY - topOff - Math.round(availH * 0.42);
+  var y = Math.max(0, Math.round(targetY));
+  autoScrollingMain = true;
+  lastUserScrollAt = 0;
+  try {
+    window.scrollTo({top: y, behavior: instant ? 'instant' : 'smooth'});
+  } catch (e) {
+    window.scrollTo(0, y);
+  }
+  setTimeout(function () { autoScrollingMain = false; }, instant ? 80 : 550);
+}
+
 function openMiniPlayer(vid, initTime, playing) {
   if (!vid) return;
   var changed = (miniVid !== vid);
@@ -827,6 +886,7 @@ function openMiniPlayer(vid, initTime, playing) {
   }
   var titleEl = document.getElementById('mp-title');
   if (titleEl) titleEl.textContent = mpGetSongLabel(vid);
+  mpUpdateThumb(vid);
   var mp = document.getElementById('mini-player');
   if (mp) mp.setAttribute('aria-hidden', 'false');
   document.body.classList.add('mp-open');
@@ -841,7 +901,8 @@ function mpSeekTo(target) {
   var dur = mpGetDuration(rec, miniVid);
   var t = Math.max(0, Math.min(dur, target));
   var sec = document.querySelector('section.song[data-sync-vid="' + miniVid + '"]');
-  if (sec) setActiveLyric(sec, t, false);
+  var idx = sec ? setActiveLyric(sec, t, false) : -1;
+  if (sec) mpScrollToLyric(sec, idx, false);
   updateMiniProgress(t, rec, true);
   if (rec && rec.ready && rec.player) {
     var S = (window.YT && window.YT.PlayerState) || {UNSTARTED:-1, ENDED:0, PLAYING:1, PAUSED:2, BUFFERING:3, CUED:5};
@@ -1252,7 +1313,10 @@ function setActiveLyric(sec, t, allowScroll) {
       }
       if (allowScroll && syncFollow && el.offsetParent !== null && (Date.now() - lastUserScrollAt > 3000)) {
         var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
-        var targetY = el.getBoundingClientRect().top + window.scrollY - Math.max(topOff + 36, Math.round(window.innerHeight * 0.38));
+        var mpEl = document.getElementById('mini-player');
+        var botOff = (miniOpen && mpEl) ? mpEl.offsetHeight : 0;
+        var availH = Math.max(120, window.innerHeight - topOff - botOff);
+        var targetY = el.getBoundingClientRect().top + window.scrollY - topOff - Math.round(availH * 0.42);
         autoScrollingMain = true;
         window.scrollTo({top: Math.max(0, targetY), behavior: 'smooth'});
         setTimeout(function () { autoScrollingMain = false; }, 550);
@@ -1756,7 +1820,7 @@ document.addEventListener('click', function (e) {
   var seekEl = document.getElementById('mp-seek');
   if (!seekEl) return;
   ['pointerdown', 'mousedown', 'touchstart'].forEach(function (evName) {
-    seekEl.addEventListener(evName, function () { mpDragging = true; }, {passive:true});
+    seekEl.addEventListener(evName, function () { mpDragging = true; mpLastScrubIdx = -999; }, {passive:true});
   });
   ['pointerup', 'touchend', 'blur'].forEach(function (evName) {
     seekEl.addEventListener(evName, function () { mpDragging = false; }, {passive:true});
@@ -1769,11 +1833,18 @@ document.addEventListener('click', function (e) {
     seekEl.style.setProperty('--mp-p', ((v / maxV) * 100).toFixed(2) + '%');
     if (miniVid) {
       var sec = document.querySelector('section.song[data-sync-vid="' + miniVid + '"]');
-      if (sec) setActiveLyric(sec, v, false);
+      if (sec) {
+        var idx = setActiveLyric(sec, v, false);
+        if (idx !== mpLastScrubIdx) {
+          mpLastScrubIdx = idx;
+          mpScrollToLyric(sec, idx, true);
+        }
+      }
     }
   });
   seekEl.addEventListener('change', function () {
     mpDragging = false;
+    mpLastScrubIdx = -999;
     mpSeekTo(parseFloat(seekEl.value) || 0);
   });
 })();
