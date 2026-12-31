@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美「5&amp;I」應援 Call本・歌詞同步｜愛美應援整理">
 <meta name="twitter:description" content="愛美（AIMI）「5&amp;I」（收錄於《LIVE IT NOW》）演唱會應援 Call本整理：含合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「5&I」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/5-and-i/","inLanguage":"zh-Hant","description":"愛美（AIMI）「5&I」（收錄於《LIVE IT NOW》）演唱會應援 Call本整理：含合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-31T00:37:37+08:00","about":{"@type":"MusicRecording","name":"5&I","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"LIVE IT NOW"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"5&I","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/5-and-i/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「5&I」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/5-and-i/","inLanguage":"zh-Hant","description":"愛美（AIMI）「5&I」（收錄於《LIVE IT NOW》）演唱會應援 Call本整理：含合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2026-12-31T23:52:31+08:00","about":{"@type":"MusicRecording","name":"5&I","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"LIVE IT NOW"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"5&I","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/5-and-i/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -146,6 +146,7 @@ body.has-wake .b-wake { display:inline-block; }
 @media (min-width: 1021px) {
   body.side-collapsed .sidebar { transform:translateX(-100%); }
   body.side-collapsed .main { margin-left:0; }
+  body.side-collapsed .mini-player { left:0; }
 }
 .wrap { max-width:820px; margin:0 auto; padding:24px 28px 80px; }
 .hero-cover, .song-cover { background-size:cover; background-position:center 20%; border-radius:12px; }
@@ -292,6 +293,52 @@ h1 { font-size:1.95em; margin:.55em 0 .35em; }
 .yt-card.yt-dock .yt-sync-pill { display:none; }
 .yt-card.yt-dock .yt-undock { display:inline-block; }
 .yt-card.yt-dock .yt-foot { padding:5px 8px; font-size:.73em; }
+/* ---------- fixed bottom mini-player ---------- */
+.mini-player { position:fixed; left:var(--side); right:0; bottom:0; z-index:26;
+  background:rgba(247,246,243,.96); background:color-mix(in srgb, var(--bg2) 94%, transparent);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); box-shadow:0 -6px 24px rgba(0,0,0,.18);
+  padding:6px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  font-family:var(--font-sans); color:var(--fg);
+  transform:translateY(110%); opacity:0; pointer-events:none;
+  transition:transform .2s ease, opacity .2s ease, left .2s ease; }
+[data-theme="dark"] .mini-player { background:rgba(26,26,26,.96); background:color-mix(in srgb, var(--bg2) 94%, transparent);
+  box-shadow:0 -6px 28px rgba(0,0,0,.45); }
+body.mp-open:not(.tap-mode) .mini-player { transform:translateY(0); opacity:1; pointer-events:auto; }
+body.mp-open:not(.tap-mode) .main { padding-bottom:96px; }
+body.mp-open:not(.tap-mode) .yt-card.yt-dock { bottom:96px; }
+.mp-inner { max-width:820px; margin:0 auto; display:flex; flex-direction:column; gap:4px; }
+.mp-prog-row { display:flex; align-items:center; gap:8px; }
+.mp-time { font-size:.74em; font-variant-numeric:tabular-nums; color:var(--muted); min-width:3.1em; flex:0 0 auto; }
+.mp-cur { text-align:right; }
+.mp-dur { text-align:left; }
+.mp-seek { flex:1 1 auto; min-width:0; -webkit-appearance:none; appearance:none;
+  background:transparent; height:24px; margin:0; cursor:pointer; touch-action:none; }
+.mp-seek:focus { outline:none; }
+.mp-seek:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:4px; }
+.mp-seek::-webkit-slider-runnable-track { height:6px; border-radius:999px;
+  background:linear-gradient(to right, var(--accent) var(--mp-p, 0%), var(--line) var(--mp-p, 0%)); }
+.mp-seek::-moz-range-track { height:6px; border-radius:999px;
+  background:linear-gradient(to right, var(--accent) var(--mp-p, 0%), var(--line) var(--mp-p, 0%)); }
+.mp-seek::-webkit-slider-thumb { -webkit-appearance:none; appearance:none;
+  width:15px; height:15px; border-radius:50%; margin-top:-4.5px;
+  background:var(--accent); border:2px solid var(--bg); box-shadow:0 1px 4px rgba(0,0,0,.35); }
+.mp-seek::-moz-range-thumb { width:15px; height:15px; border-radius:50%;
+  background:var(--accent); border:2px solid var(--bg); box-shadow:0 1px 4px rgba(0,0,0,.35); }
+.mp-ctrl-row { display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0; }
+.mp-title { flex:1 1 0; min-width:0; background:none; border:0; padding:2px 4px 2px 0;
+  font:inherit; font-size:.84em; font-weight:700; color:var(--fg); text-align:left;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; cursor:pointer; }
+.mp-title:hover { color:var(--accent); }
+.mp-btns { display:flex; align-items:center; gap:5px; flex:0 0 auto; }
+.mp-btn { font:inherit; font-size:.78em; font-weight:600; padding:4px 9px; border-radius:7px;
+  border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer;
+  white-space:nowrap; line-height:1.25; touch-action:manipulation; }
+.mp-btn:hover { border-color:var(--accent); color:var(--accent); }
+.mp-btn.on { background:var(--accent-bg); color:var(--accent-fg); border-color:var(--accent); }
+.mp-play { min-width:36px; background:var(--accent); color:#fff; border-color:var(--accent); }
+.mp-play:hover { filter:brightness(1.08); color:#fff; }
+.mp-close { padding:4px 7px; color:var(--muted); }
 .sync-bar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
   gap:8px; margin:-6px 0 14px; padding:6px 11px; border-radius:8px;
   background:var(--card); border:1px solid var(--line);
@@ -503,6 +550,15 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
   .side-tools { display:flex !important; }
   .yt-card.yt-dock { width:214px; right:10px; bottom:10px; }
   .yt-card.yt-dock .yt-foot a { display:none; }
+  .mini-player { left:0; padding:6px 12px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  body.mp-open:not(.tap-mode) .main { padding-bottom:108px; }
+  body.mp-open:not(.tap-mode) .yt-card.yt-dock { bottom:104px; }
+}
+@media (max-width: 520px) {
+  .mp-btns { gap:4px; }
+  .mp-btn { font-size:.74em; padding:4px 6px; }
+  .mp-play { min-width:32px; }
+  .mp-title { font-size:.8em; }
 }
 .side-tools { display:none; flex-wrap:wrap; gap:6px; margin:0 0 8px; }
 .side-tools button { font:inherit; font-size:.83em; padding:4px 10px; border-radius:6px;
@@ -519,7 +575,7 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
     --red:#c62828; --purple:#6a1b9a; --blue:#124a87; --gray:#666666;
   }
   * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
-  .topbar, .sidebar, .overlay, .song-nav, .yt-grid, .yt-jump, .yt-inline, .site-stats, .sync-bar, .yt-undock, .crumb, .site-pill-link, .sl-all-link, .badge-link, .song-tours, .tap-bar { display:none !important; }
+  .topbar, .sidebar, .overlay, .song-nav, .yt-grid, .yt-jump, .yt-inline, .site-stats, .sync-bar, .yt-undock, .mini-player, .crumb, .site-pill-link, .sl-all-link, .badge-link, .song-tours, .tap-bar { display:none !important; }
   .lyrics .sync-line { padding:0 !important; margin-left:0 !important; border-left:0 !important; background:transparent !important; }
   .lyrics .sync-line::after, .lyrics .sync-line.sync-now.k-line::before { display:none !important; }
   .lyrics .k-line .k-u { opacity:1 !important; color:inherit !important; background:none !important; }
@@ -581,7 +637,7 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
       <div class="badges"><span class="badge badge-src">✨ 已整併《こえうたのおと》</span><span class="badge badge-sync">🎵 支援歌詞同步</span><a class="badge badge-link" href="../../#song-72c5e5535582" title="在全曲一頁版中跳到此曲">📄 在全曲一頁版檢視</a></div>
     </div>
   </header>
-  <div class="yt-grid yt-one"><div class="yt-slot" data-slot-vid="jy8GX3-yEG0"><div class="yt-card" data-vid="jy8GX3-yEG0" data-start="0" data-sync="1"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「5&amp;I」" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/jy8GX3-yEG0/hqdefault.jpg" alt="愛美「5&amp;I」" loading="lazy"><div class="yt-head"><span class="yt-tag">官方音源</span><span class="yt-title">愛美「5&amp;I」</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-sync-pill">🎵 歌詞同步</span><span class="yt-cap">愛美「5&amp;I」</span></span><span class="yt-actions"><button type="button" class="yt-undock" onclick="undockYT()" title="取消浮動播放">✕ 收起</button><a href="https://www.youtube.com/watch?v=jy8GX3-yEG0" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div></div><div class="sync-bar" data-for="jy8GX3-yEG0"><div class="sync-left"><span class="sync-word-pill" title="實驗版：已套用人聲逐詞對時，刷色會隨實際演唱長短音與換氣停頓變化">✨ 逐詞對時</span><span class="sync-status">🎵 歌詞同步已就緒 · 播放後自動高亮，點歌詞可跳轉</span></div><div class="sync-ctrls"><button type="button" class="sync-btn b-sync-karaoke on" onclick="toggleSyncKaraoke()" aria-pressed="true" title="卡拉 OK 逐字刷色效果（關閉則改回整行高亮）">卡拉OK</button><button type="button" class="sync-btn b-sync-follow on" onclick="toggleSyncFollow()" aria-pressed="true" title="播放時自動捲動到目前演唱的歌詞">自動捲動</button><button type="button" class="sync-btn b-sync-dock on" onclick="toggleSyncDock()" aria-pressed="true" title="往下看歌詞時將影片縮小浮動於右下角">浮動播放</button></div></div>
+  <div class="yt-grid yt-one"><div class="yt-slot" data-slot-vid="jy8GX3-yEG0"><div class="yt-card" data-vid="jy8GX3-yEG0" data-start="0" data-sync="1"><div class="yt-frame" role="button" tabindex="0" aria-label="播放 愛美「5&amp;I」" onclick="playYT(this)" onkeydown="ytKey(event,this)"><img src="https://i.ytimg.com/vi/jy8GX3-yEG0/hqdefault.jpg" alt="愛美「5&amp;I」" loading="lazy"><div class="yt-head"><span class="yt-tag">官方音源</span><span class="yt-title">愛美「5&amp;I」</span></div><span class="yt-play"><svg viewBox="0 0 68 48" width="58" height="41" aria-hidden="true"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#ff0000"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></div><div class="yt-foot"><span class="yt-foot-l"><span class="yt-sync-pill">🎵 歌詞同步</span><span class="yt-cap">愛美「5&amp;I」</span></span><span class="yt-actions"><button type="button" class="yt-undock" onclick="undockYT()" title="取消浮動播放">✕ 收起</button><a href="https://www.youtube.com/watch?v=jy8GX3-yEG0" target="_blank" rel="noopener">↗ YouTube 開啟</a></span></div></div></div></div><div class="sync-bar" data-for="jy8GX3-yEG0"><div class="sync-left"><span class="sync-word-pill" title="實驗版：已套用人聲逐詞對時，刷色會隨實際演唱長短音與換氣停頓變化">✨ 逐詞對時</span><span class="sync-status">🎵 歌詞同步已就緒 · 播放後自動高亮，點歌詞可直接播放</span></div><div class="sync-ctrls"><button type="button" class="sync-btn b-sync-karaoke on" onclick="toggleSyncKaraoke()" aria-pressed="true" title="卡拉 OK 逐字刷色效果（關閉則改回整行高亮）">卡拉OK</button><button type="button" class="sync-btn b-sync-follow on" onclick="toggleSyncFollow()" aria-pressed="true" title="播放時自動捲動到目前演唱的歌詞">自動捲動</button><button type="button" class="sync-btn b-sync-dock" onclick="toggleSyncDock()" aria-pressed="false" title="（預設關閉）往下看歌詞時將影片縮小浮動於右下角">懸浮小窗</button></div></div>
   <div class="lyrics">
     <p class="note"><a href="https://koeutanote.hateblo.jp/entry/20240709/1720487335" target="_blank" rel="noopener">🔗：已整併《こえうたのおと》5&amp;I 應援教學</a></p><div class="gap"></div><p data-t="0.95" data-ts="0:00" data-kt="0-14,14-16,16-29,29-31,31-75,75-121,121-123,123-143,143-165,165-167,167-179,179-193,193-195,195-214,214-235,235-237,237-250,250-265,265-267,267-293,293-321" class="line sync-line"><span class="line-jp">Hoo, oh, eh, oh, oh, eh, oh</span></p><p data-t="4.75" data-ts="0:04" class="line sync-line"><span class="line-jp">One, two, da-da-da, da-ra</span></p><p data-t="6.85" data-ts="0:06" data-kt="0-14,14-16,16-39,39-77,77-91,91-111,111-130,130-149,149-187,187-215,215-241,241-267" class="line sync-line"><span class="line-jp">まぶたをかすめた<ruby>気<rt>き</rt></ruby>がした</span><span class="line-romaji">mabuta o kasumeta ki ga shita</span></p><p data-t="10.79" data-ts="0:10" data-kt="0-14,14-57,57-69,69-101,101-143,143-153,153-181,181-196,196-211,211-285,285-311,311-322,322-333,333-367" class="line sync-line"><span class="line-jp"><ruby>続<rt>つづ</rt></ruby>きはもう<ruby>書<rt>か</rt></ruby>けない<ruby>最新話<rt>さいしんわ</rt></ruby>のようだ</span><span class="line-romaji">tsuzuki wa mou kakenai saishinwa no you da</span></p><p data-t="14.53" data-ts="0:14" data-kt="0-47,47-63,63-93,93-125,125-127,127-157,157-197,197-219,219-241,241-262,262-283" class="line sync-line"><span class="line-jp"><ruby>思<rt>おも</rt></ruby>い<ruby>浮<rt>う</rt></ruby>かべて <ruby>哀<rt>かな</rt></ruby>しくなる</span><span class="line-romaji">omoiukabete kanashiku naru</span></p><p data-t="18.08" data-ts="0:18" data-kt="0-14,14-16,16-41,41-68,68-70,70-105,105-142,142-182,182-216,216-252" class="line sync-line"><span class="line-jp">どうしてきらめくのさ</span><span class="line-romaji">dou shite kirameku no sa</span></p><p data-t="21.24" data-ts="0:21" data-kt="0-14,14-26,26-47,47-68,68-74,74-80,80-82,82-104" class="line sync-line"><span class="line-jp">バイバイ じゃあね</span><span class="line-romaji">bai bai jaa ne</span></p><div class="gap"></div><p data-t="22.60" data-ts="0:22" data-kt="0-14,14-16,16-18,18-22,22-31,31-41,41-50,50-60,60-69,69-79,79-88,88-92,114-124,124-133,133-143,143-152,152-162,162-171,171-181,181-191,191-200,200-210,210-219,219-229,229-238,238-248" class="line sync-line"><span class="line-jp">Du-du-ri-ra, du-du-du-ri-ra</span></p><p data-t="25.85" data-ts="0:25" data-kt="0-7,7-35,35-47,47-60,60-72,72-84,84-97,97-109,109-122,122-134,134-146,146-159,159-171,171-175,189-199,199-208,208-218,218-227,227-237,237-246,246-256,256-266,266-275,275-285,285-294,294-304,304-313,313-323" class="line sync-line"><span class="line-jp">でも du-du-ri-ra, du-du-du-ri-ra</span><span class="line-romaji">de mo du - du - ri - ra, du - du - du - ri - ra</span></p><p data-t="29.60" data-ts="0:29" data-kt="0-14,14-24,24-62,62-142,142-190,190-204,204-232,232-274,274-295,295-316,316-334,334-352" class="line sync-line"><span class="line-jp">こんな<ruby>日々<rt>ひび</rt></ruby>の<ruby>中<rt>なか</rt></ruby>で<ruby>輝<rt>かがや</rt></ruby>いたなら</span><span class="line-romaji">konna hibi no naka de kagayaitanara</span></p><p data-t="34.05" data-ts="0:34" data-kt="0-51,51-73,73-147,147-177,205-293,293-357" class="line sync-line"><span class="line-jp"><ruby>言葉<rt>ことば</rt></ruby>も<ruby>涙<rt>なみだ</rt></ruby>も <ruby>必要<rt>ひつよう</rt></ruby>だ</span><span class="line-romaji">kotoba mo namida mo hitsuyou da</span></p><div class="gap"></div><p data-t="38.43" data-ts="0:38" data-kt="9-18,18-26,26-35,35-75,75-77,77-115,115-183,183-229,229-243,243-255,255-270,270-285,285-313" class="line sync-line"><span class="line-jp">You <ruby>待<rt>ま</rt></ruby>って <ruby>終<rt>お</rt></ruby>わらせないで</span><span class="line-romaji">You matte owarasenaide</span></p><p data-t="41.97" data-ts="0:41" data-kt="0-25,25-55,55-83,83-101,101-121,121-141,141-143,143-215,215-245,245-265,265-305,305-335,335-353,353-388,388-423" class="line sync-line"><span class="line-jp"><ruby>今<rt>いま</rt></ruby>のままじゃあ <ruby>気持<rt>きも</rt></ruby>ち おさまらない</span><span class="line-romaji">ima no mama jaa kimochi osamaranai</span></p><p data-t="46.67" data-ts="0:46" data-kt="0-6,6-83,83-119,119-161,161-199,199-237,237-347,347-387,387-419,419-438,438-477,477-529,529-551,551-573" class="line sync-line"><span class="line-jp">6<ruby>度目<rt>ろくどめ</rt></ruby>の<ruby>世界<rt>せかい</rt></ruby>でも <ruby>僕<rt>ぼく</rt></ruby>らをはじめよう</span><span class="line-romaji">6 rokudome no sekai de mo bokura o hajimeyou</span></p><p data-t="53.15" data-ts="0:53" data-kt="0-14,14-16,16-33,33-35,35-71,71-93,93-115,115-151" class="line sync-line"><span class="line-jp">つないでいようね</span><span class="line-romaji">tsunaide iyou ne</span></p><div class="gap"></div><p data-t="56.76" data-ts="0:56" class="line sync-line"><span class="line-jp">ありふれちゃっていた<ruby>景色<rt>けしき</rt></ruby>に<ruby>気<rt>き</rt></ruby>づけば </span><span class="line-romaji">arifurechatte ita keshiki ni kizukeba</span></p><p data-t="60.76" data-ts="1:00" data-kt="0-126,126-200,200-230,230-254,254-273,273-292,292-307,307-322,322-339,339-356" class="line sync-line"><span class="line-jp"><ruby>目<rt>め</rt></ruby>を<ruby>奪<rt>うば</rt></ruby>われていたんだ</span><span class="line-romaji">me o ubawarete ita n da</span></p><p data-t="64.65" data-ts="1:04" data-kt="0-89,89-123,123-138,138-153,153-199,199-221,221-233,233-301" class="line sync-line"><span class="line-jp"><ruby>再会<rt>さいかい</rt></ruby>のようなひと<ruby>時<rt>とき</rt></ruby></span><span class="line-romaji">saikai no you na hitotoki</span></p><p data-t="67.86" data-ts="1:07" data-kt="0-64,64-124,124-148,148-180,180-183,183-186,186-212,212-223,223-235,235-246,246-356" class="line sync-line"><span class="line-jp"><ruby>全部<rt>ぜんぶ</rt></ruby>が<ruby>決<rt>き</rt></ruby>まってたみたいな</span><span class="line-romaji">zenbu ga kimatteta mitai na</span></p><div class="gap"></div><p data-t="73.23" data-ts="1:13" data-kt="0-53,53-79,79-94,94-109,109-325,325-367,367-407,407-428,428-449,449-517,517-547,547-577,577-603,603-631" class="line sync-line"><span class="line-jp"><ruby>運命<rt>うんめい</rt></ruby>ねって<ruby>言葉<rt>ことば</rt></ruby>は<ruby>誰<rt>だれ</rt></ruby>でも<ruby>使<rt>つか</rt></ruby>えるのさ</span><span class="line-romaji">unmei nette kotoba wa dare de mo tsukaeru no sa</span></p><div class="gap"></div><p data-t="80.44" data-ts="1:20" data-kt="0-14,14-16,16-18,38-70,70-102,102-134,148-171,171-194,194-213,213-233,233-252,252-277,277-302" class="line sync-line"><span class="line-jp">You <ruby>待<rt>ま</rt></ruby>って わかってるけど</span><span class="line-romaji">You matte wakatteru kedo</span></p><p data-t="83.96" data-ts="1:23" data-kt="0-14,14-24,24-58,58-79,79-100,100-162,162-178,178-202,202-230,230-280,280-302,302-324,324-367,367-410" class="line sync-line"><span class="line-jp">いつまでもは どこにもないから</span><span class="line-romaji">itsu made mo wa doko ni mo nai kara</span></p><p data-t="88.64" data-ts="1:28" data-kt="0-6,6-88,88-124,124-166,166-205,205-244,244-354,354-390,390-416,416-437,437-480,480-530,530-555,555-580" class="line sync-line"><span class="line-jp">6<ruby>度目<rt>ろくどめ</rt></ruby>の<ruby>世界<rt>せかい</rt></ruby>でも <ruby>僕<rt>ぼく</rt></ruby>らをはじめよう</span><span class="line-romaji">6 rokudome no sekai de mo bokura o hajimeyou</span></p><p data-t="95.18" data-ts="1:35" data-kt="0-14,14-32,32-54,54-70,70-72,72-95,95-97,97-120" class="line sync-line"><span class="line-jp">つないでいようね</span><span class="line-romaji">tsunaide iyou ne</span></p><div class="gap"></div><p data-t="99.64" data-ts="1:39" class="line sync-line"><span class="line-jp">ずっと<ruby>一緒<rt>いっしょ</rt></ruby>じゃない だから<ruby>一緒<rt>いっしょ</rt></ruby>でいたいんだよ</span><span class="line-romaji">zutto issho ja nai da kara issho de itai n da yo</span></p><p data-t="116.80" data-ts="1:56" class="line sync-line"><span class="line-jp">Du-du-ri-ra, du-du-du-ri-ra</span></p><p data-t="120.40" data-ts="2:00" class="line sync-line"><span class="line-jp">Du-du-ri-ra, du-du-du-ri-ra</span></p><p data-t="123.85" data-ts="2:03" data-kt="0-14,14-16,16-18,18-105,105-161,161-169,169-177,177-207,207-249,249-269,269-289,289-307,307-320,320-333" class="line sync-line"><span class="line-jp">こんな<ruby>僕<rt>ぼく</rt></ruby>のために<ruby>輝<rt>かがや</rt></ruby>いてくれた</span><span class="line-romaji">konna boku no tame ni kagayaite kureta</span></p><p data-t="127.91" data-ts="2:07" data-kt="0-5,5-31,31-57,57-97,97-119,119-139,139-159,159-187,215-321,321-369" class="line sync-line"><span class="line-jp">あなたは あなたが <ruby>必要<rt>ひつよう</rt></ruby>だ</span><span class="line-romaji">anata wa anata ga hitsuyou da</span></p><div class="gap"></div><p data-t="132.39" data-ts="2:12" data-kt="0-39,39-43,43-47,47-75,75-77,77-113,113-185,185-229,229-243,243-257,257-274,274-291,291-321" class="line sync-line"><span class="line-jp">You <ruby>待<rt>ま</rt></ruby>って <ruby>終<rt>お</rt></ruby>わらせないで</span><span class="line-romaji">You matte owarasenaide</span></p><p data-t="135.98" data-ts="2:15" data-kt="0-22,22-52,52-76,76-106,106-119,119-132,132-134,134-216,216-260,260-275,275-304,304-334,334-350,350-386,386-422" class="line sync-line"><span class="line-jp"><ruby>今<rt>いま</rt></ruby>のままじゃあ <ruby>気持<rt>きも</rt></ruby>ち おさまらない</span><span class="line-romaji">ima no mama jaa kimochi osamaranai</span></p><p data-t="140.52" data-ts="2:20" data-kt="0-6,6-96,96-132,132-178,178-216,216-254,254-366,366-402,402-434,434-455,455-496,496-538,538-563,563-588" class="line sync-line"><span class="line-jp">6<ruby>度目<rt>ろくどめ</rt></ruby>の<ruby>世界<rt>せかい</rt></ruby>でも <ruby>僕<rt>ぼく</rt></ruby>らをはじめよう</span><span class="line-romaji">6 rokudome no sekai de mo bokura o hajimeyou</span></p><div class="gap"></div><p data-t="147.23" data-ts="2:27" data-kt="0-14,14-27,27-51,51-75,75-123,123-139,139-149,149-231,231-269,290-311,311-335,335-351,351-367,367-409,409-425,425-441" class="line sync-line"><span class="line-jp">サヨナラを<ruby>言<rt>い</rt></ruby>う<ruby>前<rt>まえ</rt></ruby>に <ruby>聞<rt>き</rt></ruby>かせてほしい</span><span class="line-romaji">sayonara o iu mae ni kikasete hoshii</span></p><p data-t="151.92" data-ts="2:31" data-kt="0-14,14-24,24-62,62-100,100-102,102-128,128-158,158-188,188-250,250-288,288-318,318-346,346-362,362-378,378-382" class="line sync-line"><span class="line-jp">また<ruby>会<rt>あ</rt></ruby>うとき なんて<ruby>呼<rt>よ</rt></ruby>べばいい？</span><span class="line-romaji">mata au toki nante yobeba ii?</span></p><p data-t="156.52" data-ts="2:36" data-kt="0-6,6-98,98-134,134-178,178-252,252-278,304-368,368-404,404-432,432-452,452-492,492-540,540-565,565-590" class="line sync-line"><span class="line-jp">6<ruby>度目<rt>ろくどめ</rt></ruby>の<ruby>世界<rt>せかい</rt></ruby>でも <ruby>僕<rt>ぼく</rt></ruby>らをはじめよう</span><span class="line-romaji">6 rokudome no sekai de mo bokura o hajimeyou</span></p><p data-t="163.30" data-ts="2:43" data-kt="0-14,14-16,16-42,42-56,56-74,74-88,88-102,102-134" class="line sync-line"><span class="line-jp">つないでいようね</span><span class="line-romaji">tsunaide iyou ne</span></p><div class="gap"></div><p data-t="165.00" data-ts="2:45" class="line sync-line call has-dance"><span class="line-jp">～尾奏大合唱～ <span class="cue hl-dance">〔左右揮手同時合唱〕</span></span></p><p data-t="165.50" data-ts="2:45" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">La-la-la-la, la-la-la-la-la  La-la-la, </span></span></p><p data-t="169.30" data-ts="2:49" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">la-la-la-la-la </span>つないでいようね</span><span class="line-romaji">la - la - la - la - la tsunaide iyou ne</span></p><p data-t="172.90" data-ts="2:52" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">La-la-la-la, la-la-la-la-la  La-la-la, </span></span></p><p data-t="176.73" data-ts="2:56" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">la-la-la-la-la</span>うん <ruby>愛<rt>あい</rt></ruby>していようね</span><span class="line-romaji">la - la - la - la - la un aishite iyou ne</span></p><p data-t="180.50" data-ts="3:00" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">La-la-la-la, la-la-la-la-la  La-la-la, la-la-la-la-la</span></span></p><p data-t="188.90" data-ts="3:08" data-kt="0-16,16-32,32-36,36-53,53-70,70-74,74-91,91-108,108-112,112-131,131-150,150-154,154-174,174-194,194-198,198-218,218-238,238-242,242-262,262-282,282-286,286-306,306-326,326-330,330-352,352-375" class="line sync-line call has-sing"><span class="line-jp"><span class="hl-sing">La-la-la-la, la-la-la-la-la</span></span></p>
   </div>
@@ -598,6 +654,26 @@ body.tap-mode .lyrics .tap-line.tap-prev-now { border-left-color:var(--accent); 
     介面已翻譯為中文，歌名與歌詞保留原文。</footer>
   </div>
 </main>
+<div id="mini-player" class="mini-player" role="region" aria-label="音樂播放控制" aria-hidden="true">
+  <div class="mp-inner">
+    <div class="mp-prog-row">
+      <span class="mp-time mp-cur" id="mp-cur">0:00</span>
+      <input type="range" id="mp-seek" class="mp-seek" min="0" max="100" step="0.1" value="0" aria-label="播放進度">
+      <span class="mp-time mp-dur" id="mp-dur">0:00</span>
+    </div>
+    <div class="mp-ctrl-row">
+      <button type="button" class="mp-title" id="mp-title" onclick="mpJumpToSong()" title="捲回影片位置"></button>
+      <div class="mp-btns">
+        <button type="button" class="mp-btn" onclick="mpSkip(-5)" title="倒退 5 秒 (←)" aria-label="倒退 5 秒">-5s</button>
+        <button type="button" class="mp-btn mp-play" id="mp-play" onclick="mpTogglePlay()" title="播放／暫停 (空白鍵)" aria-label="播放或暫停">▶</button>
+        <button type="button" class="mp-btn" onclick="mpSkip(5)" title="快進 5 秒 (→)" aria-label="快進 5 秒">+5s</button>
+        <button type="button" class="mp-btn mp-rate" id="mp-rate" onclick="mpCycleRate()" title="切換播放速度（練歌用）" aria-label="播放速度">1x</button>
+        <button type="button" class="mp-btn b-sync-dock" id="mp-pip" onclick="toggleSyncDock()" aria-pressed="false" title="捲動時顯示／隱藏右下角懸浮小視窗">小窗</button>
+        <button type="button" class="mp-btn mp-close" onclick="mpClose()" title="暫停並關閉播放列" aria-label="關閉播放列">✕</button>
+      </div>
+    </div>
+  </div>
+</div>
 <script>
 var OPTS = {'no-furi':true, 'no-ruby':true, 'calls-only':false, 'serif':false, 'big':false};
 var wakeLock = null, wakeWanted = false, updateScrollSpy = function () {};
@@ -605,11 +681,12 @@ var wakeLock = null, wakeWanted = false, updateScrollSpy = function () {};
 var ytApiState = 'idle', ytApiQueue = [], ytPlayers = {}, ytPendingSeek = {};
 var allYTFrames = {}, ytFrameSeq = 0;
 var activeSyncVid = null, syncTimer = null, syncRaf = null, lastUserScrollAt = 0, autoScrollingMain = false;
-var syncFollow = true, syncDock = true, syncKaraoke = true, dockSuppressedVid = null;
+var syncFollow = true, syncDock = false, syncKaraoke = true, dockSuppressedVid = null;
+var miniVid = null, miniOpen = false, mpDragging = false, mpRate = 1, MP_RATES = [1, 0.75, 1.25];
 
 try {
   if (localStorage.getItem('opt-sync-follow') === '0') syncFollow = false;
-  if (localStorage.getItem('opt-sync-dock') === '0') syncDock = false;
+  if (localStorage.getItem('opt-sync-pip') === '1') syncDock = true;
   if (localStorage.getItem('opt-sync-karaoke') === '0') syncKaraoke = false;
 } catch (e) {}
 
@@ -670,14 +747,266 @@ function toggleSyncFollow() {
 function toggleSyncDock() {
   syncDock = !syncDock;
   if (syncDock) dockSuppressedVid = null;
-  try { localStorage.setItem('opt-sync-dock', syncDock ? '1' : '0'); } catch (e) {}
+  try { localStorage.setItem('opt-sync-pip', syncDock ? '1' : '0'); } catch (e) {}
   syncCtrlBtns();
   updateYTDock();
 }
 
 function undockYT() {
-  if (activeSyncVid) dockSuppressedVid = activeSyncVid;
+  syncDock = false;
+  try { localStorage.setItem('opt-sync-pip', '0'); } catch (e) {}
+  syncCtrlBtns();
   updateYTDock();
+}
+
+function mpGetSongLabel(vid) {
+  var sec = document.querySelector('section.song[data-sync-vid="' + vid + '"]');
+  if (!sec) return '';
+  if (sec.dataset.label) return sec.dataset.label;
+  var h2 = sec.querySelector('h2');
+  return h2 ? h2.textContent.trim() : '';
+}
+
+function mpGetDuration(rec, vid) {
+  if (rec && rec.ready && rec.player && typeof rec.player.getDuration === 'function') {
+    try {
+      var d = rec.player.getDuration();
+      if (d > 0 && isFinite(d)) return d;
+    } catch (e) {}
+  }
+  var sec = document.querySelector('section.song[data-sync-vid="' + vid + '"]');
+  if (sec) {
+    var lines = sec.querySelectorAll('.lyrics .sync-line[data-t]');
+    if (lines.length) {
+      var lastT = parseFloat(lines[lines.length - 1].dataset.t);
+      if (!isNaN(lastT)) return lastT + 15;
+    }
+  }
+  return 240;
+}
+
+function setMiniPlaying(playing) {
+  var mp = document.getElementById('mini-player');
+  var btn = document.getElementById('mp-play');
+  if (mp) mp.classList.toggle('playing', !!playing);
+  if (btn) {
+    btn.textContent = playing ? '⏸' : '▶';
+    btn.setAttribute('aria-label', playing ? '暫停' : '播放');
+  }
+}
+
+function updateMiniProgress(t, rec, force) {
+  if (!miniVid) return;
+  var curEl = document.getElementById('mp-cur');
+  var durEl = document.getElementById('mp-dur');
+  var seekEl = document.getElementById('mp-seek');
+  var dur = mpGetDuration(rec, miniVid);
+  var cur = Math.max(0, Math.min(dur, typeof t === 'number' && isFinite(t) ? t : 0));
+  if (durEl) durEl.textContent = fmtSec(dur);
+  if (mpDragging && !force) return;
+  if (curEl) curEl.textContent = fmtSec(cur);
+  if (seekEl) {
+    seekEl.max = String(Math.max(1, dur));
+    seekEl.value = String(cur);
+    seekEl.style.setProperty('--mp-p', ((cur / Math.max(1, dur)) * 100).toFixed(2) + '%');
+  }
+}
+
+function openMiniPlayer(vid, initTime, playing) {
+  if (!vid) return;
+  var changed = (miniVid !== vid);
+  miniVid = vid;
+  miniOpen = true;
+  if (changed) {
+    mpRate = 1;
+    var rateEl = document.getElementById('mp-rate');
+    if (rateEl) {
+      rateEl.textContent = '1x';
+      rateEl.classList.remove('on');
+    }
+  }
+  var titleEl = document.getElementById('mp-title');
+  if (titleEl) titleEl.textContent = mpGetSongLabel(vid);
+  var mp = document.getElementById('mini-player');
+  if (mp) mp.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('mp-open');
+  setMiniPlaying(playing);
+  updateMiniProgress(initTime, ytPlayers[vid], true);
+  updateYTDock();
+}
+
+function mpSeekTo(target) {
+  if (!miniVid) return;
+  var rec = ytPlayers[miniVid];
+  var dur = mpGetDuration(rec, miniVid);
+  var t = Math.max(0, Math.min(dur, target));
+  var sec = document.querySelector('section.song[data-sync-vid="' + miniVid + '"]');
+  if (sec) setActiveLyric(sec, t, false);
+  updateMiniProgress(t, rec, true);
+  if (rec && rec.ready && rec.player) {
+    var S = (window.YT && window.YT.PlayerState) || {UNSTARTED:-1, ENDED:0, PLAYING:1, PAUSED:2, BUFFERING:3, CUED:5};
+    var st = (typeof rec.player.getPlayerState === 'function') ? rec.player.getPlayerState() : S.PAUSED;
+    rec.seekTarget = t;
+    rec.seekGuardUntil = Date.now() + 700;
+    rec.clockPerf = null;
+    if (st === S.PLAYING || st === S.BUFFERING || st === S.PAUSED) {
+      rec.player.seekTo(t, true);
+      if (st === S.PLAYING || st === S.BUFFERING) {
+        setSyncStatus(miniVid, '▶ 跳轉至 ' + fmtSec(t) + '…', true);
+        if (activeSyncVid === miniVid) startSyncTimer();
+      } else {
+        setSyncStatus(miniVid, '⏸ 已跳至 ' + fmtSec(t) + '（點歌詞可直接播放）', false);
+      }
+    } else if (typeof rec.player.cueVideoById === 'function') {
+      rec.player.cueVideoById({videoId: miniVid, startSeconds: t});
+      setSyncStatus(miniVid, '⏸ 已定位至 ' + fmtSec(t) + '（點歌詞可直接播放）', false);
+    }
+  } else if (rec) {
+    ytPendingSeek[miniVid] = t;
+  }
+}
+
+function mpTogglePlay() {
+  if (!miniVid) return;
+  var rec = ytPlayers[miniVid];
+  var sec = document.querySelector('section.song[data-sync-vid="' + miniVid + '"]');
+  var card = sec ? sec.querySelector('.yt-card[data-vid="' + miniVid + '"]') : null;
+  if (rec && rec.ready && rec.player) {
+    var S = (window.YT && window.YT.PlayerState) || {PLAYING:1, BUFFERING:3};
+    var st = (typeof rec.player.getPlayerState === 'function') ? rec.player.getPlayerState() : 2;
+    if (st === S.PLAYING || st === S.BUFFERING) {
+      rec.wantPlay = false;
+      stopSyncTimer();
+      try { rec.player.pauseVideo(); } catch (e) {}
+      var cur = (typeof rec.player.getCurrentTime === 'function') ? rec.player.getCurrentTime() : 0;
+      setMiniPlaying(false);
+      updateMiniProgress(cur, rec, true);
+      setSyncStatus(miniVid, '⏸ 已暫停 · ' + fmtSec(cur) + '（點歌詞可直接播放）', false);
+    } else {
+      pauseAllOtherYT('ytp-' + miniVid);
+      rec.wantPlay = true;
+      rec.active = true;
+      activeSyncVid = miniVid;
+      setMiniPlaying(true);
+      try { rec.player.playVideo(); } catch (e) {}
+      startSyncTimer();
+      updateYTDock();
+    }
+    return;
+  }
+  var frame = card ? card.querySelector('.yt-frame') : null;
+  if (card && frame) {
+    playSyncedYT(card, frame, miniVid, parseFloat((document.getElementById('mp-seek') || {}).value) || 0, true);
+  }
+}
+
+function mpSkip(delta) {
+  if (!miniVid) return;
+  var rec = ytPlayers[miniVid];
+  var seekEl = document.getElementById('mp-seek');
+  var cur = (rec && rec.ready && rec.player && typeof rec.player.getCurrentTime === 'function')
+    ? rec.player.getCurrentTime() : (parseFloat(seekEl ? seekEl.value : '0') || 0);
+  mpSeekTo(cur + delta);
+}
+
+function mpCycleRate() {
+  if (!miniVid) return;
+  var idx = MP_RATES.indexOf(mpRate);
+  mpRate = MP_RATES[(idx + 1) % MP_RATES.length];
+  var rec = ytPlayers[miniVid];
+  if (rec && rec.ready && rec.player && typeof rec.player.setPlaybackRate === 'function') {
+    try { rec.player.setPlaybackRate(mpRate); } catch (e) {}
+    rec.clockPerf = null;
+  }
+  var rateEl = document.getElementById('mp-rate');
+  if (rateEl) {
+    rateEl.textContent = mpRate + 'x';
+    rateEl.classList.toggle('on', mpRate !== 1);
+  }
+}
+
+function mpJumpToSong() {
+  if (!miniVid) return;
+  var sec = document.querySelector('section.song[data-sync-vid="' + miniVid + '"]');
+  if (!sec) return;
+  var target = sec.querySelector('.yt-card[data-vid="' + miniVid + '"]') || sec;
+  var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
+  var y = target.getBoundingClientRect().top + window.scrollY - topOff - 12;
+  window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+}
+
+function mpClose() {
+  if (miniVid) {
+    var vid = miniVid;
+    var rec = ytPlayers[vid];
+    if (rec) {
+      rec.wantPlay = false;
+      rec.active = false;
+      if (rec.ready && rec.player && typeof rec.player.pauseVideo === 'function') {
+        try { rec.player.pauseVideo(); } catch (e) {}
+      }
+      var cur = (rec.ready && rec.player && typeof rec.player.getCurrentTime === 'function')
+        ? rec.player.getCurrentTime() : 0;
+      setSyncStatus(vid, '⏸ 已暫停 · ' + fmtSec(cur) + '（點歌詞可直接播放）', false);
+    }
+    if (activeSyncVid === vid) {
+      stopSyncTimer();
+      activeSyncVid = null;
+    }
+  }
+  miniOpen = false;
+  setMiniPlaying(false);
+  var mp = document.getElementById('mini-player');
+  if (mp) mp.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('mp-open');
+  updateYTDock();
+}
+
+function pauseAllForTabHide() {
+  var isWeb = (location.protocol === 'http:' || location.protocol === 'https:');
+  var dockDirty = false;
+  var nowTs = Date.now();
+  var pausedVids = {};
+  Object.keys(allYTFrames).forEach(function (id) {
+    var ent = allYTFrames[id];
+    if (!ent || !ent.ifr || !ent.ifr.isConnected) {
+      delete allYTFrames[id];
+      return;
+    }
+    ent.playing = false;
+    if (ent.syncVid) pausedVids[ent.syncVid] = true;
+    var pausedViaApi = false;
+    if (ent.ready && ent.player && typeof ent.player.pauseVideo === 'function') {
+      try { ent.player.pauseVideo(); pausedViaApi = true; } catch (e) {}
+    }
+    if (!pausedViaApi && isWeb && ent.ifr.contentWindow) {
+      try {
+        ent.ifr.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube.com');
+      } catch (e) {}
+    }
+  });
+  Object.keys(ytPlayers).forEach(function (pvid) {
+    var rec = ytPlayers[pvid];
+    if (!rec) return;
+    var wasActive = (activeSyncVid === pvid) || rec.wantPlay || rec.active;
+    rec.wantPlay = false;
+    if (wasActive) rec.tabPausedAt = nowTs;
+    if (rec.ready && rec.player && typeof rec.player.pauseVideo === 'function' && !pausedVids[pvid]) {
+      try { rec.player.pauseVideo(); } catch (e) {}
+    }
+    if (wasActive) {
+      var cur = (rec.ready && rec.player && typeof rec.player.getCurrentTime === 'function')
+        ? rec.player.getCurrentTime() : 0;
+      if (miniVid === pvid) {
+        setMiniPlaying(false);
+        updateMiniProgress(cur, rec, true);
+      }
+      setSyncStatus(pvid, '⏸ 切換分頁已暫停 · ' + fmtSec(cur) + '（點歌詞可直接播放）', false);
+      dockDirty = true;
+    }
+  });
+  if (activeSyncVid) stopSyncTimer();
+  if (dockDirty) updateYTDock();
 }
 
 function setSyncStatus(vid, text, playing) {
@@ -971,6 +1300,7 @@ function tickSync() {
   var sec = document.querySelector('section.song[data-sync-vid="' + activeSyncVid + '"]');
   if (!sec) return;
   var idx = setActiveLyric(sec, t, true);
+  if (miniVid === activeSyncVid) updateMiniProgress(t, rec, false);
   var secInt = Math.floor(t);
   if (rec.__lastStatusSec !== secInt || rec.__lastStatusIdx !== (idx < 0 ? -1 : 1)) {
     rec.__lastStatusSec = secInt;
@@ -1009,7 +1339,7 @@ function updateYTDock() {
     var card = slot.querySelector('.yt-card');
     if (!card) return;
     var rec = ytPlayers[vid];
-    var want = syncDock && activeSyncVid === vid && dockSuppressedVid !== vid && rec && rec.active;
+    var want = syncDock && (activeSyncVid === vid || (miniVid === vid && miniOpen)) && dockSuppressedVid !== vid && rec && rec.ready;
     var outOfView = false;
     if (want) {
       var topOff = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 52;
@@ -1115,7 +1445,8 @@ function pauseAllOtherYT(exceptId) {
         clearSyncHighlight(ent.syncVid);
         var curT = (srec.ready && srec.player && typeof srec.player.getCurrentTime === 'function')
           ? srec.player.getCurrentTime() : 0;
-        setSyncStatus(ent.syncVid, '⏸ 已暫停 · ' + fmtSec(curT) + '（點歌詞可跳轉）', false);
+        setSyncStatus(ent.syncVid, '⏸ 已暫停 · ' + fmtSec(curT) + '（點歌詞可直接播放）', false);
+        if (miniVid === ent.syncVid) setMiniPlaying(false);
         activeSyncVid = null;
         dockDirty = true;
       }
@@ -1236,14 +1567,17 @@ function playSyncedYT(card, el, vid, startSec, autoPlay) {
           setSyncStatus(vid, '▶ 跳轉至 ' + fmtSec(startSec) + '…', true);
         }
         existing.player.playVideo();
+        openMiniPlayer(vid, typeof startSec === 'number' ? startSec : (existing.player.getCurrentTime ? existing.player.getCurrentTime() : 0), true);
         startSyncTimer();
         updateYTDock();
       } else if (typeof startSec === 'number') {
         seekKeepState(vid, existing, startSec);
+        openMiniPlayer(vid, startSec, false);
       }
     } else if (typeof startSec === 'number') {
       ytPendingSeek[vid] = startSec;
       if (wantPlay) { existing.wantPlay = true; pauseAllOtherYT('ytp-' + vid); }
+      openMiniPlayer(vid, startSec, wantPlay);
     }
     return;
   }
@@ -1256,6 +1590,7 @@ function playSyncedYT(card, el, vid, startSec, autoPlay) {
   // Mount synchronously inside the click gesture so mobile autoplay works on first tap
   el.replaceWith(ifr);
   var frameEnt = registerYTFrame(ifr.id, ifr, vid, wantPlay);
+  openMiniPlayer(vid, targetStart, wantPlay);
   if (!isWeb) {
     setSyncStatus(vid, '⚠️ 本機檔案（file://）無法啟用歌詞同步，請由線上網址開啟', false);
     return;
@@ -1296,22 +1631,26 @@ function playSyncedYT(card, el, vid, startSec, autoPlay) {
             rec.active = true;
             activeSyncVid = vid;
             dockSuppressedVid = null;
-            if (hasPending && Math.abs((ev.target.getCurrentTime ? ev.target.getCurrentTime() : 0) - target) > 1.2) {
+            var curReady = ev.target.getCurrentTime ? ev.target.getCurrentTime() : 0;
+            if (hasPending && Math.abs(curReady - target) > 0.35) {
               try { ev.target.seekTo(target, true); } catch (e) {}
+              curReady = target;
             }
+            openMiniPlayer(vid, curReady, true);
             if (stNow === YT.PlayerState.PLAYING) {
               startSyncTimer();
             } else {
-              setSyncStatus(vid, '🎵 同步已連線 · 播放後自動高亮，點歌詞可跳轉', false);
+              setSyncStatus(vid, '🎵 同步已連線 · 播放後自動高亮，點歌詞可直接播放', false);
               try { ev.target.playVideo(); } catch (e) {}
             }
             updateYTDock();
           } else {
-            // Mounted from a paused lyric click: cue exact timestamp without starting playback.
+            // Mounted from a paused state: cue exact timestamp without starting playback.
             if (hasPending && Math.abs(target - rec.initStart) > 0.05 && typeof ev.target.cueVideoById === 'function') {
               try { ev.target.cueVideoById({videoId: vid, startSeconds: target}); } catch (e) {}
             }
-            setSyncStatus(vid, '⏸ 已定位至 ' + fmtSec(hasPending ? target : rec.initStart) + '（維持暫停）', false);
+            openMiniPlayer(vid, hasPending ? target : rec.initStart, false);
+            setSyncStatus(vid, '⏸ 已定位至 ' + fmtSec(hasPending ? target : rec.initStart) + '（點歌詞可直接播放）', false);
           }
         },
         onStateChange: function (ev) {
@@ -1323,26 +1662,40 @@ function playSyncedYT(card, el, vid, startSec, autoPlay) {
             pauseAllOtherYT(ifr.id);
             rec.wantPlay = true;
             rec.active = true;
+            rec.tabPausedAt = 0;
             if (activeSyncVid && activeSyncVid !== vid) clearSyncHighlight(activeSyncVid);
             activeSyncVid = vid;
+            var curP = ev.target.getCurrentTime ? ev.target.getCurrentTime() : 0;
+            openMiniPlayer(vid, curP, true);
+            setMiniPlaying(true);
             startSyncTimer();
             updateYTDock();
           } else if (st === S.PAUSED) {
+            var cur = ev.target.getCurrentTime ? ev.target.getCurrentTime() : 0;
+            if (miniVid === vid) {
+              setMiniPlaying(false);
+              updateMiniProgress(cur, rec, true);
+            }
             if (activeSyncVid === vid) {
               stopSyncTimer();
-              var cur = ev.target.getCurrentTime ? ev.target.getCurrentTime() : 0;
               var sec = document.querySelector('section.song[data-sync-vid="' + vid + '"]');
               if (sec) setActiveLyric(sec, cur, false);
-              setSyncStatus(vid, '⏸ 已暫停 · ' + fmtSec(cur) + '（點歌詞可跳轉）', false);
+              var tabP = rec.tabPausedAt && (Date.now() - rec.tabPausedAt < 800);
+              setSyncStatus(vid, (tabP ? '⏸ 切換分頁已暫停 · ' : '⏸ 已暫停 · ') + fmtSec(cur) + '（點歌詞可直接播放）', false);
             }
           } else if (st === S.ENDED) {
             rec.active = false;
+            rec.wantPlay = false;
+            if (miniVid === vid) {
+              setMiniPlaying(false);
+              updateMiniProgress(mpGetDuration(rec, vid), rec, true);
+            }
             if (activeSyncVid === vid) {
               stopSyncTimer();
               clearSyncHighlight(vid);
               var secE = document.querySelector('section.song[data-sync-vid="' + vid + '"]');
               if (secE) secE.__syncIdx = -1;
-              setSyncStatus(vid, '🎵 播放完畢 · 點歌詞可定位段落', false);
+              setSyncStatus(vid, '🎵 播放完畢 · 點歌詞可直接播放', false);
               activeSyncVid = null;
               dockSuppressedVid = null;
               updateYTDock();
@@ -1368,9 +1721,7 @@ function playYT(el, seekTo) {
   mountPlainYT(el, vid, typeof seekTo === 'number' ? seekTo : start);
 }
 
-// Click any synced lyric line:
-// - Same song (or nothing else playing): seek WITHOUT toggling play/pause state.
-// - Another song/video is currently playing: pause it and immediately play this song at `t`.
+// Click any synced lyric line: ALWAYS play from `t` (whether currently paused, playing, or unmounted).
 document.addEventListener('click', function (e) {
   var line = e.target.closest && e.target.closest('.sync-line[data-t]');
   if (!line) return;
@@ -1382,31 +1733,73 @@ document.addEventListener('click', function (e) {
   var vid = sec.dataset.syncVid;
   var t = parseFloat(line.dataset.t);
   if (isNaN(t)) return;
-  var switchPlay = hasOtherPlayingYT(vid);
   setActiveLyric(sec, t, false);
   var rec = ytPlayers[vid];
   var card = sec.querySelector('.yt-card[data-vid="' + vid + '"]');
   if (rec && rec.ready && rec.player) {
-    if (switchPlay) {
-      playSyncedYT(card, null, vid, t, true);
-    } else {
-      seekKeepState(vid, rec, t);
-    }
+    playSyncedYT(card, null, vid, t, true);
     return;
   }
   var frame = card ? card.querySelector('.yt-frame') : null;
   if (card && frame) {
-    playSyncedYT(card, frame, vid, t, switchPlay);
+    playSyncedYT(card, frame, vid, t, true);
   } else if (rec) {
     ytPendingSeek[vid] = t;
-    if (switchPlay) {
-      rec.wantPlay = true;
-      pauseAllOtherYT('ytp-' + vid);
-    }
-    setSyncStatus(vid, rec.wantPlay
-      ? ('▶ 跳轉至 ' + fmtSec(t) + '…')
-      : ('⏸ 已定位至 ' + fmtSec(t) + '（維持暫停）'), !!rec.wantPlay);
+    rec.wantPlay = true;
+    pauseAllOtherYT('ytp-' + vid);
+    openMiniPlayer(vid, t, true);
+    setSyncStatus(vid, '▶ 跳轉至 ' + fmtSec(t) + '…', true);
   }
+});
+
+(function bindMiniSeek() {
+  var seekEl = document.getElementById('mp-seek');
+  if (!seekEl) return;
+  ['pointerdown', 'mousedown', 'touchstart'].forEach(function (evName) {
+    seekEl.addEventListener(evName, function () { mpDragging = true; }, {passive:true});
+  });
+  ['pointerup', 'touchend', 'blur'].forEach(function (evName) {
+    seekEl.addEventListener(evName, function () { mpDragging = false; }, {passive:true});
+  });
+  seekEl.addEventListener('input', function () {
+    var v = parseFloat(seekEl.value) || 0;
+    var maxV = Math.max(1, parseFloat(seekEl.max) || 1);
+    var curEl = document.getElementById('mp-cur');
+    if (curEl) curEl.textContent = fmtSec(v);
+    seekEl.style.setProperty('--mp-p', ((v / maxV) * 100).toFixed(2) + '%');
+    if (miniVid) {
+      var sec = document.querySelector('section.song[data-sync-vid="' + miniVid + '"]');
+      if (sec) setActiveLyric(sec, v, false);
+    }
+  });
+  seekEl.addEventListener('change', function () {
+    mpDragging = false;
+    mpSeekTo(parseFloat(seekEl.value) || 0);
+  });
+})();
+
+document.addEventListener('keydown', function (e) {
+  if (!miniOpen || !miniVid || document.body.classList.contains('tap-mode')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  var tg = e.target;
+  if (tg && tg.closest && tg.closest('input, textarea, select, button, a, [contenteditable]')) return;
+  if (e.code === 'Space' || e.key === ' ') {
+    e.preventDefault();
+    mpTogglePlay();
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    mpSkip(-5);
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    mpSkip(5);
+  }
+});
+
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) pauseAllForTabHide();
+});
+window.addEventListener('pagehide', function () {
+  pauseAllForTabHide();
 });
 
 window.addEventListener('wheel', function (e) {
