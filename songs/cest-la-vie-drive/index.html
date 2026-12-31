@@ -30,7 +30,7 @@
 <meta name="twitter:title" content="愛美「C’est la vie drive」應援 Call本・歌詞同步｜愛美應援整理">
 <meta name="twitter:description" content="愛美（AIMI）「C’est la vie drive」（收錄於《LIVE IT NOW》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI LIVE TOUR 2025 &quot;NEW WORLD&quot;、AIMI ASIA TOUR 2026 &quot;STAR RISING&quot; 巡演歌單。">
 <meta name="twitter:image" content="https://s1030609.github.io/AIMI_Call_Guide/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「C’est la vie drive」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/cest-la-vie-drive/","inLanguage":"zh-Hant","description":"愛美（AIMI）「C’est la vie drive」（收錄於《LIVE IT NOW》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI LIVE TOUR 2025 \"NEW WORLD\"、AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2027-01-01T01:55:34+08:00","about":{"@type":"MusicRecording","name":"C’est la vie drive","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"LIVE IT NOW"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"C’est la vie drive","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/cest-la-vie-drive/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"愛美「C’est la vie drive」應援 Call本・歌詞同步｜愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/songs/cest-la-vie-drive/","inLanguage":"zh-Hant","description":"愛美（AIMI）「C’est la vie drive」（收錄於《LIVE IT NOW》）演唱會應援 Call本整理：含拍手、合唱、舞蹈／甩毛巾標註與日文羅馬拼音，並支援 YouTube 歌詞同步播放與點擊跳轉。曾收錄於 AIMI LIVE TOUR 2025 \"NEW WORLD\"、AIMI ASIA TOUR 2026 \"STAR RISING\" 巡演歌單。","image":"https://s1030609.github.io/AIMI_Call_Guide/og.jpg","dateModified":"2027-01-01T02:04:52+08:00","about":{"@type":"MusicRecording","name":"C’est la vie drive","byArtist":{"@type":"Person","name":"愛美","alternateName":"AIMI"},"inAlbum":{"@type":"MusicAlbum","name":"LIVE IT NOW"}},"isPartOf":{"@type":"WebSite","name":"愛美應援整理","url":"https://s1030609.github.io/AIMI_Call_Guide/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"愛美應援整理","item":"https://s1030609.github.io/AIMI_Call_Guide/"},{"@type":"ListItem","position":2,"name":"C’est la vie drive","item":"https://s1030609.github.io/AIMI_Call_Guide/songs/cest-la-vie-drive/"}]}]}</script>
 <script>(function(){var t;try{t=localStorage.getItem('opt-theme');}catch(e){}if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
 <style>
 :root {
@@ -694,7 +694,7 @@ var ytApiState = 'idle', ytApiQueue = [], ytPlayers = {}, ytPendingSeek = {};
 var allYTFrames = {}, ytFrameSeq = 0;
 var activeSyncVid = null, syncTimer = null, syncRaf = null, lastUserScrollAt = 0, autoScrollingMain = false;
 var syncFollow = true, syncDock = false, syncKaraoke = true, dockSuppressedVid = null;
-var miniVid = null, miniOpen = false, mpDragging = false, mpLastScrubIdx = -999, mpRate = 1, MP_RATES = [1, 0.75, 1.25];
+var miniVid = null, miniOpen = false, mpDragging = false, mpResumeAfterDrag = false, mpLastScrubIdx = -999, mpRate = 1, MP_RATES = [1, 0.75, 1.25];
 
 try {
   if (localStorage.getItem('opt-sync-follow') === '0') syncFollow = false;
@@ -895,21 +895,34 @@ function openMiniPlayer(vid, initTime, playing) {
   updateYTDock();
 }
 
-function mpSeekTo(target) {
+function mpSeekTo(target, forcePlay, instantScroll) {
   if (!miniVid) return;
   var rec = ytPlayers[miniVid];
   var dur = mpGetDuration(rec, miniVid);
   var t = Math.max(0, Math.min(dur, target));
   var sec = document.querySelector('section.song[data-sync-vid="' + miniVid + '"]');
   var idx = sec ? setActiveLyric(sec, t, false) : -1;
-  if (sec) mpScrollToLyric(sec, idx, false);
+  if (sec) mpScrollToLyric(sec, idx, !!instantScroll);
   updateMiniProgress(t, rec, true);
   if (rec && rec.ready && rec.player) {
     var S = (window.YT && window.YT.PlayerState) || {UNSTARTED:-1, ENDED:0, PLAYING:1, PAUSED:2, BUFFERING:3, CUED:5};
     var st = (typeof rec.player.getPlayerState === 'function') ? rec.player.getPlayerState() : S.PAUSED;
     rec.seekTarget = t;
-    rec.seekGuardUntil = Date.now() + 700;
+    rec.seekGuardUntil = Date.now() + (forcePlay ? 800 : 700);
     rec.clockPerf = null;
+    if (forcePlay) {
+      pauseAllOtherYT('ytp-' + miniVid);
+      rec.wantPlay = true;
+      rec.active = true;
+      activeSyncVid = miniVid;
+      rec.player.seekTo(t, true);
+      try { rec.player.playVideo(); } catch (e) {}
+      setMiniPlaying(true);
+      setSyncStatus(miniVid, '▶ 跳轉至 ' + fmtSec(t) + '…', true);
+      startSyncTimer();
+      updateYTDock();
+      return;
+    }
     if (st === S.PLAYING || st === S.BUFFERING || st === S.PAUSED) {
       rec.player.seekTo(t, true);
       if (st === S.PLAYING || st === S.BUFFERING) {
@@ -924,6 +937,47 @@ function mpSeekTo(target) {
     }
   } else if (rec) {
     ytPendingSeek[miniVid] = t;
+    if (forcePlay) rec.wantPlay = true;
+  }
+}
+
+function mpStartDrag() {
+  if (mpDragging) return;
+  mpDragging = true;
+  mpLastScrubIdx = -999;
+  mpResumeAfterDrag = false;
+  stopSyncTimer();
+  var rec = miniVid ? ytPlayers[miniVid] : null;
+  if (!rec) return;
+  if (rec.ready && rec.player) {
+    var S = (window.YT && window.YT.PlayerState) || {PLAYING:1, BUFFERING:3};
+    var st = (typeof rec.player.getPlayerState === 'function') ? rec.player.getPlayerState() : 2;
+    if (st === S.PLAYING || st === S.BUFFERING || rec.wantPlay) {
+      mpResumeAfterDrag = true;
+      rec.scrubPausing = true;
+      rec.wantPlay = false;
+      try { rec.player.pauseVideo(); } catch (e) {}
+    }
+  } else if (rec.wantPlay) {
+    mpResumeAfterDrag = true;
+    rec.wantPlay = false;
+  }
+}
+
+function mpFinishDrag(commitSeek) {
+  if (!mpDragging) return;
+  var shouldResume = mpResumeAfterDrag;
+  mpDragging = false;
+  mpResumeAfterDrag = false;
+  mpLastScrubIdx = -999;
+  var seekEl = document.getElementById('mp-seek');
+  var v = parseFloat(seekEl ? seekEl.value : '0') || 0;
+  var rec = miniVid ? ytPlayers[miniVid] : null;
+  if (rec) rec.scrubPausing = false;
+  if (commitSeek) {
+    mpSeekTo(v, shouldResume, true);
+  } else if (shouldResume && rec && rec.ready && rec.player) {
+    mpSeekTo(v, true, true);
   }
 }
 
@@ -1024,6 +1078,9 @@ function mpClose() {
 }
 
 function pauseAllForTabHide() {
+  mpDragging = false;
+  mpResumeAfterDrag = false;
+  mpLastScrubIdx = -999;
   var isWeb = (location.protocol === 'http:' || location.protocol === 'https:');
   var dockDirty = false;
   var nowTs = Date.now();
@@ -1351,7 +1408,7 @@ function getSmoothSyncTime(rec) {
 }
 
 function tickSync() {
-  if (!activeSyncVid) return;
+  if (!activeSyncVid || mpDragging) return;
   var rec = ytPlayers[activeSyncVid];
   if (!rec || !rec.ready || !rec.player || typeof rec.player.getCurrentTime !== 'function') return;
   var rawT = rec.player.getCurrentTime();
@@ -1735,6 +1792,7 @@ function playSyncedYT(card, el, vid, startSec, autoPlay) {
             startSyncTimer();
             updateYTDock();
           } else if (st === S.PAUSED) {
+            if (mpDragging || rec.scrubPausing) return;
             var cur = ev.target.getCurrentTime ? ev.target.getCurrentTime() : 0;
             if (miniVid === vid) {
               setMiniPlaying(false);
@@ -1820,18 +1878,24 @@ document.addEventListener('click', function (e) {
   var seekEl = document.getElementById('mp-seek');
   if (!seekEl) return;
   ['pointerdown', 'mousedown', 'touchstart'].forEach(function (evName) {
-    seekEl.addEventListener(evName, function () { mpDragging = true; mpLastScrubIdx = -999; }, {passive:true});
+    seekEl.addEventListener(evName, function () { mpStartDrag(); }, {passive:true});
   });
-  ['pointerup', 'touchend', 'blur'].forEach(function (evName) {
-    seekEl.addEventListener(evName, function () { mpDragging = false; }, {passive:true});
+  ['pointerup', 'touchend', 'pointercancel'].forEach(function (evName) {
+    window.addEventListener(evName, function () {
+      if (mpDragging) {
+        setTimeout(function () { if (mpDragging) mpFinishDrag(true); }, 0);
+      }
+    }, {passive:true});
   });
   seekEl.addEventListener('input', function () {
+    if (!mpDragging) mpStartDrag();
     var v = parseFloat(seekEl.value) || 0;
     var maxV = Math.max(1, parseFloat(seekEl.max) || 1);
     var curEl = document.getElementById('mp-cur');
     if (curEl) curEl.textContent = fmtSec(v);
     seekEl.style.setProperty('--mp-p', ((v / maxV) * 100).toFixed(2) + '%');
     if (miniVid) {
+      setSyncStatus(miniVid, '⏩ 拖動定位 · ' + fmtSec(v), false);
       var sec = document.querySelector('section.song[data-sync-vid="' + miniVid + '"]');
       if (sec) {
         var idx = setActiveLyric(sec, v, false);
@@ -1843,9 +1907,8 @@ document.addEventListener('click', function (e) {
     }
   });
   seekEl.addEventListener('change', function () {
-    mpDragging = false;
-    mpLastScrubIdx = -999;
-    mpSeekTo(parseFloat(seekEl.value) || 0);
+    if (mpDragging) mpFinishDrag(true);
+    else mpSeekTo(parseFloat(seekEl.value) || 0, false, false);
   });
 })();
 
